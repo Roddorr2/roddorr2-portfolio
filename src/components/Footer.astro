@@ -1,16 +1,26 @@
 ---
 import { SITE } from '../config/site';
+import Icon, { type UiIconName } from './Icon.astro';
 
-const footerLinks = [
+type FooterLink = {
+  label: string;
+  href: string;
+  icon: `ctp:${string}` | UiIconName;
+  external: boolean;
+};
+
+const footerLinks: FooterLink[] = [
   SITE.contact.email
-    ? { label: 'Email', href: `mailto:${SITE.contact.email}`, external: false }
+    ? { label: 'Email', href: `mailto:${SITE.contact.email}`, icon: 'mail', external: false }
     : null,
-  SITE.contact.githubUrl ? { label: 'GitHub', href: SITE.contact.githubUrl, external: true } : null,
+  SITE.contact.githubUrl
+    ? { label: 'GitHub', href: SITE.contact.githubUrl, icon: 'github', external: true }
+    : null,
   SITE.contact.linkedinUrl
-    ? { label: 'LinkedIn', href: SITE.contact.linkedinUrl, external: true }
+    ? { label: 'LinkedIn', href: SITE.contact.linkedinUrl, icon: 'linkedin', external: true }
     : null,
-  { label: 'CV (PDF)', href: SITE.cvPath, external: false },
-].filter((item): item is NonNullable<typeof item> => item !== null);
+  { label: 'CV (PDF)', href: SITE.cvPath, icon: 'ctp:pdf', external: false },
+].filter((item): item is FooterLink => item !== null);
 ---
 
 <footer class="border-border bg-surface mt-12 border-t">
@@ -24,9 +34,10 @@ const footerLinks = [
             href={link.href}
             target={link.external ? '_blank' : undefined}
             rel={link.external ? 'noopener noreferrer' : undefined}
-            class="text-ink-muted hover:text-accent underline underline-offset-4"
+            class="text-ink-muted hover:text-accent inline-flex items-center gap-1.5 underline underline-offset-4"
           >
-            {link.label}
+            <Icon name={link.icon} size={15} />
+            <span>{link.label}</span>
           </a>
         </li>
       ))}

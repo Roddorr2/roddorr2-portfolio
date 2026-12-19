@@ -169,6 +169,33 @@ test.describe('Navigation and core user journeys', () => {
     expect(sitemap.status()).toBe(200);
     expect(await sitemap.text()).toContain('<sitemapindex');
   });
+
+  test('theme toggle switches between light and dark and persists across navigation', async ({
+    page,
+  }) => {
+    await page.emulateMedia({ colorScheme: 'light' });
+    await page.goto('/');
+
+    const toggle = page.locator('[data-theme-toggle]');
+    await expect(toggle).toBeVisible();
+    await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+
+    await toggle.click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+
+    await page.goto('/proyectos');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+
+    await page.locator('[data-theme-toggle]').click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  });
+
+  test('Catppuccin SVG icons render cleanly as decorative graphics', async ({ page }) => {
+    await page.goto('/proyectos');
+    const icons = page.locator('main svg[aria-hidden="true"]');
+    expect(await icons.count()).toBeGreaterThanOrEqual(10);
+  });
 });
 
 test.describe('Responsive layout (320px+)', () => {

@@ -1,7 +1,9 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon, { type UiIconName } from '../../components/Icon.astro';
 import { SITE } from '../../config/site';
+import { resolveProjectIconName, resolveTechIconName } from '../../lib/catppuccin-icons';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects');
@@ -16,12 +18,27 @@ const { Content } = await render(project);
 const { title, summary, domain, role, status, stack, highlights, repoUrl, demoUrl, docsUrl } =
   project.data;
 
+const projectIcon = `ctp:${resolveProjectIconName(project.id)}` as const;
+const stackItems = stack.map((tech) => ({
+  label: tech,
+  iconName: resolveTechIconName(tech),
+}));
+
+type ActionLink = {
+  label: string;
+  href: string;
+  icon: `ctp:${string}` | UiIconName;
+  primary: boolean;
+};
+
 const resolvedRepoUrl = repoUrl ?? SITE.projectRepoUrls[project.id];
-const actionLinks = [
-  resolvedRepoUrl ? { label: 'Ver repositorio →', href: resolvedRepoUrl, primary: true } : null,
-  demoUrl ? { label: 'Ver demo →', href: demoUrl, primary: false } : null,
-  docsUrl ? { label: 'Documentación →', href: docsUrl, primary: false } : null,
-].filter((item): item is NonNullable<typeof item> => item !== null);
+const actionLinks: ActionLink[] = [
+  resolvedRepoUrl
+    ? { label: 'Ver repositorio', href: resolvedRepoUrl, icon: 'github', primary: true }
+    : null,
+  demoUrl ? { label: 'Ver demo', href: demoUrl, icon: 'external-link', primary: false } : null,
+  docsUrl ? { label: 'Documentación', href: docsUrl, icon: 'ctp:readme', primary: false } : null,
+].filter((item): item is ActionLink => item !== null);
 ---
 
 <BaseLayout title={title} description={summary} ogType="article">
@@ -29,16 +46,19 @@ const actionLinks = [
     <nav aria-label="Ruta de navegación" class="mb-6 text-sm">
       <a
         href="/proyectos"
-        class="text-accent hover:text-accent-hover inline-flex min-h-11 items-center gap-1 underline underline-offset-4"
+        class="text-accent hover:text-accent-hover inline-flex min-h-11 items-center gap-1.5 underline underline-offset-4"
       >
-        <span aria-hidden="true">←</span>
-        Volver a proyectos
+        <Icon name="arrow-left" size={15} />
+        <span>Volver a proyectos</span>
       </a>
     </nav>
 
     <header class="border-border border-b pb-8">
       <div class="text-ink-muted mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs">
-        <span>{domain}</span>
+        <span class="inline-flex items-center gap-1.5">
+          <Icon name={projectIcon} size={16} />
+          <span>{domain}</span>
+        </span>
         <span aria-hidden="true">·</span>
         <span>{status}</span>
       </div>
@@ -70,9 +90,10 @@ const actionLinks = [
       </dl>
 
       <ul class="m-0 mt-5 flex list-none flex-wrap gap-1.5 p-0" aria-label="Stack tecnológico">
-        {stack.map((tech) => (
-          <li class="border-border bg-surface-raised text-ink-muted rounded border px-2.5 py-1 font-mono text-xs">
-            {tech}
+        {stackItems.map((tech) => (
+          <li class="border-border bg-surface-raised text-ink-muted inline-flex items-center gap-1.5 rounded border px-2.5 py-1 font-mono text-xs">
+            {tech.iconName && <Icon name={`ctp:${tech.iconName}`} size={14} />}
+            <span>{tech.label}</span>
           </li>
         ))}
       </ul>
@@ -85,13 +106,14 @@ const actionLinks = [
               target="_blank"
               rel="noopener noreferrer"
               class:list={[
-                'inline-flex min-h-11 items-center rounded px-4 py-2 text-sm font-semibold no-underline',
+                'inline-flex min-h-11 items-center gap-2 rounded px-4 py-2 text-sm font-semibold no-underline',
                 link.primary
-                  ? 'bg-accent hover:bg-accent-hover text-white'
+                  ? 'bg-accent hover:bg-accent-hover text-on-accent'
                   : 'border-border-strong bg-surface-raised text-ink hover:border-accent hover:text-accent border',
               ]}
             >
-              {link.label}
+              <Icon name={link.icon} size={15} />
+              <span>{link.label}</span>
             </a>
           ))}
         </div>

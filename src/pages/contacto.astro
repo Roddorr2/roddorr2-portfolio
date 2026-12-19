@@ -1,6 +1,57 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon, { type UiIconName } from '../components/Icon.astro';
 import { SITE } from '../config/site';
+
+type ContactCard = {
+  icon: `ctp:${string}` | UiIconName;
+  title: string;
+  description: string;
+  href: string;
+  linkLabel: string;
+  external: boolean;
+};
+
+const cards: ContactCard[] = [
+  SITE.contact.email
+    ? {
+        icon: 'mail',
+        title: 'Correo electrónico',
+        description: 'Canal más rápido para entrevistas o consultas.',
+        href: `mailto:${SITE.contact.email}`,
+        linkLabel: SITE.contact.email,
+        external: false,
+      }
+    : null,
+  {
+    icon: 'ctp:pdf',
+    title: 'Curriculum Vitae',
+    description: 'Versión estática en PDF lista para descargar.',
+    href: SITE.cvPath,
+    linkLabel: 'Descargar CV (PDF)',
+    external: false,
+  },
+  SITE.contact.githubUrl
+    ? {
+        icon: 'github',
+        title: 'GitHub',
+        description: 'Repositorios, pruebas, ADRs y pipelines de CI.',
+        href: SITE.contact.githubUrl,
+        linkLabel: 'Ver perfil de GitHub',
+        external: true,
+      }
+    : null,
+  SITE.contact.linkedinUrl
+    ? {
+        icon: 'linkedin',
+        title: 'LinkedIn',
+        description: 'Trayectoria, formación y mensajes directos.',
+        href: SITE.contact.linkedinUrl,
+        linkLabel: 'Ver perfil de LinkedIn',
+        external: true,
+      }
+    : null,
+].filter((item): item is ContactCard => item !== null);
 ---
 
 <BaseLayout
@@ -20,59 +71,24 @@ import { SITE } from '../config/site';
     </header>
 
     <div class="grid gap-4 sm:grid-cols-2">
-      {SITE.contact.email && (
+      {cards.map((card) => (
         <div class="border-border bg-surface-raised rounded-md border p-6">
-          <h2 class="text-ink text-base font-semibold">Correo electrónico</h2>
-          <p class="text-ink-muted mt-1 text-sm">Canal más rápido para entrevistas o consultas.</p>
+          <div class="flex items-center gap-2">
+            <Icon name={card.icon} size={18} />
+            <h2 class="text-ink text-base font-semibold">{card.title}</h2>
+          </div>
+          <p class="text-ink-muted mt-1.5 text-sm">{card.description}</p>
           <a
-            href={`mailto:${SITE.contact.email}`}
-            class="text-accent hover:text-accent-hover mt-4 inline-flex min-h-11 items-center font-mono text-sm underline underline-offset-4"
+            href={card.href}
+            target={card.external ? '_blank' : undefined}
+            rel={card.external ? 'noopener noreferrer' : undefined}
+            class="text-accent hover:text-accent-hover mt-4 inline-flex min-h-11 items-center gap-1.5 font-mono text-sm underline underline-offset-4"
           >
-            {SITE.contact.email}
+            <span>{card.linkLabel}</span>
+            <Icon name={card.external ? 'external-link' : 'arrow-right'} size={14} />
           </a>
         </div>
-      )}
-
-      <div class="border-border bg-surface-raised rounded-md border p-6">
-        <h2 class="text-ink text-base font-semibold">Curriculum Vitae</h2>
-        <p class="text-ink-muted mt-1 text-sm">Versión estática en PDF lista para descargar.</p>
-        <a
-          href={SITE.cvPath}
-          class="text-accent hover:text-accent-hover mt-4 inline-flex min-h-11 items-center font-mono text-sm underline underline-offset-4"
-        >
-          Descargar CV (PDF) →
-        </a>
-      </div>
-
-      {SITE.contact.githubUrl && (
-        <div class="border-border bg-surface-raised rounded-md border p-6">
-          <h2 class="text-ink text-base font-semibold">GitHub</h2>
-          <p class="text-ink-muted mt-1 text-sm">Repositorios, pruebas, ADRs y pipelines de CI.</p>
-          <a
-            href={SITE.contact.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-accent hover:text-accent-hover mt-4 inline-flex min-h-11 items-center font-mono text-sm underline underline-offset-4"
-          >
-            Ver perfil de GitHub →
-          </a>
-        </div>
-      )}
-
-      {SITE.contact.linkedinUrl && (
-        <div class="border-border bg-surface-raised rounded-md border p-6">
-          <h2 class="text-ink text-base font-semibold">LinkedIn</h2>
-          <p class="text-ink-muted mt-1 text-sm">Trayectoria, formación y mensajes directos.</p>
-          <a
-            href={SITE.contact.linkedinUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-accent hover:text-accent-hover mt-4 inline-flex min-h-11 items-center font-mono text-sm underline underline-offset-4"
-          >
-            Ver perfil de LinkedIn →
-          </a>
-        </div>
-      )}
+      ))}
     </div>
 
     {SITE.contact.locationAndAvailability && (

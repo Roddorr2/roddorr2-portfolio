@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
 ---
 
 <BaseLayout title="Página no encontrada" description="La ruta solicitada no existe en este sitio.">
@@ -13,15 +14,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <div class="mt-6 flex flex-wrap gap-3">
       <a
         href="/"
-        class="bg-accent hover:bg-accent-hover inline-flex min-h-11 items-center rounded px-5 py-2.5 text-sm font-semibold text-white no-underline"
+        class="bg-accent hover:bg-accent-hover text-on-accent inline-flex min-h-11 items-center gap-1.5 rounded px-5 py-2.5 text-sm font-semibold no-underline"
       >
-        Ir al inicio
+        <Icon name="arrow-left" size={15} />
+        <span>Ir al inicio</span>
       </a>
       <a
         href="/proyectos"
-        class="border-border-strong bg-surface-raised text-ink hover:border-accent hover:text-accent inline-flex min-h-11 items-center rounded border px-5 py-2.5 text-sm font-semibold no-underline"
+        class="border-border-strong bg-surface-raised text-ink hover:border-accent hover:text-accent inline-flex min-h-11 items-center gap-1.5 rounded border px-5 py-2.5 text-sm font-semibold no-underline"
       >
-        Ver proyectos
+        <span>Ver proyectos</span>
+        <Icon name="arrow-right" size={15} />
       </a>
     </div>
   </section>

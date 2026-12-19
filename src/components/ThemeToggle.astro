@@ -1,0 +1,52 @@
+---
+import Icon from './Icon.astro';
+---
+
+<button
+  type="button"
+  data-theme-toggle
+  aria-label="Cambiar tema de color"
+  class="border-border-strong bg-surface-raised text-ink hover:border-accent hover:text-accent inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded border px-2.5 py-1"
+>
+  <span class="theme-icon-dark" aria-hidden="true">
+    <Icon name="moon" size={16} />
+  </span>
+  <span class="theme-icon-light" aria-hidden="true">
+    <Icon name="sun" size={16} />
+  </span>
+</button>
+
+<script is:inline>
+  (function () {
+    const button = document.querySelector('[data-theme-toggle]');
+    if (!button) return;
+
+    function getCurrentTheme() {
+      const attr = document.documentElement.getAttribute('data-theme');
+      if (attr === 'dark' || attr === 'light') return attr;
+      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+
+    function syncLabel(theme) {
+      button.setAttribute('aria-pressed', String(theme === 'dark'));
+      button.setAttribute(
+        'aria-label',
+        theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro',
+      );
+      button.setAttribute('title', theme === 'dark' ? 'Modo claro' : 'Modo oscuro');
+    }
+
+    syncLabel(getCurrentTheme());
+
+    button.addEventListener('click', function () {
+      const next = getCurrentTheme() === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try {
+        localStorage.setItem('theme', next);
+      } catch {
+        // Ignore storage restrictions
+      }
+      syncLabel(next);
+    });
+  })();
+</script>

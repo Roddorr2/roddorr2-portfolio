@@ -1,6 +1,34 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
 import { SITE } from '../config/site';
+
+const skillAreas = [
+  {
+    icon: 'ctp:folder-server' as const,
+    title: 'Desarrollo Web & Backend',
+    summary:
+      'Java 17 / Spring Boot, PHP 8.3 / Laravel, Go, TypeScript, Next.js, Vue 3, PostgreSQL, MySQL, WebSockets y diseño de APIs OpenAPI 3.1.',
+  },
+  {
+    icon: 'ctp:folder-tests' as const,
+    title: 'Calidad, Testing & SDET',
+    summary:
+      'Playwright E2E, accesibilidad WCAG 2.1 AA, Testcontainers, BDD/Gherkin, fuzzing y matrices de trazabilidad.',
+  },
+  {
+    icon: 'ctp:folder-core' as const,
+    title: 'Arquitectura & Proceso',
+    summary:
+      'Arquitectura Limpia / Hexagonal, DDD/CQRS, ADRs, Scrum, DoR/DoD, Conventional Commits y desarrollo basado en tronco.',
+  },
+  {
+    icon: 'ctp:workflow' as const,
+    title: 'CI/CD & Operaciones',
+    summary:
+      'GitHub Actions, Docker, migraciones Flyway, gates de cobertura y automatización de despliegues.',
+  },
+];
 ---
 
 <BaseLayout
@@ -33,37 +61,15 @@ import { SITE } from '../config/site';
       </h2>
 
       <div class="grid gap-4 sm:grid-cols-2">
-        <div class="border-border bg-surface-raised rounded-md border p-5">
-          <h3 class="text-ink mb-2 text-base font-semibold">Desarrollo Web & Backend</h3>
-          <p class="text-ink-muted text-sm leading-relaxed">
-            Java 17 / Spring Boot, PHP 8.3 / Laravel, Go, TypeScript, Next.js, Vue 3, PostgreSQL,
-            MySQL, WebSockets y diseño de APIs OpenAPI 3.1.
-          </p>
-        </div>
-
-        <div class="border-border bg-surface-raised rounded-md border p-5">
-          <h3 class="text-ink mb-2 text-base font-semibold">Calidad, Testing & SDET</h3>
-          <p class="text-ink-muted text-sm leading-relaxed">
-            Playwright E2E, accesibilidad WCAG 2.1 AA, Testcontainers, BDD/Gherkin, fuzzing y
-            matrices de trazabilidad.
-          </p>
-        </div>
-
-        <div class="border-border bg-surface-raised rounded-md border p-5">
-          <h3 class="text-ink mb-2 text-base font-semibold">Arquitectura & Proceso</h3>
-          <p class="text-ink-muted text-sm leading-relaxed">
-            Arquitectura Limpia / Hexagonal, DDD/CQRS, ADRs, Scrum, DoR/DoD, Conventional Commits y
-            desarrollo basado en tronco.
-          </p>
-        </div>
-
-        <div class="border-border bg-surface-raised rounded-md border p-5">
-          <h3 class="text-ink mb-2 text-base font-semibold">CI/CD & Operaciones</h3>
-          <p class="text-ink-muted text-sm leading-relaxed">
-            GitHub Actions, Docker, migraciones Flyway, gates de cobertura y automatización de
-            despliegues.
-          </p>
-        </div>
+        {skillAreas.map((area) => (
+          <div class="border-border bg-surface-raised rounded-md border p-5">
+            <div class="mb-2 flex items-center gap-2">
+              <Icon name={area.icon} size={18} />
+              <h3 class="text-ink text-base font-semibold">{area.title}</h3>
+            </div>
+            <p class="text-ink-muted text-sm leading-relaxed">{area.summary}</p>
+          </div>
+        ))}
       </div>
     </section>
 
@@ -79,15 +85,17 @@ import { SITE } from '../config/site';
     <div class="flex flex-wrap items-center gap-4 pt-2">
       <a
         href="/proyectos"
-        class="bg-accent hover:bg-accent-hover inline-flex min-h-11 items-center rounded px-5 py-2.5 text-sm font-semibold text-white no-underline"
+        class="bg-accent hover:bg-accent-hover text-on-accent inline-flex min-h-11 items-center gap-2 rounded px-5 py-2.5 text-sm font-semibold no-underline"
       >
-        Explorar casos de estudio
+        <span>Explorar casos de estudio</span>
+        <Icon name="arrow-right" size={15} />
       </a>
       <a
         href={SITE.cvPath}
-        class="border-border-strong bg-surface-raised text-ink hover:border-accent hover:text-accent inline-flex min-h-11 items-center rounded border px-5 py-2.5 text-sm font-semibold no-underline"
+        class="border-border-strong bg-surface-raised text-ink hover:border-accent hover:text-accent inline-flex min-h-11 items-center gap-2 rounded border px-5 py-2.5 text-sm font-semibold no-underline"
       >
-        Descargar CV (PDF)
+        <Icon name="ctp:pdf" size={15} />
+        <span>Descargar CV (PDF)</span>
       </a>
     </div>
   </div>
