@@ -1,4 +1,7 @@
 ---
+import Icon from './Icon.astro';
+import { resolveProjectIconName, resolveTechIconName } from '../lib/catppuccin-icons';
+
 interface Props {
   slug: string;
   title: string;
@@ -11,12 +14,20 @@ interface Props {
 
 const { slug, title, summary, domain, status, stack, headingLevel = 'h2' } = Astro.props;
 const Heading = headingLevel;
+const projectIcon = `ctp:${resolveProjectIconName(slug)}` as const;
+const visibleStack = stack.slice(0, 6).map((tech) => ({
+  label: tech,
+  iconName: resolveTechIconName(tech),
+}));
 ---
 
 <article class="border-border bg-surface-raised flex h-full flex-col justify-between rounded-md border p-6">
   <div>
     <div class="text-ink-muted mb-3 flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
-      <span>{domain}</span>
+      <span class="inline-flex items-center gap-1.5">
+        <Icon name={projectIcon} size={15} />
+        <span>{domain}</span>
+      </span>
       <span>{status}</span>
     </div>
 
@@ -31,9 +42,10 @@ const Heading = headingLevel;
 
   <div class="space-y-4">
     <ul class="m-0 flex list-none flex-wrap gap-1.5 p-0" aria-label={`Tecnologías de ${title}`}>
-      {stack.slice(0, 6).map((tech) => (
-        <li class="border-border bg-surface text-ink-muted rounded border px-2 py-0.5 font-mono text-xs">
-          {tech}
+      {visibleStack.map((tech) => (
+        <li class="border-border bg-surface text-ink-muted inline-flex items-center gap-1.5 rounded border px-2 py-0.5 font-mono text-xs">
+          {tech.iconName && <Icon name={`ctp:${tech.iconName}`} size={13} />}
+          <span>{tech.label}</span>
         </li>
       ))}
     </ul>
@@ -41,10 +53,10 @@ const Heading = headingLevel;
     <div>
       <a
         href={`/proyectos/${slug}`}
-        class="text-accent hover:text-accent-hover inline-flex min-h-11 items-center gap-1 text-sm font-medium underline underline-offset-4"
+        class="text-accent hover:text-accent-hover inline-flex min-h-11 items-center gap-1.5 text-sm font-medium underline underline-offset-4"
       >
-        Leer caso de estudio
-        <span aria-hidden="true">→</span>
+        <span>Leer caso de estudio</span>
+        <Icon name="arrow-right" size={15} />
       </a>
     </div>
   </div>

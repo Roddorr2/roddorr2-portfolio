@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import { SITE } from '../../config/site';
 
@@ -42,21 +43,22 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
     <h2 id="other-projects-heading" class="text-ink mb-3 text-lg font-semibold">
       Otros proyectos
     </h2>
-    <p class="text-ink-muted text-sm leading-relaxed">
-      <strong class="text-ink font-medium">{SITE.creditScoringMention.title}:</strong>{' '}
-      {SITE.creditScoringMention.summary}
+    <p class="text-ink-muted flex flex-wrap items-center gap-1.5 text-sm leading-relaxed">
+      <Icon name="ctp:benchmark" size={16} />
+      <span>
+        <strong class="text-ink font-medium">{SITE.creditScoringMention.title}:</strong>{' '}
+        {SITE.creditScoringMention.summary}
+      </span>
       {SITE.creditScoringMention.url && (
-        <>
-          {' '}
-          <a
-            href={SITE.creditScoringMention.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-accent hover:text-accent-hover underline underline-offset-4"
-          >
-            Ver repositorio
-          </a>
-        </>
+        <a
+          href={SITE.creditScoringMention.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-accent hover:text-accent-hover inline-flex items-center gap-1 underline underline-offset-4"
+        >
+          <span>Ver repositorio</span>
+          <Icon name="external-link" size={14} />
+        </a>
       )}
     </p>
   </section>

@@ -9,17 +9,24 @@
 
 Defined in `src/styles/global.css` via Tailwind CSS v4 `@theme`:
 
-### Color Palette (High Contrast — WCAG 2.1 AA/AAA)
+### Color Palette — Dual Theme (Catppuccin Latte & Catppuccin Mocha)
 
-| Token                    | Hex       | Usage                                            | Contrast vs `#FAFAFA`                    |
-| ------------------------ | --------- | ------------------------------------------------ | ---------------------------------------- |
-| `--color-surface`        | `#FAFAFA` | Page background                                  | —                                        |
-| `--color-surface-raised` | `#FFFFFF` | Elevated cards / callout surfaces                | —                                        |
-| `--color-ink`            | `#111827` | Primary headings & body text                     | `16.9:1` (AAA)                           |
-| `--color-ink-muted`      | `#4B5563` | Secondary descriptions & metadata                | `7.2:1` (AAA)                            |
-| `--color-border`         | `#E5E7EB` | Hairline dividers & card borders                 | —                                        |
-| `--color-accent`         | `#1D4ED8` | Primary links, active indicators, focus outlines | `6.4:1` (AA Large / AAA Normal on white) |
-| `--color-accent-hover`   | `#1E40AF` | Hover/active state for primary controls          | `8.5:1` (AAA)                            |
+Defined in `src/styles/global.css` via CSS custom properties (`:root` for Latte light, `@media (prefers-color-scheme: dark)` + `:root[data-theme='dark']` for Mocha dark):
+
+| Semantic Token        | Light (Catppuccin Latte)         | Dark (Catppuccin Mocha)           | Usage                         |
+| --------------------- | -------------------------------- | --------------------------------- | ----------------------------- |
+| `--ui-surface`        | `#EFF1F5` (Latte Base)           | `#1E1E2E` (Mocha Base)            | Page background               |
+| `--ui-surface-raised` | `#FFFFFF`                        | `#181825` (Mocha Mantle)          | Elevated cards & callouts     |
+| `--ui-ink`            | `#4C4F69` (Latte Text, `7.1:1+`) | `#CDD6F4` (Mocha Text, `11.5:1+`) | Primary headings & body text  |
+| `--ui-ink-muted`      | `#5C5F77` (`5.7:1+`)             | `#BAC2DE` (Subtext1, `9.3:1+`)    | Secondary copy & metadata     |
+| `--ui-border`         | `#CCD0DA` (Latte Surface0)       | `#313244` (Mocha Surface0)        | Hairline dividers & borders   |
+| `--ui-accent`         | `#1A56DB` (`5.5:1+` on Base)     | `#89B4FA` (Mocha Blue, `8.0:1+`)  | Links, active states, focus   |
+| `--ui-on-accent`      | `#FFFFFF`                        | `#11111B` (Mocha Crust, `9.3:1+`) | Text/icons on primary buttons |
+
+### Iconography
+
+- Official **Catppuccin Icons** (`@iconify-json/catppuccin`, build-time inline SVG, zero runtime JS) mapped from Macchiato hexes onto CSS custom properties (`--ctp-*`) so every technology and domain icon automatically adapts between **Latte** and **Mocha**.
+- Companion UI icons (`mail`, `github`, `linkedin`, arrows, `sun`/`moon`) share the same 16×16 stroke style and `--ctp-*` palette tokens.
 
 ### Typography
 

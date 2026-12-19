@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import { SITE } from '../config/site';
@@ -8,6 +9,27 @@ import { SITE } from '../config/site';
 const projects = (await getCollection('projects'))
   .filter((entry) => entry.data.featured)
   .sort((a, b) => a.data.order - b.data.order);
+
+const engineeringPillars = [
+  {
+    icon: 'ctp:folder-core' as const,
+    title: 'Arquitectura explícita',
+    description:
+      'Separación clara de responsabilidades (hexagonal, DDD o diseño modular según el problema) y tradeoffs documentados por escrito.',
+  },
+  {
+    icon: 'ctp:playwright' as const,
+    title: 'Calidad automatizada',
+    description:
+      'Pruebas E2E e integración con Testcontainers, contratos OpenAPI, fuzzing, accesibilidad y benchmarks repetibles.',
+  },
+  {
+    icon: 'ctp:workflow' as const,
+    title: 'SDLC y CI/CD reales',
+    description:
+      'Historias de usuario en Gherkin, DoR/DoD, Conventional Commits, matrices de trazabilidad y pipelines que bloquean regresiones.',
+  },
+];
 ---
 
 <BaseLayout title={SITE.defaultTitle} description={SITE.defaultDescription}>
@@ -26,21 +48,24 @@ const projects = (await getCollection('projects'))
     <div class="mt-8 flex flex-wrap items-center gap-3">
       <a
         href="/proyectos"
-        class="bg-accent hover:bg-accent-hover inline-flex min-h-11 items-center rounded px-5 py-2.5 text-sm font-semibold text-white no-underline"
+        class="bg-accent hover:bg-accent-hover text-on-accent inline-flex min-h-11 items-center gap-2 rounded px-5 py-2.5 text-sm font-semibold no-underline"
       >
-        Ver proyectos
+        <span>Ver proyectos</span>
+        <Icon name="arrow-right" size={15} />
       </a>
       <a
         href="/contacto"
-        class="border-border-strong bg-surface-raised text-ink hover:border-accent hover:text-accent inline-flex min-h-11 items-center rounded border px-5 py-2.5 text-sm font-semibold no-underline"
+        class="border-border-strong bg-surface-raised text-ink hover:border-accent hover:text-accent inline-flex min-h-11 items-center gap-2 rounded border px-5 py-2.5 text-sm font-semibold no-underline"
       >
-        Contacto
+        <Icon name="mail" size={15} />
+        <span>Contacto</span>
       </a>
       <a
         href={SITE.cvPath}
-        class="text-accent hover:text-accent-hover inline-flex min-h-11 items-center px-2 py-2.5 text-sm font-medium underline underline-offset-4"
+        class="text-accent hover:text-accent-hover inline-flex min-h-11 items-center gap-1.5 px-2 py-2.5 text-sm font-medium underline underline-offset-4"
       >
-        Descargar CV (PDF)
+        <Icon name="ctp:pdf" size={15} />
+        <span>Descargar CV (PDF)</span>
       </a>
     </div>
   </section>
@@ -60,31 +85,26 @@ const projects = (await getCollection('projects'))
       </div>
       <a
         href="/proyectos"
-        class="text-accent hover:text-accent-hover inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-4"
+        class="text-accent hover:text-accent-hover inline-flex min-h-11 items-center gap-1.5 text-sm font-medium underline underline-offset-4"
       >
-        Ver índice completo →
+        <span>Ver índice completo</span>
+        <Icon name="arrow-right" size={15} />
       </a>
     </div>
 
-    {projects.length > 0 ? (
-      <div class="grid gap-5 md:grid-cols-2">
-        {projects.map((project) => (
-          <ProjectCard
-            slug={project.id}
-            title={project.data.title}
-            summary={project.data.summary}
-            domain={project.data.domain}
-            status={project.data.status}
-            stack={project.data.stack}
-            headingLevel="h3"
-          />
-        ))}
-      </div>
-    ) : (
-      <p class="border-border bg-surface-raised text-ink-muted rounded-md border p-6 text-sm">
-        Los casos de estudio MDX están en preparación.
-      </p>
-    )}
+    <div class="grid gap-5 md:grid-cols-2">
+      {projects.map((project) => (
+        <ProjectCard
+          slug={project.id}
+          title={project.data.title}
+          summary={project.data.summary}
+          domain={project.data.domain}
+          status={project.data.status}
+          stack={project.data.stack}
+          headingLevel="h3"
+        />
+      ))}
+    </div>
   </section>
 
   <section class="pt-12 sm:pt-16" aria-labelledby="engineering-layer-heading">
@@ -95,27 +115,15 @@ const projects = (await getCollection('projects'))
     />
 
     <div class="grid gap-5 sm:grid-cols-3">
-      <div class="border-border bg-surface-raised rounded-md border p-5">
-        <h3 class="text-ink mb-2 text-base font-semibold">Arquitectura explícita</h3>
-        <p class="text-ink-muted text-sm leading-relaxed">
-          Separación clara de responsabilidades (hexagonal, DDD o diseño modular según el problema)
-          y tradeoffs documentados por escrito.
-        </p>
-      </div>
-      <div class="border-border bg-surface-raised rounded-md border p-5">
-        <h3 class="text-ink mb-2 text-base font-semibold">Calidad automatizada</h3>
-        <p class="text-ink-muted text-sm leading-relaxed">
-          Pruebas E2E e integración con Testcontainers, contratos OpenAPI, fuzzing, accesibilidad y
-          benchmarks repetibles.
-        </p>
-      </div>
-      <div class="border-border bg-surface-raised rounded-md border p-5">
-        <h3 class="text-ink mb-2 text-base font-semibold">SDLC y CI/CD reales</h3>
-        <p class="text-ink-muted text-sm leading-relaxed">
-          Historias de usuario en Gherkin, DoR/DoD, Conventional Commits, matrices de trazabilidad y
-          pipelines que bloquean regresiones.
-        </p>
-      </div>
+      {engineeringPillars.map((pillar) => (
+        <div class="border-border bg-surface-raised rounded-md border p-5">
+          <div class="mb-2.5 flex items-center gap-2">
+            <Icon name={pillar.icon} size={18} />
+            <h3 class="text-ink text-base font-semibold">{pillar.title}</h3>
+          </div>
+          <p class="text-ink-muted text-sm leading-relaxed">{pillar.description}</p>
+        </div>
+      ))}
     </div>
   </section>
 </BaseLayout>

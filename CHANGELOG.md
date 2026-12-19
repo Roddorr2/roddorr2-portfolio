@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Official Catppuccin icons (`@iconify-json/catppuccin`, build-time inline SVGs mapped to CSS variables) and matching UI icons across navigation, CTAs, project cards, stack badges, skills, contact cards, and footer.
+- Dual-theme Catppuccin Latte (light) & Catppuccin Mocha (dark) design tokens supporting automatic `prefers-color-scheme` and an accessible header theme toggle, verified with axe-core WCAG 2.1 AA in both themes.
+
 ### Fixed
 
 - Removed duplicate conditional blocks in `Footer.astro` and `proyectos/[slug].astro`, stripped meta self-referential stack copy from footer/home/about UI, and added a Playwright assertion preventing duplicate footer links.
