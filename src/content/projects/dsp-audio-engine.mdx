@@ -1,0 +1,54 @@
+---
+title: 'DSP Audio Engine'
+summary: 'Motor de procesamiento digital de audio en Go 1.23 sin dependencias externas: decodificación WAV, detección de pitch (HPS/picos), STFT, CLI y monitor web local.'
+domain: 'Sistemas & DSP · Alto Rendimiento en Go'
+role: 'TODO(content): Confirmar si fue proyecto individual o especificar rol'
+status: 'Implementado con CI y benchmarks'
+stack:
+  - 'Go 1.23'
+  - 'Zero External Deps'
+  - 'WAV / STFT / HPS'
+  - 'CLI + Local Web Monitor'
+  - 'Fuzzing'
+  - 'GitHub Actions Matrix'
+featured: true
+order: 4
+highlights:
+  - 'Go 1.23 con cero dependencias externas (solo biblioteca estándar)'
+  - 'Benchmarks reportados: ~500x tiempo real, error máx. ~3 cents, 0 allocs/op por ventana'
+  - 'Gate de cobertura >85%, pruebas de fuzzing y matriz de CI'
+  - 'Interfaz CLI y monitor web local para inspección de señal y pitch'
+---
+
+## Problema
+
+Las utilidades de análisis espectral y detección de frecuencia fundamental (pitch) suelen depender de bibliotecas C/C++ pesadas o generar presión de memoria al procesar ventanas de audio continuamente. El objetivo fue construir un motor DSP autocontenido, determinista, auditable y rápido usando únicamente la biblioteca estándar de Go.
+
+## Mi rol
+
+- `TODO(content):` Confirmar autoría individual (o detallar componentes implementados: decodificador WAV, STFT, HPS, CLI, monitor web local y suite de benchmarks/fuzzing).
+
+## Decisiones técnicas clave
+
+- **Cero dependencias externas en Go 1.23:** Todo el motor —decodificación **WAV**, transformada de Fourier de tiempo corto (**STFT**), detección de pitch mediante **Harmonic Product Spectrum (HPS)** y búsqueda de picos, CLI y monitor web local— se implementó con la biblioteca estándar de Go.
+- **Diseño libre de asignaciones en el hot path (`0 allocs/op` por ventana):** Se reutilizan buffers preasignados por ventana de análisis para evitar presión sobre el garbage collector durante procesamiento intensivo.
+- **Calidad defensiva desde CI:** Se incorporó **fuzzing** (para robustecer el decodificador WAV y el análisis ante entradas malformadas), un **gate de cobertura superior al 85%** y una **matriz de CI** para validar ejecuciones reproducibles.
+
+## Resultados y evidencia
+
+Métricas reportadas por la suite de benchmarks y CI del proyecto:
+
+- **Rendimiento:** `~500x` tiempo real.
+- **Precisión de pitch:** error máximo aproximado de `~3 cents`.
+- **Memoria en procesamiento por ventana:** `0 allocs/op` por ventana.
+- **Calidad y pruebas:** gate de cobertura `>85%`, pruebas de fuzzing y matriz de CI.
+- `TODO(content):` Enlazar directamente al output de `go test -bench` / workflow de GitHub Actions en el repositorio para verificación directa por un tech lead.
+
+## Qué aprendí
+
+- `TODO(content):` Documentar 2–3 aprendizajes técnicos concretos (por ejemplo, optimización de `0 allocs/op` en Go, trade-offs entre HPS y detección por picos o casos límite encontrados por fuzzing).
+
+## Enlaces
+
+- **Repositorio:** `TODO(content): Añadir URL del repositorio de DSP Audio Engine`
+- **Benchmarks / Documentación:** `TODO(content): Añadir enlace directo a benchmarks o docs del repo`
