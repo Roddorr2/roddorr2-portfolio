@@ -7,11 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-19
+
 ### Added
 
-- Initial project scaffold, quality tooling (ESLint, Prettier, Husky, lint-staged, commitlint), and CI workflow skeleton.
-- Complete SDLC documentation under `docs/` (vision & scope, FR/NFR, Gherkin user stories, roadmap/DoR/DoD, architecture overview, ADR-001 to ADR-005, design system, test strategy/traceability matrix, release notes, and retrospective log).
-- Base layout (`lang="es"`), editorial design tokens, responsive header/footer, SEO/Open Graph metadata, favicon, `robots.txt`, static placeholder `/cv.pdf`, Content Collections schema, and MVP routes (`/`, `/proyectos`, `/proyectos/[slug]`, `/sobre-mi`, `/contacto`, `/404`).
-- Four MDX project case studies (`stockpulse`, `folium`, `dental-caries-app`, `dsp-audio-engine`) validated by strict Zod schema and structured under the 6-part engineering template.
-- Playwright E2E suite (`tests/e2e/portfolio.spec.ts`) and `@axe-core/playwright` WCAG 2.1 AA accessibility suite (`tests/e2e/a11y.spec.ts`) wired into GitHub Actions CI (31 tests green).
-- Lighthouse CI configuration (`lighthouserc.json`) enforcing `>= 95` across Performance, Accessibility, Best Practices, SEO and `CLS <= 0.01`, wired into GitHub Actions CI (verified `100/100/100/100` across all 5 audited routes).
+- Project scaffold with Astro `7.5.2`, TypeScript strict, Tailwind CSS v4, `@astrojs/mdx`, `@astrojs/sitemap`, ESLint 10, Prettier, Husky, `lint-staged`, `commitlint`, and GitHub Issue/PR templates.
+- Full SDLC documentation under `docs/` (vision & scope, FR/NFR, Gherkin user stories, roadmap/DoR/DoD, architecture overview, ADR-001 to ADR-005, design system, testing strategy & verified traceability matrix, Cloudflare Pages release notes, and `v0.1.0` retrospective).
+- Base layout (`lang="es"`, SEO/Open Graph/canonical/skip-link), editorial design tokens, responsive Header/Footer, favicon, `robots.txt`, valid placeholder `/cv.pdf`, and MVP routes (`/`, `/proyectos`, `/proyectos/[slug]`, `/sobre-mi`, `/contacto`, `/404`).
+- Four Zod-validated MDX case studies (`stockpulse`, `folium`, `dental-caries-app`, `dsp-audio-engine`) following the 6-section template plus one-line Credit Scoring mention on `/proyectos`.
+- Playwright E2E suite (`tests/e2e/portfolio.spec.ts`) and `@axe-core/playwright` WCAG 2.1 AA suite (`tests/e2e/a11y.spec.ts`) with 31 passing checks wired into GitHub Actions CI.
+- Lighthouse CI (`lighthouserc.json`) enforcing `>= 95` across Performance, Accessibility, Best Practices, SEO and `CLS <= 0.01`, wired into CI (verified `100/100/100/100` across all 5 audited routes).
+- Polished `README.md` with setup instructions, scripts, architecture summary, quality gates, and CI/Lighthouse badges.

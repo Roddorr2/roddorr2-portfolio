@@ -23,19 +23,19 @@ Because the site is 100% static with no complex client-side state, testing focus
 
 ## 2. Traceability Matrix (`FR / NFR → US → Test → Status`)
 
-| Req ID   | User Story | Verification / Test File                                                          | Branch / Commit                               | Status  |
-| -------- | ---------- | --------------------------------------------------------------------------------- | --------------------------------------------- | ------- |
-| `FR-01`  | `US-01`    | `tests/e2e/portfolio.spec.ts` (Home CTAs & positioning)                           | `feat/layout-mvp-pages`, `test/e2e-a11y`      | Planned |
-| `FR-02`  | `US-02`    | `tests/e2e/portfolio.spec.ts` (Projects index + Credit Scoring line)              | `feat/layout-mvp-pages`, `test/e2e-a11y`      | Planned |
-| `FR-03`  | `US-03`    | `tests/e2e/portfolio.spec.ts` (4 MDX case studies + 6 sections) + Zod build check | `feat/case-studies`, `test/e2e-a11y`          | Planned |
-| `FR-04`  | `US-04`    | `tests/e2e/portfolio.spec.ts` (`/cv.pdf` HTTP 200 + `application/pdf`)            | `feat/layout-mvp-pages`, `test/e2e-a11y`      | Planned |
-| `FR-05`  | `US-05`    | `tests/e2e/portfolio.spec.ts` (`/sobre-mi` smoke & headings)                      | `feat/layout-mvp-pages`, `test/e2e-a11y`      | Planned |
-| `FR-06`  | `US-06`    | `tests/e2e/portfolio.spec.ts` (`/contacto` mailto/GitHub/LinkedIn + `rel`)        | `feat/layout-mvp-pages`, `test/e2e-a11y`      | Planned |
-| `FR-07`  | `US-07`    | `tests/e2e/portfolio.spec.ts` (nav links, landmarks) & `tests/e2e/a11y.spec.ts`   | `feat/layout-mvp-pages`, `test/e2e-a11y`      | Planned |
-| `FR-08`  | `US-08`    | `tests/e2e/portfolio.spec.ts` (meta/OG/robots/sitemap) & `lighthouserc.json`      | `feat/layout-mvp-pages`, `perf/lighthouse-ci` | Planned |
-| `NFR-01` | `US-08`    | `lighthouserc.json` (`>= 95` all 4 categories)                                    | `perf/lighthouse-ci`                          | Planned |
-| `NFR-02` | `US-07`    | `tests/e2e/a11y.spec.ts` (axe-core WCAG 2.1 AA, 0 serious/critical)               | `test/e2e-a11y`                               | Planned |
-| `NFR-03` | `US-08`    | `lighthouserc.json` (`cumulative-layout-shift` assertion)                         | `perf/lighthouse-ci`                          | Planned |
-| `NFR-04` | `US-01`    | `tests/e2e/portfolio.spec.ts` (320px viewport no horizontal overflow)             | `test/e2e-a11y`                               | Planned |
-| `NFR-05` | `US-03`    | `tests/e2e/portfolio.spec.ts` (zero `console.error` / `pageerror`)                | `test/e2e-a11y`                               | Planned |
-| `NFR-06` | —          | `.github/workflows/ci.yml` (`lint`, `format:check`, `check`, `build`)             | `chore/scaffold-tooling-ci`                   | Active  |
+| Req ID   | User Story | Verification / Test File                                                                    | Branch / Commit                 | Status   |
+| -------- | ---------- | ------------------------------------------------------------------------------------------- | ------------------------------- | -------- |
+| `FR-01`  | `US-01`    | `tests/e2e/portfolio.spec.ts` (Home CTAs & positioning)                                     | `fd75035`, `44116cb`            | Verified |
+| `FR-02`  | `US-02`    | `tests/e2e/portfolio.spec.ts` (Projects index + Credit Scoring line)                        | `fd75035`, `44116cb`            | Verified |
+| `FR-03`  | `US-03`    | `tests/e2e/portfolio.spec.ts` (4 MDX case studies + 6 sections + honesty) + Zod build check | `9377f5d`, `44116cb`            | Verified |
+| `FR-04`  | `US-04`    | `tests/e2e/portfolio.spec.ts` (`/cv.pdf` HTTP 200 + `application/pdf` + `%PDF-`)            | `fd75035`, `44116cb`            | Verified |
+| `FR-05`  | `US-05`    | `tests/e2e/portfolio.spec.ts` (`/sobre-mi` smoke & headings)                                | `fd75035`, `44116cb`            | Verified |
+| `FR-06`  | `US-06`    | `tests/e2e/portfolio.spec.ts` (`/contacto` mailto/GitHub/LinkedIn + `rel`)                  | `fd75035`, `44116cb`            | Verified |
+| `FR-07`  | `US-07`    | `tests/e2e/portfolio.spec.ts` (nav links, landmarks) & `tests/e2e/a11y.spec.ts`             | `fd75035`, `44116cb`            | Verified |
+| `FR-08`  | `US-08`    | `tests/e2e/portfolio.spec.ts` (meta/OG/robots/sitemap) & `lighthouserc.json`                | `fd75035`, `c94f66d`            | Verified |
+| `NFR-01` | `US-08`    | `lighthouserc.json` (`100/100/100/100` across 5 core routes, gate `>= 95`)                  | `c94f66d`                       | Verified |
+| `NFR-02` | `US-07`    | `tests/e2e/a11y.spec.ts` (axe-core WCAG 2.1 AA, 0 serious/critical on all 8 routes)         | `44116cb`                       | Verified |
+| `NFR-03` | `US-08`    | `lighthouserc.json` (`cumulative-layout-shift <= 0.01`)                                     | `c94f66d`                       | Verified |
+| `NFR-04` | `US-01`    | `tests/e2e/portfolio.spec.ts` (320px viewport no horizontal overflow)                       | `44116cb`                       | Verified |
+| `NFR-05` | `US-03`    | `tests/e2e/portfolio.spec.ts` (zero `console.error` / `pageerror`)                          | `44116cb`                       | Verified |
+| `NFR-06` | —          | `.github/workflows/ci.yml` (`lint`, `format:check`, `check`, `build` in ~0.6s)              | `f6757a6`, `44116cb`, `c94f66d` | Verified |
