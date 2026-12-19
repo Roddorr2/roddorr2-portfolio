@@ -2,15 +2,15 @@
 
 ## 1. Milestones
 
-| Milestone                      | Focus                          | Key Deliverables                                                                                                             | Status      |
-| ------------------------------ | ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| **M0 — Discovery**             | Goals, personas, scope, stack  | Vision, FR/NFR, stack locked (Astro + TS + Tailwind + Playwright + LHCI)                                                     | Completed   |
-| **M1 — Design & Architecture** | System structure, ADRs, tokens | Architecture overview, ADR-001 to ADR-005, design tokens, wireframe notes                                                    | Completed   |
-| **M2 — MVP Core**              | Site skeleton & primary routes | Base layout, nav/footer, SEO/OG, Home, Projects index, About, Contact, CV placeholder                                        | In Progress |
-| **M3 — Case Studies**          | Technical depth                | Typed MDX collection + 4 case studies (StockPulse, Folium, Dental Caries App, DSP Audio Engine)                              | Planned     |
-| **M4 — Quality Gates**         | Automated verification         | Playwright E2E, `@axe-core/playwright` (WCAG 2.1 AA), Lighthouse CI (`>= 95`) wired into CI                                  | Planned     |
-| **M5 — Launch (`v0.1.0`)**     | Release & deployment           | Cloudflare Pages live preview/prod, polished README with badges, `CHANGELOG.md`, `v0.1.0` tag, tracked `TODO(content)` issue | Planned     |
-| **M6 — Iteration (`v0.2.0+`)** | Post-MVP enhancements          | English localization (`/en/`), real content replacement, optional blog, optional dark mode                                   | Backlog     |
+| Milestone                      | Focus                          | Key Deliverables                                                                                             | Status      |
+| ------------------------------ | ------------------------------ | ------------------------------------------------------------------------------------------------------------ | ----------- |
+| **M0 — Discovery**             | Goals, personas, scope, stack  | Vision, FR/NFR, stack locked (Astro + TS + Tailwind + Playwright + LHCI)                                     | Completed   |
+| **M1 — Design & Architecture** | System structure, ADRs, tokens | Architecture overview, ADR-001 to ADR-005, design tokens, wireframe notes                                    | Completed   |
+| **M2 — MVP Core**              | Site skeleton & primary routes | Base layout, nav/footer, SEO/OG, Home, Projects index, About, Contact, CV placeholder                        | Completed   |
+| **M3 — Case Studies**          | Technical depth                | Typed MDX collection + 4 case studies (StockPulse, Folium, Dental Caries App, DSP Audio Engine)              | Completed   |
+| **M4 — Quality Gates**         | Automated verification         | Playwright E2E, `@axe-core/playwright` (WCAG 2.1 AA), Lighthouse CI (`>= 95`) wired into CI                  | Completed   |
+| **M5 — Launch (`v0.1.0`)**     | Release & deployment           | `README.md`, `CHANGELOG.md`, tag `v0.1.0` locally ready; pending GitHub remote + Cloudflare Pages connection | In Progress |
+| **M6 — Iteration (`v0.2.0+`)** | Post-MVP enhancements          | English localization (`/en/`), real content replacement, optional blog, optional dark mode                   | Backlog     |
 
 ## 2. Definition of Ready (DoR)
 
