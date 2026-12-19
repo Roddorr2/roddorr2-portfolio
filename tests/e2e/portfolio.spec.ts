@@ -56,6 +56,12 @@ test.describe('Smoke, landmarks, metadata & runtime errors', () => {
       const visibleText = await page.locator('body').innerText();
       expect(visibleText).not.toMatch(/TODO\s*\(|TODO:/i);
 
+      const footerLinkLabels = await page
+        .getByRole('contentinfo')
+        .getByRole('link')
+        .allInnerTexts();
+      expect(new Set(footerLinkLabels).size).toBe(footerLinkLabels.length);
+
       expect(errors).toEqual([]);
     });
   }

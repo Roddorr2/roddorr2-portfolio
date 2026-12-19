@@ -17,7 +17,11 @@ const { title, summary, domain, role, status, stack, highlights, repoUrl, demoUr
   project.data;
 
 const resolvedRepoUrl = repoUrl ?? SITE.projectRepoUrls[project.id];
-const hasProjectLinks = Boolean(resolvedRepoUrl || demoUrl || docsUrl);
+const actionLinks = [
+  resolvedRepoUrl ? { label: 'Ver repositorio →', href: resolvedRepoUrl, primary: true } : null,
+  demoUrl ? { label: 'Ver demo →', href: demoUrl, primary: false } : null,
+  docsUrl ? { label: 'Documentación →', href: docsUrl, primary: false } : null,
+].filter((item): item is NonNullable<typeof item> => item !== null);
 ---
 
 <BaseLayout title={title} description={summary} ogType="article">
@@ -73,38 +77,23 @@ const hasProjectLinks = Boolean(resolvedRepoUrl || demoUrl || docsUrl);
         ))}
       </ul>
 
-      {hasProjectLinks && (
+      {actionLinks.length > 0 && (
         <div class="mt-5 flex flex-wrap gap-3">
-          {resolvedRepoUrl && (
+          {actionLinks.map((link) => (
             <a
-              href={resolvedRepoUrl}
+              href={link.href}
               target="_blank"
               rel="noopener noreferrer"
-              class="bg-accent hover:bg-accent-hover inline-flex min-h-11 items-center rounded px-4 py-2 text-sm font-semibold text-white no-underline"
+              class:list={[
+                'inline-flex min-h-11 items-center rounded px-4 py-2 text-sm font-semibold no-underline',
+                link.primary
+                  ? 'bg-accent hover:bg-accent-hover text-white'
+                  : 'border-border-strong bg-surface-raised text-ink hover:border-accent hover:text-accent border',
+              ]}
             >
-              Ver repositorio →
+              {link.label}
             </a>
-          )}
-          {demoUrl && (
-            <a
-              href={demoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="border-border-strong bg-surface-raised text-ink hover:border-accent hover:text-accent inline-flex min-h-11 items-center rounded border px-4 py-2 text-sm font-semibold no-underline"
-            >
-              Ver demo →
-            </a>
-          )}
-          {docsUrl && (
-            <a
-              href={docsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="border-border-strong bg-surface-raised text-ink hover:border-accent hover:text-accent inline-flex min-h-11 items-center rounded border px-4 py-2 text-sm font-semibold no-underline"
-            >
-              Documentación →
-            </a>
-          )}
+          ))}
         </div>
       )}
     </header>

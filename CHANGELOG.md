@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Removed duplicate conditional blocks in `Footer.astro` and `proyectos/[slug].astro`, stripped meta self-referential stack copy from footer/home/about UI, and added a Playwright assertion preventing duplicate footer links.
+
 ### Changed
 
 - Externalized personal identity and contact links into build-time `PUBLIC_*` environment variables (`.env` gitignored, `.env.example` documented) instead of hardcoding them in source code.
