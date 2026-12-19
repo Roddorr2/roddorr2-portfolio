@@ -13,3 +13,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Complete SDLC documentation under `docs/` (vision & scope, FR/NFR, Gherkin user stories, roadmap/DoR/DoD, architecture overview, ADR-001 to ADR-005, design system, test strategy/traceability matrix, release notes, and retrospective log).
 - Base layout (`lang="es"`), editorial design tokens, responsive header/footer, SEO/Open Graph metadata, favicon, `robots.txt`, static placeholder `/cv.pdf`, Content Collections schema, and MVP routes (`/`, `/proyectos`, `/proyectos/[slug]`, `/sobre-mi`, `/contacto`, `/404`).
 - Four MDX project case studies (`stockpulse`, `folium`, `dental-caries-app`, `dsp-audio-engine`) validated by strict Zod schema and structured under the 6-part engineering template.
+- Playwright E2E suite (`tests/e2e/portfolio.spec.ts`) and `@axe-core/playwright` WCAG 2.1 AA accessibility suite (`tests/e2e/a11y.spec.ts`) wired into GitHub Actions CI (31 tests green).

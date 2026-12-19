@@ -1,0 +1,177 @@
+import { expect, test } from '@playwright/test';
+
+const MVP_ROUTES = [
+  '/',
+  '/proyectos',
+  '/proyectos/stockpulse',
+  '/proyectos/folium',
+  '/proyectos/dental-caries-app',
+  '/proyectos/dsp-audio-engine',
+  '/sobre-mi',
+  '/contacto',
+] as const;
+
+const CASE_STUDIES = [
+  { slug: 'stockpulse', title: 'StockPulse' },
+  { slug: 'folium', title: 'Folium' },
+  { slug: 'dental-caries-app', title: 'Dental Caries App' },
+  { slug: 'dsp-audio-engine', title: 'DSP Audio Engine' },
+] as const;
+
+const REQUIRED_CASE_STUDY_SECTIONS = [
+  'Problema',
+  'Mi rol',
+  'Decisiones técnicas clave',
+  'Resultados y evidencia',
+  'Qué aprendí',
+  'Enlaces',
+] as const;
+
+test.describe('Smoke, landmarks, metadata & runtime errors', () => {
+  for (const route of MVP_ROUTES) {
+    test(`route ${route} renders cleanly without console or page errors`, async ({ page }) => {
+      const errors: string[] = [];
+      page.on('pageerror', (err) => errors.push(`pageerror: ${err.message}`));
+      page.on('console', (msg) => {
+        if (msg.type() === 'error') {
+          errors.push(`console.error: ${msg.text()}`);
+        }
+      });
+
+      const response = await page.goto(route);
+      expect(response?.status()).toBe(200);
+
+      await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+      await expect(page.locator('a.skip-link')).toHaveAttribute('href', '#main-content');
+      await expect(page.getByRole('banner')).toBeVisible();
+      await expect(page.getByRole('navigation', { name: 'Navegación principal' })).toBeVisible();
+      await expect(page.locator('main#main-content')).toBeVisible();
+      await expect(page.getByRole('contentinfo')).toBeVisible();
+
+      await expect(page.locator('h1')).toHaveCount(1);
+      await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /.+/);
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /^https?:\/\//);
+      await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', /.+/);
+
+      expect(errors).toEqual([]);
+    });
+  }
+});
+
+test.describe('Navigation and core user journeys', () => {
+  test('homepage CTAs and header nav links work cleanly', async ({ page }) => {
+    await page.goto('/');
+
+    await expect(page.getByRole('link', { name: 'Ver proyectos' })).toHaveAttribute(
+      'href',
+      '/proyectos',
+    );
+    await expect(page.getByRole('link', { name: 'Contacto' }).first()).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Descargar CV (PDF)' })).toHaveAttribute(
+      'href',
+      '/cv.pdf',
+    );
+
+    const headerNav = page.getByRole('navigation', { name: 'Navegación principal' });
+    await headerNav.getByRole('link', { name: 'Proyectos' }).click();
+    await expect(page).toHaveURL(/\/proyectos\/?$/);
+    await expect(headerNav.getByRole('link', { name: 'Proyectos' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
+
+    await headerNav.getByRole('link', { name: 'Sobre mí' }).click();
+    await expect(page).toHaveURL(/\/sobre-mi\/?$/);
+    await expect(headerNav.getByRole('link', { name: 'Sobre mí' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
+
+    await headerNav.getByRole('link', { name: 'Contacto' }).click();
+    await expect(page).toHaveURL(/\/contacto\/?$/);
+    await expect(headerNav.getByRole('link', { name: 'Contacto' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
+  });
+
+  test('projects index lists 4 featured case studies and one-line Credit Scoring mention', async ({
+    page,
+  }) => {
+    await page.goto('/proyectos');
+
+    for (const study of CASE_STUDIES) {
+      await expect(page.getByRole('heading', { name: study.title, level: 2 })).toBeVisible();
+      await expect(page.locator(`a[href="/proyectos/${study.slug}"]`).first()).toBeVisible();
+    }
+
+    await expect(page.getByText('Credit Scoring')).toBeVisible();
+  });
+
+  for (const study of CASE_STUDIES) {
+    test(`case study ${study.title} renders all 6 required sections`, async ({ page }) => {
+      await page.goto(`/proyectos/${study.slug}`);
+      await expect(page.getByRole('heading', { name: study.title, level: 1 })).toBeVisible();
+
+      for (const section of REQUIRED_CASE_STUDY_SECTIONS) {
+        await expect(page.getByRole('heading', { name: section, level: 2 })).toBeVisible();
+      }
+    });
+  }
+
+  test('case studies preserve explicit scope honesty disclosures', async ({ page }) => {
+    await page.goto('/proyectos/folium');
+    await expect(page.getByText(/Meilisearch/i).first()).toBeVisible();
+    await expect(page.getByText(/no fueron entregadas|no entregados/i).first()).toBeVisible();
+
+    await page.goto('/proyectos/dental-caries-app');
+    await expect(page.getByText(/No es un dispositivo médico certificado/i).first()).toBeVisible();
+  });
+
+  test('CV endpoint responds 200 with a valid PDF document', async ({ request }) => {
+    const response = await request.get('/cv.pdf');
+    expect(response.status()).toBe(200);
+    expect(response.headers()['content-type']).toContain('application/pdf');
+
+    const body = await response.body();
+    expect(body.subarray(0, 5).toString('utf8')).toBe('%PDF-');
+  });
+
+  test('contact page exposes mailto, GitHub, LinkedIn, and CV links safely', async ({ page }) => {
+    await page.goto('/contacto');
+
+    await expect(page.locator('main a[href^="mailto:"]')).toHaveCount(1);
+
+    const externalLinks = page.locator('main a[target="_blank"]');
+    const count = await externalLinks.count();
+    expect(count).toBeGreaterThanOrEqual(2);
+    for (let i = 0; i < count; i++) {
+      await expect(externalLinks.nth(i)).toHaveAttribute('rel', /noopener/);
+      await expect(externalLinks.nth(i)).toHaveAttribute('rel', /noreferrer/);
+    }
+  });
+
+  test('SEO discovery files robots.txt and sitemap-index.xml exist', async ({ request }) => {
+    const robots = await request.get('/robots.txt');
+    expect(robots.status()).toBe(200);
+    expect(await robots.text()).toContain('Sitemap:');
+
+    const sitemap = await request.get('/sitemap-index.xml');
+    expect(sitemap.status()).toBe(200);
+    expect(await sitemap.text()).toContain('<sitemapindex');
+  });
+});
+
+test.describe('Responsive layout (320px+)', () => {
+  test.use({ viewport: { width: 320, height: 568 } });
+
+  for (const route of ['/', '/proyectos', '/proyectos/stockpulse', '/sobre-mi', '/contacto']) {
+    test(`route ${route} has no horizontal overflow at 320px`, async ({ page }) => {
+      await page.goto(route);
+      const hasOverflow = await page.evaluate(
+        () => document.documentElement.scrollWidth > window.innerWidth,
+      );
+      expect(hasOverflow).toBe(false);
+    });
+  }
+});
