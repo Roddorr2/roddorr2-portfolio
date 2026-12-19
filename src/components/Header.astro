@@ -1,0 +1,56 @@
+---
+import { NAV_ITEMS, SITE } from '../config/site';
+
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+function isCurrent(href: string): boolean {
+  const normalized = href.replace(/\/$/, '') || '/';
+  if (normalized === '/') {
+    return currentPath === '/';
+  }
+  return currentPath === normalized || currentPath.startsWith(`${normalized}/`);
+}
+---
+
+<header class="border-border bg-surface/95 border-b">
+  <div class="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-5 py-4 sm:px-6">
+    <a
+      href="/"
+      class="text-ink hover:text-accent font-mono text-base font-semibold tracking-tight no-underline"
+    >
+      {SITE.brandHandle}
+    </a>
+
+    <nav aria-label="Navegación principal">
+      <ul class="m-0 flex list-none flex-wrap items-center gap-x-4 gap-y-1 p-0 text-sm sm:gap-x-6">
+        {NAV_ITEMS.map((item) => {
+          const active = isCurrent(item.href);
+          return (
+            <li>
+              <a
+                href={item.href}
+                aria-current={active ? 'page' : undefined}
+                class:list={[
+                  'inline-flex min-h-11 items-center py-1 no-underline',
+                  active
+                    ? 'text-accent border-accent border-b-2 font-semibold'
+                    : 'text-ink-muted hover:text-ink',
+                ]}
+              >
+                {item.label}
+              </a>
+            </li>
+          );
+        })}
+        <li>
+          <a
+            href={SITE.cvPath}
+            class="border-border-strong bg-surface-raised text-ink hover:border-accent hover:text-accent inline-flex min-h-11 items-center rounded border px-3 py-1 font-mono text-xs font-medium no-underline"
+          >
+            CV (PDF)
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>

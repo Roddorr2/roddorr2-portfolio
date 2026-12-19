@@ -1,0 +1,64 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { SITE } from '../../config/site';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout
+  title="Proyectos"
+  description="Casos de estudio de ingeniería de software: arquitectura, decisiones técnicas, calidad automatizada y resultados."
+>
+  <header class="border-border border-b pb-8">
+    <p class="text-accent mb-2 font-mono text-xs font-medium tracking-wide uppercase">
+      Casos de estudio
+    </p>
+    <h1 class="text-ink text-3xl font-bold tracking-tight sm:text-4xl">Proyectos</h1>
+    <p class="text-ink-muted mt-3 max-w-2xl text-base leading-relaxed">
+      Cuatro proyectos documentados con el mismo formato técnico: problema, rol, decisiones clave,
+      evidencia verificable y aprendizajes.
+    </p>
+  </header>
+
+  <section class="py-10" aria-label="Listado de proyectos destacados">
+    {projects.length > 0 ? (
+      <div class="grid gap-6 md:grid-cols-2">
+        {projects.map((project) => (
+          <ProjectCard
+            slug={project.id}
+            title={project.data.title}
+            summary={project.data.summary}
+            domain={project.data.domain}
+            status={project.data.status}
+            stack={project.data.stack}
+            headingLevel="h2"
+          />
+        ))}
+      </div>
+    ) : (
+      <p class="border-border bg-surface-raised text-ink-muted rounded-md border p-6 text-sm">
+        Los casos de estudio MDX están en preparación.
+      </p>
+    )}
+  </section>
+
+  <section class="border-border border-t pt-8" aria-labelledby="other-projects-heading">
+    <h2 id="other-projects-heading" class="text-ink mb-3 text-lg font-semibold">
+      Otros proyectos
+    </h2>
+    <p class="text-ink-muted text-sm leading-relaxed">
+      <strong class="text-ink font-medium">{SITE.creditScoringMention.title}:</strong>{' '}
+      {SITE.creditScoringMention.summary}{' '}
+      <a
+        href={SITE.creditScoringMention.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-accent hover:text-accent-hover underline underline-offset-4"
+      >
+        Ver repositorio (TODO(content))
+      </a>
+    </p>
+  </section>
+</BaseLayout>

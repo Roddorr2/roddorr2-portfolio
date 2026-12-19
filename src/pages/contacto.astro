@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+---
+
+<BaseLayout
+  title="Contacto"
+  description="Contacto directo por correo electrónico, LinkedIn, GitHub y descarga de CV en PDF."
+>
+  <div class="mx-auto max-w-3xl space-y-8">
+    <header class="border-border border-b pb-8">
+      <p class="text-accent mb-2 font-mono text-xs font-medium tracking-wide uppercase">
+        Contacto directo
+      </p>
+      <h1 class="text-ink text-3xl font-bold tracking-tight sm:text-4xl">Hablemos</h1>
+      <p class="text-ink-muted mt-3 text-base leading-relaxed">
+        Sin formularios intermedios: puedes escribirme directamente por correo o revisar mi código y
+        perfil profesional en los siguientes enlaces.
+      </p>
+    </header>
+
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div class="border-border bg-surface-raised rounded-md border p-6">
+        <h2 class="text-ink text-base font-semibold">Correo electrónico</h2>
+        <p class="text-ink-muted mt-1 text-sm">Canal más rápido para entrevistas o consultas.</p>
+        <a
+          href={`mailto:${SITE.contact.email}`}
+          class="text-accent hover:text-accent-hover mt-4 inline-flex min-h-11 items-center font-mono text-sm underline underline-offset-4"
+        >
+          {SITE.contact.email}
+        </a>
+        <p class="text-ink-muted mt-1 text-xs">TODO(content): Reemplazar por correo real.</p>
+      </div>
+
+      <div class="border-border bg-surface-raised rounded-md border p-6">
+        <h2 class="text-ink text-base font-semibold">Curriculum Vitae</h2>
+        <p class="text-ink-muted mt-1 text-sm">Versión estática en PDF lista para descargar.</p>
+        <a
+          href={SITE.cvPath}
+          class="text-accent hover:text-accent-hover mt-4 inline-flex min-h-11 items-center font-mono text-sm underline underline-offset-4"
+        >
+          Descargar CV (PDF) →
+        </a>
+        <p class="text-ink-muted mt-1 text-xs">
+          TODO(content): Reemplazar placeholder por CV definitivo.
+        </p>
+      </div>
+
+      <div class="border-border bg-surface-raised rounded-md border p-6">
+        <h2 class="text-ink text-base font-semibold">GitHub</h2>
+        <p class="text-ink-muted mt-1 text-sm">Repositorios, pruebas, ADRs y pipelines de CI.</p>
+        <a
+          href={SITE.contact.githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-accent hover:text-accent-hover mt-4 inline-flex min-h-11 items-center font-mono text-sm underline underline-offset-4"
+        >
+          Ver perfil de GitHub →
+        </a>
+        <p class="text-ink-muted mt-1 text-xs">TODO(content): Reemplazar URL de GitHub.</p>
+      </div>
+
+      <div class="border-border bg-surface-raised rounded-md border p-6">
+        <h2 class="text-ink text-base font-semibold">LinkedIn</h2>
+        <p class="text-ink-muted mt-1 text-sm">Trayectoria, formación y mensajes directos.</p>
+        <a
+          href={SITE.contact.linkedinUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-accent hover:text-accent-hover mt-4 inline-flex min-h-11 items-center font-mono text-sm underline underline-offset-4"
+        >
+          Ver perfil de LinkedIn →
+        </a>
+        <p class="text-ink-muted mt-1 text-xs">TODO(content): Reemplazar URL de LinkedIn.</p>
+      </div>
+    </div>
+
+    <p class="text-ink-muted text-sm">{SITE.contact.locationAndAvailability}</p>
+  </div>
+</BaseLayout>
