@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+---
+
+<BaseLayout
+  title="Sobre mí"
+  description="Perfil profesional en Ingeniería de Software orientado a desarrollo web y automatización de pruebas (QA / SDET)."
+>
+  <div class="mx-auto max-w-3xl space-y-10">
+    <header class="border-border border-b pb-8">
+      <p class="text-accent mb-2 font-mono text-xs font-medium tracking-wide uppercase">Perfil</p>
+      <h1 class="text-ink text-3xl font-bold tracking-tight sm:text-4xl">Sobre mí</h1>
+      <p class="text-ink-muted mt-3 text-lg leading-relaxed">{SITE.positioning}</p>
+    </header>
+
+    <section class="space-y-4" aria-labelledby="bio-heading">
+      <h2 id="bio-heading" class="text-ink text-xl font-semibold tracking-tight">
+        Resumen
+      </h2>
+      <p class="text-ink leading-relaxed">
+        Recién graduado en Ingeniería de Software / Sistemas, orientado a mi primer rol profesional
+        en <strong>Desarrollo Web</strong> y <strong>QA Automation (perfil SDET)</strong>.
+      </p>
+      <p class="border-border bg-surface-raised text-ink-muted rounded-md border p-4 text-sm">
+        <strong class="text-ink font-mono text-xs">TODO(content):</strong> Añadir 1–2 párrafos
+        personales sobre motivación técnica, universidad/año de egreso y disponibilidad exacta.
+      </p>
+    </section>
+
+    <section class="border-border border-t pt-8" aria-labelledby="skills-heading">
+      <h2 id="skills-heading" class="text-ink mb-5 text-xl font-semibold tracking-tight">
+        Áreas técnicas principales
+      </h2>
+
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="border-border bg-surface-raised rounded-md border p-5">
+          <h3 class="text-ink mb-2 text-base font-semibold">Desarrollo Web & Backend</h3>
+          <p class="text-ink-muted text-sm leading-relaxed">
+            Java 17 / Spring Boot, PHP 8.3 / Laravel, Go, TypeScript, Next.js, Vue 3, Astro,
+            PostgreSQL, MySQL, WebSockets y diseño de APIs OpenAPI 3.1.
+          </p>
+        </div>
+
+        <div class="border-border bg-surface-raised rounded-md border p-5">
+          <h3 class="text-ink mb-2 text-base font-semibold">Calidad, Testing & SDET</h3>
+          <p class="text-ink-muted text-sm leading-relaxed">
+            Playwright E2E, accesibilidad WCAG 2.1 AA con axe-core, Testcontainers, BDD/Gherkin,
+            fuzzing, matrices de trazabilidad y Lighthouse CI.
+          </p>
+        </div>
+
+        <div class="border-border bg-surface-raised rounded-md border p-5">
+          <h3 class="text-ink mb-2 text-base font-semibold">Arquitectura & Proceso</h3>
+          <p class="text-ink-muted text-sm leading-relaxed">
+            Arquitectura Limpia / Hexagonal, DDD/CQRS, ADRs, Scrum, DoR/DoD, Conventional Commits y
+            desarrollo basado en tronco.
+          </p>
+        </div>
+
+        <div class="border-border bg-surface-raised rounded-md border p-5">
+          <h3 class="text-ink mb-2 text-base font-semibold">CI/CD & Operaciones</h3>
+          <p class="text-ink-muted text-sm leading-relaxed">
+            GitHub Actions, Docker, migraciones Flyway, gates de cobertura y despliegues estáticos
+            con previews en Cloudflare Pages.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="border-border border-t pt-8" aria-labelledby="education-heading">
+      <h2 id="education-heading" class="text-ink mb-4 text-xl font-semibold tracking-tight">
+        Formación y ubicación
+      </h2>
+      <dl class="border-border bg-surface-raised space-y-4 rounded-md border p-5 text-sm">
+        <div>
+          <dt class="text-ink-muted font-mono text-xs uppercase">Grado académico</dt>
+          <dd class="text-ink mt-1">
+            TODO(content): Ingeniería de Software / Sistemas — Institución y año de graduación.
+          </dd>
+        </div>
+        <div>
+          <dt class="text-ink-muted font-mono text-xs uppercase">Ubicación y modalidad</dt>
+          <dd class="text-ink mt-1">{SITE.contact.locationAndAvailability}</dd>
+        </div>
+        <div>
+          <dt class="text-ink-muted font-mono text-xs uppercase">Idiomas</dt>
+          <dd class="text-ink mt-1">TODO(content): Español (nativo), Inglés (nivel).</dd>
+        </div>
+      </dl>
+    </section>
+
+    <div class="flex flex-wrap items-center gap-4 pt-2">
+      <a
+        href="/proyectos"
+        class="bg-accent hover:bg-accent-hover inline-flex min-h-11 items-center rounded px-5 py-2.5 text-sm font-semibold text-white no-underline"
+      >
+        Explorar casos de estudio
+      </a>
+      <a
+        href={SITE.cvPath}
+        class="border-border-strong bg-surface-raised text-ink hover:border-accent hover:text-accent inline-flex min-h-11 items-center rounded border px-5 py-2.5 text-sm font-semibold no-underline"
+      >
+        Descargar CV (PDF)
+      </a>
+    </div>
+  </div>
+</BaseLayout>

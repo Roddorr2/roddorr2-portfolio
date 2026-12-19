@@ -1,0 +1,51 @@
+---
+interface Props {
+  slug: string;
+  title: string;
+  summary: string;
+  domain: string;
+  status: string;
+  stack: string[];
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { slug, title, summary, domain, status, stack, headingLevel = 'h2' } = Astro.props;
+const Heading = headingLevel;
+---
+
+<article class="border-border bg-surface-raised flex h-full flex-col justify-between rounded-md border p-6">
+  <div>
+    <div class="text-ink-muted mb-3 flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+      <span>{domain}</span>
+      <span>{status}</span>
+    </div>
+
+    <Heading class="text-ink mb-2 text-xl font-semibold tracking-tight">
+      <a href={`/proyectos/${slug}`} class="hover:text-accent no-underline">
+        {title}
+      </a>
+    </Heading>
+
+    <p class="text-ink-muted mb-4 text-sm leading-relaxed">{summary}</p>
+  </div>
+
+  <div class="space-y-4">
+    <ul class="m-0 flex list-none flex-wrap gap-1.5 p-0" aria-label={`Tecnologías de ${title}`}>
+      {stack.slice(0, 6).map((tech) => (
+        <li class="border-border bg-surface text-ink-muted rounded border px-2 py-0.5 font-mono text-xs">
+          {tech}
+        </li>
+      ))}
+    </ul>
+
+    <div>
+      <a
+        href={`/proyectos/${slug}`}
+        class="text-accent hover:text-accent-hover inline-flex min-h-11 items-center gap-1 text-sm font-medium underline underline-offset-4"
+      >
+        Leer caso de estudio
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</article>

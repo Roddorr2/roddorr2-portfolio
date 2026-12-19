@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# TODO(content): Update Sitemap URL if a custom domain is configured later.
+Sitemap: https://roddorr-portfolio.pages.dev/sitemap-index.xml

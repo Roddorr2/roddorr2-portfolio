@@ -1,0 +1,74 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+const { title, summary, domain, role, status, stack, highlights } = project.data;
+---
+
+<BaseLayout title={title} description={summary} ogType="article">
+  <article class="mx-auto max-w-3xl">
+    <nav aria-label="Ruta de navegación" class="mb-6 text-sm">
+      <a
+        href="/proyectos"
+        class="text-accent hover:text-accent-hover inline-flex min-h-11 items-center gap-1 underline underline-offset-4"
+      >
+        <span aria-hidden="true">←</span>
+        Volver a proyectos
+      </a>
+    </nav>
+
+    <header class="border-border border-b pb-8">
+      <div class="text-ink-muted mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs">
+        <span>{domain}</span>
+        <span aria-hidden="true">·</span>
+        <span>{status}</span>
+      </div>
+
+      <h1 class="text-ink text-3xl font-bold tracking-tight sm:text-4xl">{title}</h1>
+      <p class="text-ink-muted mt-3 text-lg leading-relaxed">{summary}</p>
+
+      <dl class="border-border bg-surface-raised mt-6 grid gap-4 rounded-md border p-4 text-sm sm:grid-cols-2">
+        <div>
+          <dt class="text-ink-muted font-mono text-xs uppercase">Rol</dt>
+          <dd class="text-ink mt-1 font-medium">{role}</dd>
+        </div>
+        <div>
+          <dt class="text-ink-muted font-mono text-xs uppercase">Estado</dt>
+          <dd class="text-ink mt-1 font-medium">{status}</dd>
+        </div>
+        <div class="sm:col-span-2">
+          <dt class="text-ink-muted font-mono text-xs uppercase">Puntos clave</dt>
+          <dd class="mt-1">
+            <ul class="m-0 list-disc space-y-1 pl-5 text-sm">
+              {highlights.map((item) => (
+                <li class="text-ink">{item}</li>
+              ))}
+            </ul>
+          </dd>
+        </div>
+      </dl>
+
+      <ul class="m-0 mt-5 flex list-none flex-wrap gap-1.5 p-0" aria-label="Stack tecnológico">
+        {stack.map((tech) => (
+          <li class="border-border bg-surface-raised text-ink-muted rounded border px-2.5 py-1 font-mono text-xs">
+            {tech}
+          </li>
+        ))}
+      </ul>
+    </header>
+
+    <div class="prose-editorial pt-8">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

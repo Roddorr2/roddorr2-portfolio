@@ -1,0 +1,50 @@
+---
+import { SITE } from '../config/site';
+---
+
+<footer class="border-border bg-surface mt-12 border-t">
+  <div class="mx-auto flex max-w-4xl flex-col gap-4 px-5 py-8 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-6">
+    <div class="space-y-1">
+      <p class="text-ink font-medium">{SITE.authorName}</p>
+      <p class="text-ink-muted text-xs">
+        Sitio estático en Astro · Verificado con Playwright, axe-core y Lighthouse CI.
+      </p>
+    </div>
+
+    <ul class="m-0 flex list-none flex-wrap items-center gap-x-5 gap-y-2 p-0 text-sm">
+      <li>
+        <a
+          href={`mailto:${SITE.contact.email}`}
+          class="text-ink-muted hover:text-accent underline underline-offset-4"
+        >
+          Email
+        </a>
+      </li>
+      <li>
+        <a
+          href={SITE.contact.githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-ink-muted hover:text-accent underline underline-offset-4"
+        >
+          GitHub
+        </a>
+      </li>
+      <li>
+        <a
+          href={SITE.contact.linkedinUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-ink-muted hover:text-accent underline underline-offset-4"
+        >
+          LinkedIn
+        </a>
+      </li>
+      <li>
+        <a href={SITE.cvPath} class="text-ink-muted hover:text-accent underline underline-offset-4">
+          CV (PDF)
+        </a>
+      </li>
+    </ul>
+  </div>
+</footer>
