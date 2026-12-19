@@ -1,0 +1,52 @@
+---
+title: 'Folium'
+summary: 'Sistema de gestión bibliotecaria multi-sucursal modelado bajo IFLA LRM/FRBR con catálogo federado, transferencias entre sedes y sistema de diseño propio.'
+domain: 'Full-Stack · Gestión Bibliotecaria'
+role: 'TODO(content): Especificar rol exacto y tamaño de equipo'
+status: 'Entregado (con extensiones planificadas)'
+stack:
+  - 'PHP 8.3'
+  - 'Laravel (Sanctum)'
+  - 'Vue 3'
+  - 'Pinia'
+  - 'Tailwind CSS'
+  - 'MySQL'
+featured: true
+order: 2
+highlights:
+  - 'Modelo bibliográfico basado en IFLA LRM / FRBR (Work, Expression, Manifestation, Item)'
+  - 'Catálogo federado, transferencias inter-sucursal y control de roles con Laravel Sanctum'
+  - 'Sistema de diseño propio en Vue 3 + Pinia + Tailwind CSS'
+  - 'Transparencia de alcance: Meilisearch y Reverb están planificados, no entregados'
+---
+
+## Problema
+
+Los catálogos bibliotecarios tradicionales suelen mezclar obra intelectual, edición y ejemplar físico en una sola tabla, lo que complica la operación en redes multi-sucursal, las búsquedas federadas y las transferencias de ejemplares entre sedes.
+
+`TODO(content):` Añadir contexto adicional del dominio o usuarios objetivo si aplica.
+
+## Mi rol
+
+- `TODO(content):` Especificar si fue un proyecto individual o en equipo y qué partes de modelado de dominio, backend Laravel y frontend Vue 3 desarrollaste.
+
+## Decisiones técnicas clave
+
+- **Modelado de dominio según IFLA LRM / FRBR:** Se separó explícitamente la jerarquía bibliográfica en **Work**, **Expression**, **Manifestation** e **Item**, permitiendo gestionar múltiples ediciones y ejemplares físicos por sede sin duplicar metadatos intelectuales.
+- **API y seguridad con Laravel + Sanctum:** Backend en PHP 8.3 con autenticación por tokens/sesión mediante Sanctum y control de permisos basado en roles para catálogo federado y transferencias entre sucursales.
+- **Frontend modular en Vue 3:** Gestión de estado con **Pinia** y un **sistema de diseño propio** construido sobre **Tailwind CSS** para mantener consistencia visual en flujos de catalogación y circulación.
+- **Honestidad de alcance (planificado vs. entregado):** Las integraciones con **Meilisearch** (búsqueda full-text avanzada) y **Laravel Reverb** (eventos en tiempo real) forman parte del roadmap técnico, pero **no fueron entregadas** en la versión actual.
+
+## Resultados y evidencia
+
+- Plataforma multi-sucursal operativa con modelo LRM/FRBR en MySQL, catálogo federado, transferencias entre sedes, gestión de roles y sistema de diseño propio.
+- `TODO(content):` Añadir evidencia verificable (diagrama ER/LRM, enlace a pruebas automatizadas o capturas del sistema de diseño).
+
+## Qué aprendí
+
+- `TODO(content):` Documentar 2–3 aprendizajes concretos (por ejemplo, modelar jerarquías FRBR en SQL relacional o mantener límites claros de alcance).
+
+## Enlaces
+
+- **Repositorio:** `TODO(content): Añadir URL del repositorio de Folium`
+- **Demo / Documentación:** `TODO(content): Añadir URL de demo o documentación si existe`

@@ -1,0 +1,54 @@
+---
+title: 'StockPulse'
+summary: 'Sistema de inventario multi-sucursal que previene sobreventa con bloqueo optimista (@Version) y emite alertas de stock bajo en tiempo real.'
+domain: 'Full-Stack · Inventario Multi-Sucursal'
+role: 'TODO(content): Especificar rol exacto y tamaño de equipo'
+status: 'Implementado'
+stack:
+  - 'Java 17'
+  - 'Spring Boot 3.3'
+  - 'Next.js 14'
+  - 'PostgreSQL 16'
+  - 'Flyway'
+  - 'WebSockets (STOMP)'
+  - 'Testcontainers'
+  - 'Docker'
+featured: true
+order: 1
+highlights:
+  - 'Prevención de sobreventa concurrente mediante bloqueo optimista (@Version)'
+  - 'Alertas de stock bajo en tiempo real con eventos de dominio y WebSockets (STOMP)'
+  - 'Arquitectura Limpia / Hexagonal, roles y transferencias entre sucursales'
+  - 'Pruebas de integración sobre PostgreSQL real con Testcontainers'
+---
+
+## Problema
+
+En operaciones con múltiples sucursales, los movimientos concurrentes de inventario y las transferencias entre locales exponen al negocio a condiciones de carrera (sobreventa) y a decisiones tardías cuando un producto cae por debajo del umbral mínimo de stock.
+
+`TODO(content):` Añadir contexto específico del escenario o restricciones iniciales si aplica.
+
+## Mi rol
+
+- `TODO(content):` Detallar si fue un proyecto individual o en equipo, y qué módulos de backend, frontend, base de datos y pruebas construiste directamente.
+
+## Decisiones técnicas clave
+
+- **Arquitectura Limpia / Hexagonal:** Se aislaron las reglas de negocio (movimientos de stock, transferencias entre sucursales y control de roles) de los detalles de infraestructura en Spring Boot 3.3 y PostgreSQL 16.
+- **Prevención de sobreventa con bloqueo optimista (`@Version`):** En lugar de depender de bloqueos pesimistas prolongados, el control de concurrencia optimista protege actualizaciones simultáneas sobre el mismo inventario por sucursal.
+- **Alertas en tiempo real desacopladas:** Al cruzar el umbral de stock bajo, el dominio publica eventos que se propagan hacia clientes Next.js 14 mediante **WebSockets (STOMP)**.
+- **Migraciones reproducibles y pruebas realistas:** El esquema de PostgreSQL 16 se versiona con **Flyway**, el entorno se empaqueta con **Docker** y las pruebas de integración se ejecutan contra contenedores reales con **Testcontainers**.
+
+## Resultados y evidencia
+
+- Sistema funcional de inventario multi-sucursal con control de roles, transferencias entre sucursales, prevención de sobreventa con `@Version` y notificaciones en tiempo real vía STOMP.
+- `TODO(content):` Añadir evidencia verificable (enlace a tests de concurrencia en Testcontainers, capturas o métricas reales del pipeline CI).
+
+## Qué aprendí
+
+- `TODO(content):` Documentar 2–3 aprendizajes técnicos concretos (por ejemplo, manejo de conflictos de `@Version`, diseño de eventos de dominio o pruebas con Testcontainers).
+
+## Enlaces
+
+- **Repositorio:** `TODO(content): Añadir URL del repositorio de StockPulse`
+- **Demo / Documentación:** `TODO(content): Añadir URL de demo o documentación si existe`
