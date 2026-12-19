@@ -20,17 +20,18 @@ import { SITE } from '../config/site';
     </header>
 
     <div class="grid gap-4 sm:grid-cols-2">
-      <div class="border-border bg-surface-raised rounded-md border p-6">
-        <h2 class="text-ink text-base font-semibold">Correo electrónico</h2>
-        <p class="text-ink-muted mt-1 text-sm">Canal más rápido para entrevistas o consultas.</p>
-        <a
-          href={`mailto:${SITE.contact.email}`}
-          class="text-accent hover:text-accent-hover mt-4 inline-flex min-h-11 items-center font-mono text-sm underline underline-offset-4"
-        >
-          {SITE.contact.email}
-        </a>
-        <p class="text-ink-muted mt-1 text-xs">TODO(content): Reemplazar por correo real.</p>
-      </div>
+      {SITE.contact.email && (
+        <div class="border-border bg-surface-raised rounded-md border p-6">
+          <h2 class="text-ink text-base font-semibold">Correo electrónico</h2>
+          <p class="text-ink-muted mt-1 text-sm">Canal más rápido para entrevistas o consultas.</p>
+          <a
+            href={`mailto:${SITE.contact.email}`}
+            class="text-accent hover:text-accent-hover mt-4 inline-flex min-h-11 items-center font-mono text-sm underline underline-offset-4"
+          >
+            {SITE.contact.email}
+          </a>
+        </div>
+      )}
 
       <div class="border-border bg-surface-raised rounded-md border p-6">
         <h2 class="text-ink text-base font-semibold">Curriculum Vitae</h2>
@@ -41,40 +42,41 @@ import { SITE } from '../config/site';
         >
           Descargar CV (PDF) →
         </a>
-        <p class="text-ink-muted mt-1 text-xs">
-          TODO(content): Reemplazar placeholder por CV definitivo.
-        </p>
       </div>
 
-      <div class="border-border bg-surface-raised rounded-md border p-6">
-        <h2 class="text-ink text-base font-semibold">GitHub</h2>
-        <p class="text-ink-muted mt-1 text-sm">Repositorios, pruebas, ADRs y pipelines de CI.</p>
-        <a
-          href={SITE.contact.githubUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-accent hover:text-accent-hover mt-4 inline-flex min-h-11 items-center font-mono text-sm underline underline-offset-4"
-        >
-          Ver perfil de GitHub →
-        </a>
-        <p class="text-ink-muted mt-1 text-xs">TODO(content): Reemplazar URL de GitHub.</p>
-      </div>
+      {SITE.contact.githubUrl && (
+        <div class="border-border bg-surface-raised rounded-md border p-6">
+          <h2 class="text-ink text-base font-semibold">GitHub</h2>
+          <p class="text-ink-muted mt-1 text-sm">Repositorios, pruebas, ADRs y pipelines de CI.</p>
+          <a
+            href={SITE.contact.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-accent hover:text-accent-hover mt-4 inline-flex min-h-11 items-center font-mono text-sm underline underline-offset-4"
+          >
+            Ver perfil de GitHub →
+          </a>
+        </div>
+      )}
 
-      <div class="border-border bg-surface-raised rounded-md border p-6">
-        <h2 class="text-ink text-base font-semibold">LinkedIn</h2>
-        <p class="text-ink-muted mt-1 text-sm">Trayectoria, formación y mensajes directos.</p>
-        <a
-          href={SITE.contact.linkedinUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-accent hover:text-accent-hover mt-4 inline-flex min-h-11 items-center font-mono text-sm underline underline-offset-4"
-        >
-          Ver perfil de LinkedIn →
-        </a>
-        <p class="text-ink-muted mt-1 text-xs">TODO(content): Reemplazar URL de LinkedIn.</p>
-      </div>
+      {SITE.contact.linkedinUrl && (
+        <div class="border-border bg-surface-raised rounded-md border p-6">
+          <h2 class="text-ink text-base font-semibold">LinkedIn</h2>
+          <p class="text-ink-muted mt-1 text-sm">Trayectoria, formación y mensajes directos.</p>
+          <a
+            href={SITE.contact.linkedinUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-accent hover:text-accent-hover mt-4 inline-flex min-h-11 items-center font-mono text-sm underline underline-offset-4"
+          >
+            Ver perfil de LinkedIn →
+          </a>
+        </div>
+      )}
     </div>
 
-    <p class="text-ink-muted text-sm">{SITE.contact.locationAndAvailability}</p>
+    {SITE.contact.locationAndAvailability && (
+      <p class="text-ink-muted text-sm">{SITE.contact.locationAndAvailability}</p>
+    )}
   </div>
 </BaseLayout>

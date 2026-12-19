@@ -19,13 +19,12 @@ import { SITE } from '../config/site';
         Resumen
       </h2>
       <p class="text-ink leading-relaxed">
-        Recién graduado en Ingeniería de Software / Sistemas, orientado a mi primer rol profesional
-        en <strong>Desarrollo Web</strong> y <strong>QA Automation (perfil SDET)</strong>.
+        Recién graduado en Ingeniería de Software / Sistemas, enfocado en mi primer rol profesional
+        en <strong>Desarrollo Web</strong> y <strong>QA Automation (perfil SDET)</strong>. Priorizo
+        código legible, arquitecturas mantenibles, pruebas automatizadas confiables y decisiones
+        documentadas.
       </p>
-      <p class="border-border bg-surface-raised text-ink-muted rounded-md border p-4 text-sm">
-        <strong class="text-ink font-mono text-xs">TODO(content):</strong> Añadir 1–2 párrafos
-        personales sobre motivación técnica, universidad/año de egreso y disponibilidad exacta.
-      </p>
+      {/* TODO(content): Optional personal bio paragraph (institution, graduation year, languages). */}
     </section>
 
     <section class="border-border border-t pt-8" aria-labelledby="skills-heading">
@@ -68,27 +67,14 @@ import { SITE } from '../config/site';
       </div>
     </section>
 
-    <section class="border-border border-t pt-8" aria-labelledby="education-heading">
-      <h2 id="education-heading" class="text-ink mb-4 text-xl font-semibold tracking-tight">
-        Formación y ubicación
-      </h2>
-      <dl class="border-border bg-surface-raised space-y-4 rounded-md border p-5 text-sm">
-        <div>
-          <dt class="text-ink-muted font-mono text-xs uppercase">Grado académico</dt>
-          <dd class="text-ink mt-1">
-            TODO(content): Ingeniería de Software / Sistemas — Institución y año de graduación.
-          </dd>
-        </div>
-        <div>
-          <dt class="text-ink-muted font-mono text-xs uppercase">Ubicación y modalidad</dt>
-          <dd class="text-ink mt-1">{SITE.contact.locationAndAvailability}</dd>
-        </div>
-        <div>
-          <dt class="text-ink-muted font-mono text-xs uppercase">Idiomas</dt>
-          <dd class="text-ink mt-1">TODO(content): Español (nativo), Inglés (nivel).</dd>
-        </div>
-      </dl>
-    </section>
+    {SITE.contact.locationAndAvailability && (
+      <section class="border-border border-t pt-8" aria-labelledby="availability-heading">
+        <h2 id="availability-heading" class="text-ink mb-3 text-xl font-semibold tracking-tight">
+          Ubicación y disponibilidad
+        </h2>
+        <p class="text-ink-muted text-sm">{SITE.contact.locationAndAvailability}</p>
+      </section>
+    )}
 
     <div class="flex flex-wrap items-center gap-4 pt-2">
       <a

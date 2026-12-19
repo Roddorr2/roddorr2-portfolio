@@ -53,6 +53,9 @@ test.describe('Smoke, landmarks, metadata & runtime errors', () => {
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /^https?:\/\//);
       await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', /.+/);
 
+      const visibleText = await page.locator('body').innerText();
+      expect(visibleText).not.toMatch(/TODO\s*\(|TODO:/i);
+
       expect(errors).toEqual([]);
     });
   }

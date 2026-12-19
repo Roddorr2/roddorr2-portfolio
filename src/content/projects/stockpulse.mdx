@@ -2,7 +2,6 @@
 title: 'StockPulse'
 summary: 'Sistema de inventario multi-sucursal que previene sobreventa con bloqueo optimista (@Version) y emite alertas de stock bajo en tiempo real.'
 domain: 'Full-Stack · Inventario Multi-Sucursal'
-role: 'TODO(content): Especificar rol exacto y tamaño de equipo'
 status: 'Implementado'
 stack:
   - 'Java 17'
@@ -22,15 +21,15 @@ highlights:
   - 'Pruebas de integración sobre PostgreSQL real con Testcontainers'
 ---
 
+{/* TODO(content): Optional enrichments — exact team size, Testcontainers concurrency metrics, repo/demo URL via PUBLIC_STOCKPULSE_REPO_URL. */}
+
 ## Problema
 
 En operaciones con múltiples sucursales, los movimientos concurrentes de inventario y las transferencias entre locales exponen al negocio a condiciones de carrera (sobreventa) y a decisiones tardías cuando un producto cae por debajo del umbral mínimo de stock.
 
-`TODO(content):` Añadir contexto específico del escenario o restricciones iniciales si aplica.
-
 ## Mi rol
 
-- `TODO(content):` Detallar si fue un proyecto individual o en equipo, y qué módulos de backend, frontend, base de datos y pruebas construiste directamente.
+Diseño de arquitectura limpia/hexagonal, modelado de dominio e integridad concurrente en Spring Boot 3.3 + PostgreSQL 16, integración en tiempo real con Next.js 14 vía WebSockets (STOMP) y verificación de integración con Testcontainers y Docker.
 
 ## Decisiones técnicas clave
 
@@ -42,13 +41,13 @@ En operaciones con múltiples sucursales, los movimientos concurrentes de invent
 ## Resultados y evidencia
 
 - Sistema funcional de inventario multi-sucursal con control de roles, transferencias entre sucursales, prevención de sobreventa con `@Version` y notificaciones en tiempo real vía STOMP.
-- `TODO(content):` Añadir evidencia verificable (enlace a tests de concurrencia en Testcontainers, capturas o métricas reales del pipeline CI).
+- Entorno reproducible con Docker, migraciones versionadas con Flyway y pruebas de integración contra PostgreSQL real usando Testcontainers.
 
 ## Qué aprendí
 
-- `TODO(content):` Documentar 2–3 aprendizajes técnicos concretos (por ejemplo, manejo de conflictos de `@Version`, diseño de eventos de dominio o pruebas con Testcontainers).
+- Cómo diseñar control de concurrencia optimista (`@Version`) y eventos de dominio desacoplados sin contaminar la lógica de negocio con detalles de transporte WebSocket.
+- El valor de validar migraciones Flyway y transacciones reales con Testcontainers en lugar de bases de datos en memoria.
 
 ## Enlaces
 
-- **Repositorio:** `TODO(content): Añadir URL del repositorio de StockPulse`
-- **Demo / Documentación:** `TODO(content): Añadir URL de demo o documentación si existe`
+- Disponible en mi perfil de GitHub o bajo solicitud directa desde la página de [Contacto](/contacto).

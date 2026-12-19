@@ -3,9 +3,10 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
-// TODO(content): Replace `site` with final Cloudflare Pages or custom domain URL once deployed.
+const siteUrl = process.env.PUBLIC_SITE_URL || 'https://roddorr-portfolio.pages.dev';
+
 export default defineConfig({
-  site: 'https://roddorr-portfolio.pages.dev',
+  site: siteUrl,
   integrations: [mdx(), sitemap()],
   vite: {
     plugins: [tailwindcss()],

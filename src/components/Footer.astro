@@ -12,34 +12,40 @@ import { SITE } from '../config/site';
     </div>
 
     <ul class="m-0 flex list-none flex-wrap items-center gap-x-5 gap-y-2 p-0 text-sm">
-      <li>
-        <a
-          href={`mailto:${SITE.contact.email}`}
-          class="text-ink-muted hover:text-accent underline underline-offset-4"
-        >
-          Email
-        </a>
-      </li>
-      <li>
-        <a
-          href={SITE.contact.githubUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-ink-muted hover:text-accent underline underline-offset-4"
-        >
-          GitHub
-        </a>
-      </li>
-      <li>
-        <a
-          href={SITE.contact.linkedinUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-ink-muted hover:text-accent underline underline-offset-4"
-        >
-          LinkedIn
-        </a>
-      </li>
+      {SITE.contact.email && (
+        <li>
+          <a
+            href={`mailto:${SITE.contact.email}`}
+            class="text-ink-muted hover:text-accent underline underline-offset-4"
+          >
+            Email
+          </a>
+        </li>
+      )}
+      {SITE.contact.githubUrl && (
+        <li>
+          <a
+            href={SITE.contact.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-ink-muted hover:text-accent underline underline-offset-4"
+          >
+            GitHub
+          </a>
+        </li>
+      )}
+      {SITE.contact.linkedinUrl && (
+        <li>
+          <a
+            href={SITE.contact.linkedinUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-ink-muted hover:text-accent underline underline-offset-4"
+          >
+            LinkedIn
+          </a>
+        </li>
+      )}
       <li>
         <a href={SITE.cvPath} class="text-ink-muted hover:text-accent underline underline-offset-4">
           CV (PDF)

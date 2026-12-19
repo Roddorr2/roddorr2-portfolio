@@ -25,6 +25,8 @@ Personal software engineering portfolio built as a flagship **Web Development & 
 - **npm `>= 9.6.5`**
 
 ```bash
+cp .env.example .env
+# Edit .env with your local profile/contact links (never committed)
 npm ci
 npx playwright install chromium
 npm run dev
