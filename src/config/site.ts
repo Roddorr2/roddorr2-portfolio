@@ -4,15 +4,17 @@ export interface NavItem {
   external?: boolean;
 }
 
+function cleanEnv(value: string | undefined): string | undefined {
+  const trimmed = value?.trim();
+  return trimmed ? trimmed : undefined;
+}
+
 export const SITE = {
   lang: 'es',
   locale: 'es_ES',
-  // TODO(content): Replace with your full display name.
-  authorName: 'TODO(content): Tu Nombre',
+  authorName: cleanEnv(import.meta.env.PUBLIC_AUTHOR_NAME) ?? 'roddorr',
   brandHandle: 'roddorr',
-  // TODO(content): Refine headline / target role title in Spanish.
   roleEyebrow: 'Desarrollo Web · QA Automation (SDET)',
-  // Draft translated faithfully from your English positioning statement; refine before final release.
   positioning:
     'Ingeniero de software enfocado en desarrollo web y calidad: construyo sistemas con arquitectura clara, pruebas automatizadas y decisiones documentadas.',
   defaultTitle: 'roddorr — Portafolio de Ingeniería de Software',
@@ -20,22 +22,22 @@ export const SITE = {
     'Portafolio de ingeniería de software enfocado en desarrollo web, arquitectura limpia y automatización de pruebas (QA / SDET).',
   cvPath: '/cv.pdf',
   contact: {
-    // TODO(content): Replace with your real contact email address.
-    email: 'todo-content-email@example.com',
-    // TODO(content): Replace with your GitHub profile URL.
-    githubUrl: 'https://github.com/TODO-content-github',
-    // TODO(content): Replace with your LinkedIn profile URL.
-    linkedinUrl: 'https://www.linkedin.com/in/TODO-content-linkedin',
-    // TODO(content): Replace with city/country and work modality availability.
-    locationAndAvailability: 'TODO(content): Ciudad, País · Disponible remoto / híbrido',
+    email: cleanEnv(import.meta.env.PUBLIC_CONTACT_EMAIL),
+    githubUrl: cleanEnv(import.meta.env.PUBLIC_GITHUB_URL),
+    linkedinUrl: cleanEnv(import.meta.env.PUBLIC_LINKEDIN_URL),
+    locationAndAvailability: cleanEnv(import.meta.env.PUBLIC_LOCATION_AVAILABILITY),
   },
-  // One-line mention for Credit Scoring on /proyectos (full case-study card is out of scope for v0.1.0).
   creditScoringMention: {
     title: 'Credit Scoring',
-    // TODO(content): Add concise 1-line Spanish description and real repository/demo URL.
-    summary: 'TODO(content): Descripción en una línea del proyecto Credit Scoring.',
-    url: 'https://github.com/TODO-content-github/credit-scoring',
+    summary: 'Modelo analítico de evaluación de riesgo crediticio.',
+    url: cleanEnv(import.meta.env.PUBLIC_CREDIT_SCORING_URL),
   },
+  projectRepoUrls: {
+    stockpulse: cleanEnv(import.meta.env.PUBLIC_STOCKPULSE_REPO_URL),
+    folium: cleanEnv(import.meta.env.PUBLIC_FOLIUM_REPO_URL),
+    'dental-caries-app': cleanEnv(import.meta.env.PUBLIC_DENTAL_CARIES_REPO_URL),
+    'dsp-audio-engine': cleanEnv(import.meta.env.PUBLIC_DSP_REPO_URL),
+  } as Record<string, string | undefined>,
 } as const;
 
 export const NAV_ITEMS: readonly NavItem[] = [

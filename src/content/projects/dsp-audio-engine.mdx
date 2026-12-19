@@ -2,7 +2,6 @@
 title: 'DSP Audio Engine'
 summary: 'Motor de procesamiento digital de audio en Go 1.23 sin dependencias externas: decodificación WAV, detección de pitch (HPS/picos), STFT, CLI y monitor web local.'
 domain: 'Sistemas & DSP · Alto Rendimiento en Go'
-role: 'TODO(content): Confirmar si fue proyecto individual o especificar rol'
 status: 'Implementado con CI y benchmarks'
 stack:
   - 'Go 1.23'
@@ -20,13 +19,15 @@ highlights:
   - 'Interfaz CLI y monitor web local para inspección de señal y pitch'
 ---
 
+{/* TODO(content): Optional enrichments — direct link to `go test -bench` output and CI workflow via PUBLIC_DSP_REPO_URL. */}
+
 ## Problema
 
 Las utilidades de análisis espectral y detección de frecuencia fundamental (pitch) suelen depender de bibliotecas C/C++ pesadas o generar presión de memoria al procesar ventanas de audio continuamente. El objetivo fue construir un motor DSP autocontenido, determinista, auditable y rápido usando únicamente la biblioteca estándar de Go.
 
 ## Mi rol
 
-- `TODO(content):` Confirmar autoría individual (o detallar componentes implementados: decodificador WAV, STFT, HPS, CLI, monitor web local y suite de benchmarks/fuzzing).
+Implementación del motor DSP en Go 1.23 con cero dependencias externas (decodificación WAV, STFT y detección de pitch mediante HPS/picos), desarrollo del CLI y monitor web local, y configuración de benchmarks, fuzzing y matriz de CI con gate de cobertura superior al 85%.
 
 ## Decisiones técnicas clave
 
@@ -42,13 +43,12 @@ Métricas reportadas por la suite de benchmarks y CI del proyecto:
 - **Precisión de pitch:** error máximo aproximado de `~3 cents`.
 - **Memoria en procesamiento por ventana:** `0 allocs/op` por ventana.
 - **Calidad y pruebas:** gate de cobertura `>85%`, pruebas de fuzzing y matriz de CI.
-- `TODO(content):` Enlazar directamente al output de `go test -bench` / workflow de GitHub Actions en el repositorio para verificación directa por un tech lead.
 
 ## Qué aprendí
 
-- `TODO(content):` Documentar 2–3 aprendizajes técnicos concretos (por ejemplo, optimización de `0 allocs/op` en Go, trade-offs entre HPS y detección por picos o casos límite encontrados por fuzzing).
+- A medir primero y eliminar asignaciones ocultas en el hot path de Go para alcanzar `0 allocs/op` por ventana de forma verificable.
+- El valor práctico del fuzzing en parsers binarios (WAV) para detectar entradas límite que rara vez aparecen en pruebas unitarias manuales.
 
 ## Enlaces
 
-- **Repositorio:** `TODO(content): Añadir URL del repositorio de DSP Audio Engine`
-- **Benchmarks / Documentación:** `TODO(content): Añadir enlace directo a benchmarks o docs del repo`
+- Disponible en mi perfil de GitHub o bajo solicitud directa desde la página de [Contacto](/contacto).

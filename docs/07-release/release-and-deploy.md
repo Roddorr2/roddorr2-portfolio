@@ -10,15 +10,16 @@
 
 Connect the GitHub repository (`roddorr-portfolio`) in **Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git** with:
 
-| Setting                    | Value                                                   |
-| -------------------------- | ------------------------------------------------------- |
-| **Production branch**      | `main`                                                  |
-| **Framework preset**       | `Astro`                                                 |
-| **Build command**          | `npm run build`                                         |
-| **Build output directory** | `dist`                                                  |
-| **Environment variable**   | `NODE_VERSION = 24`                                     |
-| **Environment variable**   | `ASTRO_TELEMETRY_DISABLED = 1`                          |
-| **Preview deployments**    | Enabled for all non-production branches / Pull Requests |
+| Setting                    | Value                                                                                                                            |
+| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| **Production branch**      | `main`                                                                                                                           |
+| **Framework preset**       | `Astro`                                                                                                                          |
+| **Build command**          | `npm run build`                                                                                                                  |
+| **Build output directory** | `dist`                                                                                                                           |
+| **Environment variable**   | `NODE_VERSION = 24`                                                                                                              |
+| **Environment variable**   | `ASTRO_TELEMETRY_DISABLED = 1`                                                                                                   |
+| **Environment variables**  | `PUBLIC_AUTHOR_NAME`, `PUBLIC_CONTACT_EMAIL`, `PUBLIC_GITHUB_URL`, `PUBLIC_LINKEDIN_URL`, `PUBLIC_SITE_URL` (see `.env.example`) |
+| **Preview deployments**    | Enabled for all non-production branches / Pull Requests                                                                          |
 
 > **Important:** Astro `7.5.2` requires Node `>= 22.23.4`. Setting `NODE_VERSION=24` in Cloudflare Pages prevents build failures caused by older default Cloudflare build images.
 

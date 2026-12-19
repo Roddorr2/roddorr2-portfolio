@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../config/site';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects');
@@ -12,7 +13,11 @@ export async function getStaticPaths() {
 
 const { project } = Astro.props;
 const { Content } = await render(project);
-const { title, summary, domain, role, status, stack, highlights } = project.data;
+const { title, summary, domain, role, status, stack, highlights, repoUrl, demoUrl, docsUrl } =
+  project.data;
+
+const resolvedRepoUrl = repoUrl ?? SITE.projectRepoUrls[project.id];
+const hasProjectLinks = Boolean(resolvedRepoUrl || demoUrl || docsUrl);
 ---
 
 <BaseLayout title={title} description={summary} ogType="article">
@@ -38,10 +43,12 @@ const { title, summary, domain, role, status, stack, highlights } = project.data
       <p class="text-ink-muted mt-3 text-lg leading-relaxed">{summary}</p>
 
       <dl class="border-border bg-surface-raised mt-6 grid gap-4 rounded-md border p-4 text-sm sm:grid-cols-2">
-        <div>
-          <dt class="text-ink-muted font-mono text-xs uppercase">Rol</dt>
-          <dd class="text-ink mt-1 font-medium">{role}</dd>
-        </div>
+        {role && (
+          <div>
+            <dt class="text-ink-muted font-mono text-xs uppercase">Rol</dt>
+            <dd class="text-ink mt-1 font-medium">{role}</dd>
+          </div>
+        )}
         <div>
           <dt class="text-ink-muted font-mono text-xs uppercase">Estado</dt>
           <dd class="text-ink mt-1 font-medium">{status}</dd>
@@ -65,6 +72,41 @@ const { title, summary, domain, role, status, stack, highlights } = project.data
           </li>
         ))}
       </ul>
+
+      {hasProjectLinks && (
+        <div class="mt-5 flex flex-wrap gap-3">
+          {resolvedRepoUrl && (
+            <a
+              href={resolvedRepoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="bg-accent hover:bg-accent-hover inline-flex min-h-11 items-center rounded px-4 py-2 text-sm font-semibold text-white no-underline"
+            >
+              Ver repositorio →
+            </a>
+          )}
+          {demoUrl && (
+            <a
+              href={demoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="border-border-strong bg-surface-raised text-ink hover:border-accent hover:text-accent inline-flex min-h-11 items-center rounded border px-4 py-2 text-sm font-semibold no-underline"
+            >
+              Ver demo →
+            </a>
+          )}
+          {docsUrl && (
+            <a
+              href={docsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="border-border-strong bg-surface-raised text-ink hover:border-accent hover:text-accent inline-flex min-h-11 items-center rounded border px-4 py-2 text-sm font-semibold no-underline"
+            >
+              Documentación →
+            </a>
+          )}
+        </div>
+      )}
     </header>
 
     <div class="prose-editorial pt-8">

@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Externalized personal identity and contact links into build-time `PUBLIC_*` environment variables (`.env` gitignored, `.env.example` documented) instead of hardcoding them in source code.
+- Removed all internal `TODO(content)` strings from rendered UI across pages, MDX case studies, and placeholder CV; added Playwright regression check blocking `TODO(` / `TODO:` text in rendered pages.
+
 ## [0.1.0] - 2026-12-19
 
 ### Added
