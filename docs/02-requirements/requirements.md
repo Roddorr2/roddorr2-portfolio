@@ -1,0 +1,26 @@
+# Requirements Specification (`v0.1.0`)
+
+## 1. Functional Requirements (FR)
+
+| ID        | Requirement                       | Priority | Acceptance Summary                                                                                                                                                                                                                        |
+| --------- | --------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **FR-01** | **Home positioning & CTAs**       | Must     | Displays headline, 2-line positioning, primary CTA to `/proyectos`, secondary CTA to `/contacto` and `/cv.pdf`, and featured project cards.                                                                                               |
+| **FR-02** | **Projects index**                | Must     | Lists all 4 featured projects with concise stack/summary metadata and links to their case-study pages, plus a one-line mention + link for Credit Scoring.                                                                                 |
+| **FR-03** | **MDX Case-study pages**          | Must     | Renders 4 dedicated case-study routes (`/proyectos/stockpulse`, `/proyectos/folium`, `/proyectos/dental-caries-app`, `/proyectos/dsp-audio-engine`) validated by a strict Content Collection schema and following the 6-section template. |
+| **FR-04** | **CV download**                   | Must     | Exposes a static PDF at `/cv.pdf` reachable from primary navigation/Home/Contact, responding with HTTP `200` and `application/pdf`.                                                                                                       |
+| **FR-05** | **About page**                    | Must     | Presents engineering profile, Web Dev + QA/SDET focus, skills overview, and transparent `TODO(content)` placeholders for unprovided personal bio details.                                                                                 |
+| **FR-06** | **Contact page (no backend)**     | Must     | Provides `mailto:`, GitHub, and LinkedIn links with accessible labels and external link hygiene (`rel="noopener noreferrer"`).                                                                                                            |
+| **FR-07** | **Shared navigation & landmarks** | Must     | Provides consistent header navigation, skip-to-content link, `<main>` landmark, active-page indicator (`aria-current="page"`), and footer across every route.                                                                             |
+| **FR-08** | **SEO & discoverability basics**  | Must     | Outputs unique `<title>`, `<meta name="description">`, canonical URL, Open Graph tags, `robots.txt`, `sitemap-index.xml`, and favicon.                                                                                                    |
+
+## 2. Non-Functional Requirements (NFR)
+
+| ID         | Category                               | Target / Threshold                                                                                                             | Verification Method                                          |
+| ---------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------ |
+| **NFR-01** | **Performance & Quality (Lighthouse)** | Performance `>= 95`, Accessibility `>= 95`, Best Practices `>= 95`, SEO `>= 95` on audited routes                              | Lighthouse CI (`@lhci/cli`, 3 runs median) in GitHub Actions |
+| **NFR-02** | **Accessibility (WCAG 2.1 AA)**        | `0` serious or critical axe-core violations; full keyboard navigation; visible focus states; contrast `>= 4.5:1` for body text | `@axe-core/playwright` on every page + manual keyboard check |
+| **NFR-03** | **Layout Stability**                   | Cumulative Layout Shift (`CLS`) `= 0` (no un-sized media, no webfont flash)                                                    | System font stack + Lighthouse CI assertions                 |
+| **NFR-04** | **Responsiveness**                     | Zero horizontal overflow from `320px` mobile width up to `1440px+` desktop                                                     | Playwright viewport check (`320x568`, `1280x800`)            |
+| **NFR-05** | **Runtime Reliability**                | Zero uncaught console errors or page errors on any route                                                                       | Playwright E2E listeners (`pageerror`, `console`)            |
+| **NFR-06** | **Build & CI Efficiency**              | Static production build completes in `< 15s` on local/CI; zero TypeScript (`astro check`) and ESLint errors                    | `npm run check`, `npm run lint`, `npm run build` in CI       |
+| **NFR-07** | **Security & Privacy**                 | Static-only delivery (zero backend attack surface), no third-party tracking scripts, no committed secrets                      | Code review + architecture baseline                          |

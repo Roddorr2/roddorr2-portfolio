@@ -10,3 +10,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Initial project scaffold, quality tooling (ESLint, Prettier, Husky, lint-staged, commitlint), and CI workflow skeleton.
+- Complete SDLC documentation under `docs/` (vision & scope, FR/NFR, Gherkin user stories, roadmap/DoR/DoD, architecture overview, ADR-001 to ADR-005, design system, test strategy/traceability matrix, release notes, and retrospective log).
