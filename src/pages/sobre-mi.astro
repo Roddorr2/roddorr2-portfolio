@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import profilePhoto from '../assets/profile.jpg';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import { SITE } from '../config/site';
@@ -37,9 +39,27 @@ const skillAreas = [
 >
   <div class="mx-auto max-w-3xl space-y-10">
     <header class="border-border border-b pb-8">
-      <p class="text-accent mb-2 font-mono text-xs font-medium tracking-wide uppercase">Perfil</p>
-      <h1 class="text-ink text-3xl font-bold tracking-tight sm:text-4xl">Sobre mí</h1>
-      <p class="text-ink-muted mt-3 text-lg leading-relaxed">{SITE.positioning}</p>
+      <div class="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-6">
+        <Image
+          src={profilePhoto}
+          alt={`Fotografía de ${SITE.authorName}`}
+          width={192}
+          height={192}
+          fit="cover"
+          position="top"
+          format="webp"
+          loading="eager"
+          fetchpriority="high"
+          class="border-border-strong h-24 w-24 shrink-0 rounded-full border object-cover object-top"
+        />
+        <div>
+          <p class="text-accent mb-2 font-mono text-xs font-medium tracking-wide uppercase">
+            Perfil
+          </p>
+          <h1 class="text-ink text-3xl font-bold tracking-tight sm:text-4xl">Sobre mí</h1>
+          <p class="text-ink-muted mt-2 text-lg leading-relaxed">{SITE.positioning}</p>
+        </div>
+      </div>
     </header>
 
     <section class="space-y-4" aria-labelledby="bio-heading">
