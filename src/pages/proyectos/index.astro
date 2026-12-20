@@ -6,24 +6,19 @@ import ProjectCard from '../../components/ProjectCard.astro';
 import { SITE } from '../../config/site';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const copy = SITE.copy.projects;
 ---
 
-<BaseLayout
-  title="Proyectos"
-  description="Casos de estudio de ingeniería de software: arquitectura, decisiones técnicas, calidad automatizada y resultados."
->
+<BaseLayout title={copy.metaTitle} description={copy.metaDescription}>
   <header class="border-border border-b pb-8">
     <p class="text-accent mb-2 font-mono text-xs font-medium tracking-wide uppercase">
-      Casos de estudio
+      {copy.eyebrow}
     </p>
-    <h1 class="heading-display text-ink font-bold tracking-tight">Proyectos</h1>
-    <p class="text-ink-muted mt-3 max-w-2xl text-base leading-relaxed">
-      Cuatro proyectos documentados con el mismo formato técnico: problema, rol, decisiones clave,
-      evidencia verificable y aprendizajes.
-    </p>
+    <h1 class="heading-display text-ink font-bold tracking-tight">{copy.heading}</h1>
+    <p class="text-ink-muted mt-3 max-w-[65ch] text-base leading-relaxed">{copy.intro}</p>
   </header>
 
-  <section class="py-10" aria-label="Listado de proyectos destacados">
+  <section class="py-10" aria-label={copy.listAria}>
     <div class="grid gap-6 md:grid-cols-2">
       {projects.map((project) => (
         <ProjectCard
@@ -31,6 +26,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
           title={project.data.title}
           summary={project.data.summary}
           domain={project.data.domain}
+          constant={project.data.constant}
           status={project.data.status}
           stack={project.data.stack}
           headingLevel="h2"
@@ -41,7 +37,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 
   <section class="border-border border-t pt-8" aria-labelledby="other-projects-heading">
     <h2 id="other-projects-heading" class="text-ink mb-3 text-lg font-semibold">
-      Otros proyectos
+      {copy.otherProjectsHeading}
     </h2>
     <p class="text-ink-muted flex flex-wrap items-center gap-1.5 text-sm leading-relaxed">
       <Icon name="ctp:benchmark" size={16} />
@@ -57,10 +53,11 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
           class="text-accent hover:text-accent-hover inline-flex items-center gap-1 underline underline-offset-4"
         >
           <span>
-            Ver repositorio
+            {copy.viewRepoLabel}
             <span class="sr-only">
               {' '}
-              de {SITE.creditScoringMention.title} (se abre en una nueva pestaña)
+              de {SITE.creditScoringMention.title}
+              {SITE.copy.footer.newTabSrOnly}
             </span>
           </span>
           <Icon name="external-link" size={14} />

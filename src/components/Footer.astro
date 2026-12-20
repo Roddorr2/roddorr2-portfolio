@@ -13,23 +13,32 @@ type StaticFooterLink = {
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isContactPage = currentPath === '/contacto';
 const obfuscatedEmail = isContactPage ? null : obfuscateEmail(SITE.contact.email);
+const copy = SITE.copy.footer;
 
 const footerLinks: StaticFooterLink[] = [
   SITE.contact.githubUrl
-    ? { label: 'GitHub', href: SITE.contact.githubUrl, icon: 'github', external: true }
+    ? { label: copy.githubLabel, href: SITE.contact.githubUrl, icon: 'github', external: true }
     : null,
   SITE.contact.linkedinUrl
-    ? { label: 'LinkedIn', href: SITE.contact.linkedinUrl, icon: 'linkedin', external: true }
+    ? {
+        label: copy.linkedinLabel,
+        href: SITE.contact.linkedinUrl,
+        icon: 'linkedin',
+        external: true,
+      }
     : null,
-  { label: 'CV (PDF)', href: SITE.cvPath, icon: 'ctp:pdf', external: false },
+  { label: copy.cvLabel, href: SITE.cvPath, icon: 'ctp:pdf', external: false },
 ].filter((item): item is StaticFooterLink => item !== null);
 ---
 
 <footer class="border-border bg-surface mt-12 border-t">
   <div class="safe-area-x safe-area-bottom mx-auto flex max-w-4xl flex-col gap-4 pt-8 text-sm sm:flex-row sm:items-center sm:justify-between">
-    <p class="text-ink font-medium">{SITE.authorName}</p>
+    <div class="space-y-0.5">
+      <p class="text-ink font-medium">{SITE.authorName}</p>
+      <p class="text-ink-muted text-xs">{SITE.copy.identity.footerTagline}</p>
+    </div>
 
-    <nav aria-label="Enlaces de contacto y perfil">
+    <nav aria-label={copy.contactNavAria}>
       <ul class="m-0 flex list-none flex-wrap items-center gap-x-5 gap-y-1 p-0 text-sm">
         {obfuscatedEmail && (
           <li>
@@ -41,7 +50,7 @@ const footerLinks: StaticFooterLink[] = [
               class="text-ink-muted hover:text-accent inline-flex min-h-11 min-w-11 items-center gap-1.5 underline underline-offset-4"
             >
               <Icon name="mail" size={15} />
-              <span>Email</span>
+              <span>{copy.emailLabel}</span>
             </a>
           </li>
         )}
@@ -56,7 +65,7 @@ const footerLinks: StaticFooterLink[] = [
               <Icon name={link.icon} size={15} />
               <span>
                 {link.label}
-                {link.external && <span class="sr-only"> (se abre en una nueva pestaña)</span>}
+                {link.external && <span class="sr-only">{copy.newTabSrOnly}</span>}
               </span>
             </a>
           </li>

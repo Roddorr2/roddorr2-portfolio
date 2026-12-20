@@ -20,8 +20,23 @@ const {
   mainClass = '',
 } = Astro.props;
 
-const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
+const siteOrigin = Astro.site ?? Astro.url.origin;
+const canonicalUrl = new URL(Astro.url.pathname, siteOrigin);
 const fullTitle = title === SITE.defaultTitle ? title : `${title} · ${SITE.brandHandle}`;
+
+const personSameAs = [SITE.contact.githubUrl, SITE.contact.linkedinUrl].filter(
+  (url): url is string => Boolean(url),
+);
+
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: SITE.authorName,
+  jobTitle: SITE.copy.identity.personJobTitle,
+  description: SITE.copy.identity.personDescription,
+  url: new URL('/', siteOrigin).href,
+  ...(personSameAs.length > 0 ? { sameAs: personSameAs } : {}),
+};
 ---
 
 <!doctype html>
@@ -58,10 +73,12 @@ const fullTitle = title === SITE.defaultTitle ? title : `${title} · ${SITE.bran
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
+
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
   </head>
   <body class="bg-surface text-ink antialiased">
     <a href="#main-content" class="skip-link">
-      Saltar al contenido principal
+      {SITE.copy.meta.skipToContent}
     </a>
     <Header />
     <main

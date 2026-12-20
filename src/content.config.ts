@@ -8,6 +8,7 @@ const projects = defineCollection({
     title: z.string().min(1),
     summary: z.string().min(1),
     domain: z.string().min(1),
+    constant: z.string().min(1),
     role: z.string().min(1).optional(),
     status: z.string().min(1),
     stack: z.array(z.string().min(1)).min(1),
