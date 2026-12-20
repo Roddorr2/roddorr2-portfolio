@@ -204,6 +204,14 @@ test.describe('Navigation and core user journeys', () => {
     await expect(timeline.locator('> li')).toHaveCount(4);
     await expect(page.getByText('Universidad Privada del Norte')).toBeVisible();
   });
+
+  test('header remains pinned at top of viewport on scroll', async ({ page }) => {
+    await page.goto('/sobre-mi');
+    await page.evaluate(() => window.scrollTo(0, 600));
+    const headerBox = await page.getByRole('banner').boundingBox();
+    expect(headerBox).not.toBeNull();
+    expect(headerBox!.y).toBe(0);
+  });
 });
 
 test.describe('Responsive layout (320px+)', () => {
