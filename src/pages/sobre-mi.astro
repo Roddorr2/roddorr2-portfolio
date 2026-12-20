@@ -5,39 +5,91 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import { SITE } from '../config/site';
 
+interface ExperienceItem {
+  company: string;
+  role: string;
+  period: string;
+  modality?: string;
+  stack: string[];
+  highlights: string[];
+}
+
+const experienceTimeline: ExperienceItem[] = [
+  {
+    company: 'Neon House LED',
+    role: 'Desarrollador Web Jr.',
+    period: 'Mar 2026 – Jun 2026',
+    stack: ['Laravel / PHP', 'JavaScript', 'MySQL', 'PHPUnit', 'Apache / cPanel'],
+    highlights: [
+      'Módulos CRUD para catálogos y cotizaciones en línea con optimización frontend (< 2.5s mediante minificación y lazy loading).',
+      'Validaciones en servidor, pruebas unitarias con PHPUnit y despliegue continuo con SSL/TLS y Git en Hostinger.',
+    ],
+  },
+  {
+    company: 'XDUCATION SAC · LicitApp',
+    role: 'Pasante de Automatización & QA',
+    period: 'Ago 2025 – Nov 2025',
+    stack: ['Python', 'Selenium', 'BeautifulSoup', 'Pandas', 'n8n', 'PostgreSQL'],
+    highlights: [
+      'Extracción automatizada de licitaciones públicas (SEACE/OSCE, 500+ registros por corrida), normalización contra catálogos SUNAT y carga automática a PostgreSQL orquestada con n8n.',
+      'Filtros dinámicos en JavaScript y pruebas funcionales de regresión e integridad referencial.',
+    ],
+  },
+  {
+    company: 'Polyline SAC',
+    role: 'Desarrollador de Scripts de Automatización (Pasantía)',
+    period: 'Abr 2025 – Jul 2025',
+    stack: ['Python', 'Pandas', 'Selenium', 'smtplib', 'Render / Railway'],
+    highlights: [
+      'Ingestión desatendida de lotes JSON (200–500+ registros) en Render/Railway y envíos masivos con plantillas HTML dinámicas y WhatsApp Web.',
+      'Pruebas funcionales sobre escenarios de datos malformados y fallos de conexión.',
+    ],
+  },
+  {
+    company: 'CORARVI Perú',
+    role: 'Practicante Preprofesional',
+    period: 'Ago 2024 – Nov 2024',
+    modality: 'Remoto',
+    stack: ['WordPress', 'PHP', 'CSS3', 'cPanel'],
+    highlights: [
+      'Implementación y optimización de sitio e intranet institucional (< 3.0s) y administración de cuentas corporativas en hosting compartido.',
+    ],
+  },
+];
+
 const skillAreas = [
   {
     icon: 'ctp:folder-server' as const,
     title: 'Desarrollo Web & Backend',
     summary:
-      'Java 17 / Spring Boot, PHP 8.3 / Laravel, Go, TypeScript, Next.js, Vue 3, PostgreSQL, MySQL, WebSockets y diseño de APIs OpenAPI 3.1.',
+      'Python (FastAPI, Pandas), PHP (Laravel), Java 17 (Spring Boot), Go, JavaScript (ES6+), TypeScript, React / Next.js, Vue 3, Tailwind CSS y APIs RESTful / OpenAPI 3.1.',
   },
   {
     icon: 'ctp:folder-tests' as const,
-    title: 'Calidad, Testing & SDET',
+    title: 'Automatización & QA (SDET)',
     summary:
-      'Playwright E2E, accesibilidad WCAG 2.1 AA, Testcontainers, BDD/Gherkin, fuzzing y matrices de trazabilidad.',
+      'Selenium, Playwright E2E, PHPUnit, Testcontainers, BDD/Gherkin, pruebas funcionales y de regresión, n8n, ETL con Pandas y accesibilidad WCAG 2.1 AA.',
   },
   {
     icon: 'ctp:folder-core' as const,
-    title: 'Arquitectura & Proceso',
+    title: 'Bases de Datos & Arquitectura',
     summary:
-      'Arquitectura Limpia / Hexagonal, DDD/CQRS, ADRs, Scrum, DoR/DoD, Conventional Commits y desarrollo basado en tronco.',
+      'PostgreSQL, MySQL, SQL Server, MongoDB, integridad referencial, Arquitectura Limpia / Hexagonal, DDD/CQRS y decisiones documentadas (ADRs).',
   },
   {
     icon: 'ctp:workflow' as const,
-    title: 'CI/CD & Operaciones',
+    title: 'Cloud, CI/CD & Proceso',
     summary:
-      'GitHub Actions, Docker, migraciones Flyway, gates de cobertura y automatización de despliegues.',
+      'GitHub Actions, Docker, Flyway, Railway, Neon, Render, Vercel, Apache/cPanel, Scrum, Kanban, DoR/DoD y Conventional Commits.',
   },
 ];
 ---
 
 <BaseLayout
   title="Sobre mí"
-  description="Perfil profesional en Ingeniería de Software orientado a desarrollo web y automatización de pruebas (QA / SDET)."
+  description="Experiencia en desarrollo web fullstack, automatización de procesos y QA (SDET), formación académica e idiomas."
 >
-  <div class="mx-auto max-w-3xl space-y-10">
+  <div class="mx-auto max-w-3xl space-y-12">
     <header class="border-border border-b pb-8">
       <div class="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-6">
         <Image
@@ -62,17 +114,105 @@ const skillAreas = [
       </div>
     </header>
 
-    <section class="space-y-4" aria-labelledby="bio-heading">
+    <section class="space-y-3" aria-labelledby="bio-heading">
       <h2 id="bio-heading" class="text-ink text-xl font-semibold tracking-tight">
         Resumen
       </h2>
       <p class="text-ink leading-relaxed">
-        Recién graduado en Ingeniería de Software / Sistemas, enfocado en mi primer rol profesional
-        en <strong>Desarrollo Web</strong> y <strong>QA Automation</strong>. Priorizo código
-        legible, arquitecturas mantenibles, pruebas automatizadas confiables y decisiones
-        documentadas.
+        Egresado de <strong>Ingeniería de Sistemas Computacionales</strong> con más de un año de
+        experiencia acumulada en <strong>desarrollo web fullstack</strong>,{' '}
+        <strong>automatización de pipelines</strong> y <strong>aseguramiento de calidad</strong>.
+        Combino desarrollo backend/frontend con pruebas automatizadas, integridad de datos y
+        despliegues reproducibles.
       </p>
-      {/* TODO(content): Optional personal bio paragraph (institution, graduation year, languages). */}
+    </section>
+
+    <section class="border-border border-t pt-8" aria-labelledby="experience-heading">
+      <div class="mb-6 flex items-center gap-2">
+        <Icon name="ctp:changelog" size={18} />
+        <h2 id="experience-heading" class="text-ink text-xl font-semibold tracking-tight">
+          Experiencia
+        </h2>
+      </div>
+
+      <ol
+        class="border-border-strong relative m-0 list-none space-y-8 border-l pl-6"
+        aria-label="Línea de tiempo de experiencia laboral"
+      >
+        {experienceTimeline.map((item) => (
+          <li class="relative">
+            <span
+              aria-hidden="true"
+              class="bg-accent ring-surface absolute top-1.5 -left-[1.875rem] h-2.5 w-2.5 rounded-full ring-4"
+            />
+
+            <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <h3 class="text-ink text-base font-semibold">
+                {item.role}
+                <span class="text-ink-muted font-normal"> · {item.company}</span>
+              </h3>
+              <p class="text-ink-muted font-mono text-xs">
+                {item.period}
+                {item.modality && ` · ${item.modality}`}
+              </p>
+            </div>
+
+            <ul class="text-ink-muted mt-2.5 mb-3 list-disc space-y-1.5 pl-4 text-sm leading-relaxed">
+              {item.highlights.map((bullet) => (
+                <li>{bullet}</li>
+              ))}
+            </ul>
+
+            <ul
+              class="m-0 flex list-none flex-wrap gap-1.5 p-0"
+              aria-label={`Tecnologías usadas en ${item.company}`}
+            >
+              {item.stack.map((tech) => (
+                <li class="border-border bg-surface-raised text-ink-muted rounded border px-2 py-0.5 font-mono text-xs">
+                  {tech}
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="border-border border-t pt-8" aria-labelledby="education-heading">
+      <h2 id="education-heading" class="text-ink mb-5 text-xl font-semibold tracking-tight">
+        Educación e idiomas
+      </h2>
+
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="border-border bg-surface-raised rounded-md border p-5">
+          <div class="mb-2 flex items-center gap-2">
+            <Icon name="ctp:folder-docs" size={17} />
+            <h3 class="text-ink text-base font-semibold">Formación académica</h3>
+          </div>
+          <p class="text-ink text-sm font-medium">Ingeniería de Sistemas Computacionales</p>
+          <p class="text-ink-muted mt-0.5 text-sm">Universidad Privada del Norte</p>
+          <p class="text-ink-muted mt-2 font-mono text-xs">Mar 2022 – 2026 · Egresado</p>
+        </div>
+
+        <div class="border-border bg-surface-raised rounded-md border p-5">
+          <div class="mb-2 flex items-center gap-2">
+            <Icon name="ctp:readme" size={17} />
+            <h3 class="text-ink text-base font-semibold">Idiomas</h3>
+          </div>
+          <ul class="text-ink-muted m-0 list-none space-y-1.5 p-0 text-sm">
+            <li>
+              <strong class="text-ink font-medium">Español:</strong> Nativo
+            </li>
+            <li>
+              <strong class="text-ink font-medium">Inglés:</strong> Avanzado (C2 · Professional
+              Fluency)
+            </li>
+            <li>
+              <strong class="text-ink font-medium">Portugués:</strong> Intermedio-Avanzado (B2)
+            </li>
+          </ul>
+        </div>
+      </div>
     </section>
 
     <section class="border-border border-t pt-8" aria-labelledby="skills-heading">
@@ -95,8 +235,8 @@ const skillAreas = [
 
     {SITE.contact.locationAndAvailability && (
       <section class="border-border border-t pt-8" aria-labelledby="availability-heading">
-        <h2 id="availability-heading" class="text-ink mb-3 text-xl font-semibold tracking-tight">
-          Ubicación y disponibilidad
+        <h2 id="availability-heading" class="text-ink mb-2 text-xl font-semibold tracking-tight">
+          Ubicación
         </h2>
         <p class="text-ink-muted text-sm">{SITE.contact.locationAndAvailability}</p>
       </section>

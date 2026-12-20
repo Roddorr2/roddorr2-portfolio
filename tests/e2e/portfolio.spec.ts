@@ -196,6 +196,14 @@ test.describe('Navigation and core user journeys', () => {
     const icons = page.locator('main svg[aria-hidden="true"]');
     expect(await icons.count()).toBeGreaterThanOrEqual(10);
   });
+
+  test('about page renders compressed experience timeline and education', async ({ page }) => {
+    await page.goto('/sobre-mi');
+    const timeline = page.getByRole('list', { name: 'Línea de tiempo de experiencia laboral' });
+    await expect(timeline).toBeVisible();
+    await expect(timeline.locator('> li')).toHaveCount(4);
+    await expect(page.getByText('Universidad Privada del Norte')).toBeVisible();
+  });
 });
 
 test.describe('Responsive layout (320px+)', () => {
