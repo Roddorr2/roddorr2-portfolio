@@ -16,8 +16,11 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test:e2e": "playwright test",
+    "test:e2e": "playwright test --project=desktop-chrome --grep-invert 'Visual regression'",
+    "test:matrix": "playwright test --grep-invert 'Visual regression'",
+    "test:visual": "playwright test tests/e2e/visual.spec.ts --project=desktop-chrome",
     "lhci": "lhci autorun",
+    "lhci:desktop": "lhci autorun --config=lighthouserc.desktop.json",
     "prepare": "husky"
   },
   "lint-staged": {
