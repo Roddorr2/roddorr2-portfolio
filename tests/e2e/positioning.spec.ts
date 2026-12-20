@@ -115,7 +115,7 @@ test.describe('Positioning & copy guardrails', () => {
     await expect(page.getByRole('contentinfo').getByText(EXPECTED_FOOTER_TAGLINE)).toBeVisible();
 
     const constants = page.locator('article:has-text("Constante:")');
-    await expect(constants).toHaveCount(4);
+    expect(await constants.count()).toBeGreaterThanOrEqual(4);
   });
 
   test('contact page frames Roles as a single unified hybrid line', async ({ page }) => {

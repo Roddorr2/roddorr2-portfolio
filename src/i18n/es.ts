@@ -52,7 +52,7 @@ export const COPY_ES: SiteCopy = {
     projectsEyebrow: 'Trabajo seleccionado',
     projectsHeading: 'Proyectos destacados',
     projectsIntro:
-      'Cuatro dominios distintos — inventario en tiempo real, bibliotecas, apoyo clínico y procesamiento de audio — con la misma constante: arquitectura limpia, pruebas automatizadas y decisiones documentadas.',
+      'Distintos dominios, una misma constante: arquitectura limpia, pruebas automatizadas y decisiones documentadas.',
     projectsViewAll: 'Ver índice completo',
     engineeringEyebrow: 'Enfoque de ingeniería',
     engineeringHeading: 'Cómo construyo y verifico software',
@@ -82,11 +82,11 @@ export const COPY_ES: SiteCopy = {
   projects: {
     metaTitle: 'Proyectos',
     metaDescription:
-      'Cuatro casos de estudio en inventario en tiempo real, bibliotecas, apoyo clínico y audio: misma arquitectura explícita, pruebas automatizadas y decisiones documentadas.',
+      'Casos de estudio de ingeniería de software en distintos dominios: arquitectura explícita, pruebas automatizadas y decisiones documentadas.',
     eyebrow: 'Casos de estudio',
     heading: 'Proyectos',
     intro:
-      'Cuatro dominios distintos — inventario en tiempo real, bibliotecas, apoyo clínico y procesamiento de audio — construidos con la misma constante: arquitectura limpia, pruebas automatizadas y decisiones documentadas.',
+      'Distintos dominios, una misma constante: arquitectura limpia, pruebas automatizadas y decisiones documentadas.',
     listAria: 'Listado de proyectos destacados',
     otherProjectsHeading: 'Otros proyectos',
     creditScoringTitle: 'Credit Scoring',
@@ -103,7 +103,7 @@ export const COPY_ES: SiteCopy = {
     heading: 'Sobre mí',
     summaryHeading: 'Resumen',
     summaryBody:
-      'Egresé de Ingeniería de Sistemas Computacionales con más de un año de experiencia construyendo aplicaciones web y pipelines verificables. Diseño, construyo y verifico sistemas completos: del requisito al pipeline. He trabajado en software clínico, gestión bibliotecaria, inventario en tiempo real y procesamiento de audio aplicando la misma constante: arquitectura limpia, pruebas automatizadas y decisiones documentadas.',
+      'Egresé de Ingeniería de Sistemas Computacionales con más de un año de experiencia construyendo aplicaciones web y pipelines verificables. Diseño, construyo y verifico sistemas completos: del requisito al pipeline. He construido sistemas en dominios diversos — como software clínico, bibliotecas, inventario en tiempo real y audio — aplicando siempre la misma constante: arquitectura limpia, pruebas automatizadas y decisiones documentadas.',
     experienceHeading: 'Experiencia',
     experienceTimelineAria: 'Línea de tiempo de experiencia laboral',
     educationAndLanguagesHeading: 'Educación e idiomas',
