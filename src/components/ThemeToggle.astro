@@ -20,8 +20,8 @@ import Icon from './Icon.astro';
 
 <script is:inline>
   (function () {
-    const button = document.querySelector('[data-theme-toggle]');
-    if (!button) return;
+    const buttons = document.querySelectorAll('[data-theme-toggle]');
+    if (buttons.length === 0) return;
 
     function getCurrentTheme() {
       const attr = document.documentElement.getAttribute('data-theme');
@@ -29,21 +29,27 @@ import Icon from './Icon.astro';
       return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     }
 
-    function syncPressed(theme) {
-      button.setAttribute('aria-pressed', String(theme === 'dark'));
+    function syncAll(theme) {
+      buttons.forEach(function (btn) {
+        btn.setAttribute('aria-pressed', String(theme === 'dark'));
+      });
     }
 
-    syncPressed(getCurrentTheme());
+    syncAll(getCurrentTheme());
 
-    button.addEventListener('click', function () {
-      const next = getCurrentTheme() === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      try {
-        localStorage.setItem('theme', next);
-      } catch {
-        // Ignore storage restrictions
-      }
-      syncPressed(next);
+    buttons.forEach(function (btn) {
+      if (btn.dataset.themeBound === 'true') return;
+      btn.dataset.themeBound = 'true';
+      btn.addEventListener('click', function () {
+        const next = getCurrentTheme() === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try {
+          localStorage.setItem('theme', next);
+        } catch {
+          // Ignore storage restrictions
+        }
+        syncAll(next);
+      });
     });
   })();
 </script>

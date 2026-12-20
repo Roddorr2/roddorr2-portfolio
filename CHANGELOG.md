@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Refactored `Header.astro` into a single-row compact sticky header on mobile (`<= 76px` tall at `320px` width) with an accessible collapsible menu drawer (`aria-expanded`, `aria-controls`, Escape-to-close) and single shared CV + ThemeToggle controls.
 - Fixed dangling `aria-labelledby="engineering-layer-heading"` on Home, fixed WAI-ARIA `ThemeToggle` label/pressed pattern, added screen-reader context to project-card and `target="_blank"` links, added named footer `<nav>` and `44px` tap targets, and tightened `a11y.spec.ts` to zero WCAG 2.1 AA + `best-practice` violations across all severities plus keyboard skip-link and ARIA-ID integrity checks.
 - Removed duplicate conditional blocks in `Footer.astro` and `proyectos/[slug].astro`, stripped meta self-referential stack copy from footer/home/about UI, and added a Playwright assertion preventing duplicate footer links.
 
