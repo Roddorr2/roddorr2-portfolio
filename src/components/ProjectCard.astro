@@ -55,7 +55,9 @@ const visibleStack = stack.slice(0, 6).map((tech) => ({
         href={`/proyectos/${slug}`}
         class="text-accent hover:text-accent-hover inline-flex min-h-11 items-center gap-1.5 text-sm font-medium underline underline-offset-4"
       >
-        <span>Leer caso de estudio</span>
+        <span>
+          Leer caso de estudio<span class="sr-only"> de {title}</span>
+        </span>
         <Icon name="arrow-right" size={15} />
       </a>
     </div>

@@ -2,16 +2,19 @@
 interface Props {
   eyebrow?: string;
   title: string;
+  headingId?: string;
   description?: string;
 }
 
-const { eyebrow, title, description } = Astro.props;
+const { eyebrow, title, headingId, description } = Astro.props;
 ---
 
 <div class="mb-6 space-y-2">
   {eyebrow && (
     <p class="text-accent font-mono text-xs font-medium tracking-wide uppercase">{eyebrow}</p>
   )}
-  <h2 class="text-ink text-2xl font-semibold tracking-tight">{title}</h2>
+  <h2 id={headingId} class="text-ink text-2xl font-semibold tracking-tight">
+    {title}
+  </h2>
   {description && <p class="text-ink-muted max-w-2xl text-base">{description}</p>}
 </div>

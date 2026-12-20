@@ -27,20 +27,25 @@ const footerLinks: FooterLink[] = [
   <div class="mx-auto flex max-w-4xl flex-col gap-4 px-5 py-8 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-6">
     <p class="text-ink font-medium">{SITE.authorName}</p>
 
-    <ul class="m-0 flex list-none flex-wrap items-center gap-x-5 gap-y-2 p-0 text-sm">
-      {footerLinks.map((link) => (
-        <li>
-          <a
-            href={link.href}
-            target={link.external ? '_blank' : undefined}
-            rel={link.external ? 'noopener noreferrer' : undefined}
-            class="text-ink-muted hover:text-accent inline-flex items-center gap-1.5 underline underline-offset-4"
-          >
-            <Icon name={link.icon} size={15} />
-            <span>{link.label}</span>
-          </a>
-        </li>
-      ))}
-    </ul>
+    <nav aria-label="Enlaces de contacto y perfil">
+      <ul class="m-0 flex list-none flex-wrap items-center gap-x-5 gap-y-1 p-0 text-sm">
+        {footerLinks.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              target={link.external ? '_blank' : undefined}
+              rel={link.external ? 'noopener noreferrer' : undefined}
+              class="text-ink-muted hover:text-accent inline-flex min-h-11 items-center gap-1.5 underline underline-offset-4"
+            >
+              <Icon name={link.icon} size={15} />
+              <span>
+                {link.label}
+                {link.external && <span class="sr-only"> (se abre en una nueva pestaña)</span>}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
   </div>
 </footer>

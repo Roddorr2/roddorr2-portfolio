@@ -5,7 +5,9 @@ import Icon from './Icon.astro';
 <button
   type="button"
   data-theme-toggle
-  aria-label="Cambiar tema de color"
+  aria-label="Modo oscuro"
+  aria-pressed="false"
+  title="Alternar modo oscuro"
   class="border-border-strong bg-surface-raised text-ink hover:border-accent hover:text-accent inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded border px-2.5 py-1"
 >
   <span class="theme-icon-dark" aria-hidden="true">
@@ -27,16 +29,11 @@ import Icon from './Icon.astro';
       return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     }
 
-    function syncLabel(theme) {
+    function syncPressed(theme) {
       button.setAttribute('aria-pressed', String(theme === 'dark'));
-      button.setAttribute(
-        'aria-label',
-        theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro',
-      );
-      button.setAttribute('title', theme === 'dark' ? 'Modo claro' : 'Modo oscuro');
     }
 
-    syncLabel(getCurrentTheme());
+    syncPressed(getCurrentTheme());
 
     button.addEventListener('click', function () {
       const next = getCurrentTheme() === 'dark' ? 'light' : 'dark';
@@ -46,7 +43,7 @@ import Icon from './Icon.astro';
       } catch {
         // Ignore storage restrictions
       }
-      syncLabel(next);
+      syncPressed(next);
     });
   })();
 </script>

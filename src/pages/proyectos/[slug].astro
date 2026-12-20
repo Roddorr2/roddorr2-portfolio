@@ -113,7 +113,10 @@ const actionLinks: ActionLink[] = [
               ]}
             >
               <Icon name={link.icon} size={15} />
-              <span>{link.label}</span>
+              <span>
+                {link.label}
+                <span class="sr-only"> de {title} (se abre en una nueva pestaña)</span>
+              </span>
             </a>
           ))}
         </div>

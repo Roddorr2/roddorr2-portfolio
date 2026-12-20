@@ -18,7 +18,8 @@ function isCurrent(href: string): boolean {
   <div class="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-5 py-4 sm:px-6">
     <a
       href="/"
-      class="text-ink hover:text-accent inline-flex items-center gap-2 font-mono text-base font-semibold tracking-tight no-underline"
+      aria-label={`${SITE.brandHandle} — Ir al inicio`}
+      class="text-ink hover:text-accent inline-flex min-h-11 items-center gap-2 font-mono text-base font-semibold tracking-tight no-underline"
     >
       <Icon name="ctp:folder-src" size={18} />
       <span>{SITE.brandHandle}</span>

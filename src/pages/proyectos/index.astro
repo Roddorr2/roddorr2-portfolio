@@ -56,7 +56,13 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
           rel="noopener noreferrer"
           class="text-accent hover:text-accent-hover inline-flex items-center gap-1 underline underline-offset-4"
         >
-          <span>Ver repositorio</span>
+          <span>
+            Ver repositorio
+            <span class="sr-only">
+              {' '}
+              de {SITE.creditScoringMention.title} (se abre en una nueva pestaña)
+            </span>
+          </span>
           <Icon name="external-link" size={14} />
         </a>
       )}

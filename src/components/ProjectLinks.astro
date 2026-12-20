@@ -20,7 +20,9 @@ const repoUrl = SITE.projectRepoUrls[slug];
         rel="noopener noreferrer"
         class="inline-flex flex-wrap items-center gap-1 break-words"
       >
-        <span>Ver repositorio en GitHub</span>
+        <span>
+          Ver repositorio en GitHub<span class="sr-only"> (se abre en una nueva pestaña)</span>
+        </span>
         <Icon name="external-link" size={14} />
       </a>
     </li>
@@ -29,7 +31,7 @@ const repoUrl = SITE.projectRepoUrls[slug];
     <li>
       <strong>Perfil de GitHub:</strong>{' '}
       <a href={SITE.contact.githubUrl} target="_blank" rel="noopener noreferrer">
-        Ver repositorios en GitHub
+        Ver repositorios en GitHub<span class="sr-only"> (se abre en una nueva pestaña)</span>
       </a>
     </li>
   )}
