@@ -4,40 +4,43 @@ import Icon from '../components/Icon.astro';
 import { SITE } from '../config/site';
 import { obfuscateEmail } from '../lib/obfuscate';
 
+const copy = SITE.copy.contact;
 const obfuscatedEmail = obfuscateEmail(SITE.contact.email);
 const emailSubject = SITE.contact.emailSubject;
 
 const locationLabel = SITE.contact.locationAndAvailability
   ? `${SITE.contact.locationAndAvailability} (UTC-5)`
-  : 'Lima, Perú (UTC-5)';
+  : copy.defaultLocation;
 
 const contextRows = [
   {
-    label: 'Disponibilidad',
-    value: SITE.contact.availabilityStatus ?? 'Abierto a oportunidades laborales',
+    label: copy.contextLabels.availability,
+    value: SITE.contact.availabilityStatus ?? copy.defaultAvailability,
   },
   {
-    label: 'Roles objetivo',
-    value: 'Desarrollo Web Fullstack · QA Automation (SDET)',
+    label: copy.contextLabels.roles,
+    value: copy.rolesValue,
   },
   {
-    label: 'Ubicación y zona horaria',
+    label: copy.contextLabels.location,
     value: locationLabel,
   },
   {
-    label: 'Idiomas',
-    value: 'Español (nativo) · Inglés (C2) · Portugués (B2)',
+    label: copy.contextLabels.languages,
+    value: copy.languagesValue,
   },
-  SITE.contact.workModality ? { label: 'Modalidad', value: SITE.contact.workModality } : null,
+  SITE.contact.workModality
+    ? { label: copy.contextLabels.modality, value: SITE.contact.workModality }
+    : null,
   SITE.contact.responseTime
-    ? { label: 'Tiempo de respuesta', value: SITE.contact.responseTime }
+    ? { label: copy.contextLabels.responseTime, value: SITE.contact.responseTime }
     : null,
 ].filter((row): row is { label: string; value: string } => row !== null);
 ---
 
 <BaseLayout
-  title="Contacto"
-  description="Contacto directo por correo electrónico, disponibilidad, zona horaria (UTC-5) e idiomas."
+  title={copy.metaTitle}
+  description={copy.metaDescription}
   mainClass="flex flex-col md:justify-center"
 >
   <section
@@ -47,15 +50,12 @@ const contextRows = [
     <div class="space-y-6 md:col-span-7">
       <header class="space-y-3">
         <p class="text-accent font-mono text-xs font-medium tracking-wide uppercase">
-          Contacto directo
+          {copy.eyebrow}
         </p>
         <h1 id="contact-heading" class="heading-display text-ink font-bold tracking-tight">
-          Hablemos
+          {copy.heading}
         </h1>
-        <p class="text-lead text-ink-muted max-w-[58ch]">
-          Si buscas un perfil orientado a desarrollo web fullstack o automatización de pruebas
-          (SDET), el correo es el canal más directo para coordinar una conversación.
-        </p>
+        <p class="text-lead text-ink-muted max-w-[58ch]">{copy.intro}</p>
       </header>
 
       {obfuscatedEmail && (
@@ -65,17 +65,19 @@ const contextRows = [
           data-u={obfuscatedEmail.u}
           data-d={obfuscatedEmail.d}
           data-subject={emailSubject}
+          data-copied-text={copy.copiedFeedback}
+          data-copy-error-text={copy.copyErrorFeedback}
         >
           <div class="space-y-1">
             <p class="text-ink-muted inline-flex items-center gap-1.5 font-mono text-xs uppercase">
               <Icon name="mail" size={14} />
-              <span>Correo electrónico</span>
+              <span>{copy.emailLabel}</span>
             </p>
             <p
               data-contact-email-display
               class="text-ink font-mono text-base font-medium break-all sm:text-lg"
             >
-              <noscript>Activa JavaScript para ver la dirección de correo.</noscript>
+              <noscript>{copy.emailNoJsFallback}</noscript>
             </p>
           </div>
 
@@ -85,7 +87,7 @@ const contextRows = [
               data-contact-mailto
               class="bg-accent hover:bg-accent-hover text-on-accent inline-flex min-h-11 items-center gap-2 rounded px-5 py-2.5 text-sm font-semibold no-underline"
             >
-              <span>Escribir por correo</span>
+              <span>{copy.emailCtaLabel}</span>
               <Icon name="arrow-right" size={15} />
             </a>
 
@@ -100,7 +102,7 @@ const contextRows = [
               <span data-copied-icon class="hidden" aria-hidden="true">
                 <Icon name="check" size={15} />
               </span>
-              <span>Copiar correo</span>
+              <span>{copy.copyEmailLabel}</span>
             </button>
 
             <span
@@ -119,7 +121,7 @@ const contextRows = [
       class="border-border bg-surface-raised rounded-md border p-6 md:col-span-5"
     >
       <h2 id="contact-context-heading" class="text-ink mb-4 text-base font-semibold">
-        Contexto rápido
+        {copy.contextHeading}
       </h2>
 
       <dl class="m-0 space-y-4 text-sm">
@@ -142,6 +144,8 @@ const contextRows = [
     const u = box.getAttribute('data-u');
     const d = box.getAttribute('data-d');
     const subject = box.getAttribute('data-subject') || 'Contacto desde tu portafolio';
+    const copiedText = box.getAttribute('data-copied-text') || 'Copiado';
+    const copyErrorText = box.getAttribute('data-copy-error-text') || 'No se pudo copiar';
     if (!u || !d) return;
 
     function decodePart(b64) {
@@ -169,7 +173,7 @@ const contextRows = [
     let resetTimer = null;
 
     function showCopiedFeedback() {
-      if (copyStatus) copyStatus.textContent = 'Copiado';
+      if (copyStatus) copyStatus.textContent = copiedText;
       if (copyIcon) copyIcon.classList.add('hidden');
       if (copiedIcon) copiedIcon.classList.remove('hidden');
 
@@ -212,7 +216,7 @@ const contextRows = [
         if (copied) {
           showCopiedFeedback();
         } else if (copyStatus) {
-          copyStatus.textContent = 'No se pudo copiar';
+          copyStatus.textContent = copyErrorText;
         }
       });
     }

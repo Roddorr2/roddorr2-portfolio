@@ -14,6 +14,8 @@ interface ExperienceItem {
   highlights: string[];
 }
 
+const copy = SITE.copy.about;
+
 const experienceTimeline: ExperienceItem[] = [
   {
     company: 'Neon House LED',
@@ -27,7 +29,7 @@ const experienceTimeline: ExperienceItem[] = [
   },
   {
     company: 'XDUCATION SAC · LicitApp',
-    role: 'Pasante de Automatización & QA',
+    role: 'Pasante de Automatización y QA',
     period: 'Ago 2025 – Nov 2025',
     stack: ['Python', 'Selenium', 'BeautifulSoup', 'Pandas', 'n8n', 'PostgreSQL'],
     highlights: [
@@ -56,39 +58,9 @@ const experienceTimeline: ExperienceItem[] = [
     ],
   },
 ];
-
-const skillAreas = [
-  {
-    icon: 'ctp:folder-server' as const,
-    title: 'Desarrollo Web & Backend',
-    summary:
-      'Python (FastAPI, Pandas), PHP (Laravel), Java 17 (Spring Boot), Go, JavaScript (ES6+), TypeScript, React / Next.js, Vue 3, Tailwind CSS y APIs RESTful / OpenAPI 3.1.',
-  },
-  {
-    icon: 'ctp:folder-tests' as const,
-    title: 'Automatización & QA (SDET)',
-    summary:
-      'Selenium, Playwright E2E, PHPUnit, Testcontainers, BDD/Gherkin, pruebas funcionales y de regresión, n8n, ETL con Pandas y accesibilidad WCAG 2.1 AA.',
-  },
-  {
-    icon: 'ctp:folder-core' as const,
-    title: 'Bases de Datos & Arquitectura',
-    summary:
-      'PostgreSQL, MySQL, SQL Server, MongoDB, integridad referencial, Arquitectura Limpia / Hexagonal, DDD/CQRS y decisiones documentadas (ADRs).',
-  },
-  {
-    icon: 'ctp:workflow' as const,
-    title: 'Cloud, CI/CD & Proceso',
-    summary:
-      'GitHub Actions, Docker, Flyway, Railway, Neon, Render, Vercel, Apache/cPanel, Scrum, Kanban, DoR/DoD y Conventional Commits.',
-  },
-];
 ---
 
-<BaseLayout
-  title="Sobre mí"
-  description="Experiencia en desarrollo web fullstack, automatización de procesos y QA (SDET), formación académica e idiomas."
->
+<BaseLayout title={copy.metaTitle} description={copy.metaDescription}>
   <div class="mx-auto max-w-3xl space-y-12">
     <header class="border-border border-b pb-8">
       <div class="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-6">
@@ -108,38 +80,32 @@ const skillAreas = [
         />
         <div>
           <p class="text-accent mb-2 font-mono text-xs font-medium tracking-wide uppercase">
-            Perfil
+            {copy.eyebrow}
           </p>
-          <h1 class="heading-display text-ink font-bold tracking-tight">Sobre mí</h1>
-          <p class="text-lead text-ink-muted mt-2">{SITE.positioning}</p>
+          <h1 class="heading-display text-ink font-bold tracking-tight">{copy.heading}</h1>
+          <p class="text-lead text-ink-muted mt-2">{SITE.copy.identity.headline}</p>
         </div>
       </div>
     </header>
 
     <section class="space-y-3" aria-labelledby="bio-heading">
       <h2 id="bio-heading" class="text-ink text-xl font-semibold tracking-tight">
-        Resumen
+        {copy.summaryHeading}
       </h2>
-      <p class="text-ink leading-relaxed">
-        Egresado de <strong>Ingeniería de Sistemas Computacionales</strong> con más de un año de
-        experiencia acumulada en <strong>desarrollo web fullstack</strong>,{' '}
-        <strong>automatización de pipelines</strong> y <strong>aseguramiento de calidad</strong>.
-        Combino desarrollo backend/frontend con pruebas automatizadas, integridad de datos y
-        despliegues reproducibles.
-      </p>
+      <p class="text-ink leading-relaxed">{copy.summaryBody}</p>
     </section>
 
     <section class="border-border border-t pt-8" aria-labelledby="experience-heading">
       <div class="mb-6 flex items-center gap-2">
         <Icon name="ctp:changelog" size={18} />
         <h2 id="experience-heading" class="text-ink text-xl font-semibold tracking-tight">
-          Experiencia
+          {copy.experienceHeading}
         </h2>
       </div>
 
       <ol
         class="border-border-strong relative m-0 list-none space-y-8 border-l pl-6"
-        aria-label="Línea de tiempo de experiencia laboral"
+        aria-label={copy.experienceTimelineAria}
       >
         {experienceTimeline.map((item) => (
           <li class="relative">
@@ -182,36 +148,31 @@ const skillAreas = [
 
     <section class="border-border border-t pt-8" aria-labelledby="education-heading">
       <h2 id="education-heading" class="text-ink mb-5 text-xl font-semibold tracking-tight">
-        Educación e idiomas
+        {copy.educationAndLanguagesHeading}
       </h2>
 
       <div class="grid gap-4 sm:grid-cols-2">
         <div class="border-border bg-surface-raised rounded-md border p-5">
           <div class="mb-2 flex items-center gap-2">
             <Icon name="ctp:folder-docs" size={17} />
-            <h3 class="text-ink text-base font-semibold">Formación académica</h3>
+            <h3 class="text-ink text-base font-semibold">{copy.educationHeading}</h3>
           </div>
-          <p class="text-ink text-sm font-medium">Ingeniería de Sistemas Computacionales</p>
-          <p class="text-ink-muted mt-0.5 text-sm">Universidad Privada del Norte</p>
-          <p class="text-ink-muted mt-2 font-mono text-xs">Mar 2022 – 2026 · Egresado</p>
+          <p class="text-ink text-sm font-medium">{copy.degree}</p>
+          <p class="text-ink-muted mt-0.5 text-sm">{copy.university}</p>
+          <p class="text-ink-muted mt-2 font-mono text-xs">{copy.graduationPeriod}</p>
         </div>
 
         <div class="border-border bg-surface-raised rounded-md border p-5">
           <div class="mb-2 flex items-center gap-2">
             <Icon name="ctp:readme" size={17} />
-            <h3 class="text-ink text-base font-semibold">Idiomas</h3>
+            <h3 class="text-ink text-base font-semibold">{copy.languagesHeading}</h3>
           </div>
           <ul class="text-ink-muted m-0 list-none space-y-1.5 p-0 text-sm">
-            <li>
-              <strong class="text-ink font-medium">Español:</strong> Nativo
-            </li>
-            <li>
-              <strong class="text-ink font-medium">Inglés:</strong> Avanzado (C2 · Professional
-              Fluency)
-            </li>
-            <li>
-              <strong class="text-ink font-medium">Portugués:</strong> Intermedio-Avanzado (B2)
-            </li>
+            {copy.languages.map((language) => (
+              <li>
+                <strong class="text-ink font-medium">{language.name}:</strong> {language.level}
+              </li>
+            ))}
           </ul>
         </div>
       </div>
@@ -219,11 +180,11 @@ const skillAreas = [
 
     <section class="border-border border-t pt-8" aria-labelledby="skills-heading">
       <h2 id="skills-heading" class="text-ink mb-5 text-xl font-semibold tracking-tight">
-        Áreas técnicas principales
+        {copy.skillsHeading}
       </h2>
 
       <div class="grid gap-4 sm:grid-cols-2">
-        {skillAreas.map((area) => (
+        {copy.skillAreas.map((area) => (
           <div class="border-border bg-surface-raised rounded-md border p-5">
             <div class="mb-2 flex items-center gap-2">
               <Icon name={area.icon} size={18} />
@@ -238,7 +199,7 @@ const skillAreas = [
     {SITE.contact.locationAndAvailability && (
       <section class="border-border border-t pt-8" aria-labelledby="availability-heading">
         <h2 id="availability-heading" class="text-ink mb-2 text-xl font-semibold tracking-tight">
-          Ubicación
+          {copy.locationHeading}
         </h2>
         <p class="text-ink-muted text-sm">{SITE.contact.locationAndAvailability}</p>
       </section>
@@ -249,7 +210,7 @@ const skillAreas = [
         href="/proyectos"
         class="bg-accent hover:bg-accent-hover text-on-accent inline-flex min-h-11 items-center gap-2 rounded px-5 py-2.5 text-sm font-semibold no-underline"
       >
-        <span>Explorar casos de estudio</span>
+        <span>{copy.exploreProjectsCta}</span>
         <Icon name="arrow-right" size={15} />
       </a>
       <a
@@ -257,7 +218,7 @@ const skillAreas = [
         class="border-border-strong bg-surface-raised text-ink hover:border-accent hover:text-accent inline-flex min-h-11 items-center gap-2 rounded border px-5 py-2.5 text-sm font-semibold no-underline"
       >
         <Icon name="ctp:pdf" size={15} />
-        <span>Descargar CV (PDF)</span>
+        <span>{copy.downloadCvCta}</span>
       </a>
     </div>
   </div>

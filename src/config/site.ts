@@ -1,4 +1,5 @@
 import type { UiIconName } from '../components/Icon.astro';
+import { COPY_ES } from '../i18n/es';
 
 export interface NavItem {
   label: string;
@@ -13,16 +14,16 @@ function cleanEnv(value: string | undefined): string | undefined {
 }
 
 export const SITE = {
-  lang: 'es',
-  locale: 'es_ES',
+  lang: COPY_ES.lang,
+  locale: COPY_ES.locale,
+  copy: COPY_ES,
   authorName: cleanEnv(import.meta.env.PUBLIC_AUTHOR_NAME) ?? 'roddorr',
   brandHandle: 'roddorr',
-  roleEyebrow: 'Desarrollo Web · QA Automation (SDET)',
-  positioning:
-    'Ingeniero de software enfocado en desarrollo web y calidad: construyo sistemas con arquitectura clara, pruebas automatizadas y decisiones documentadas.',
-  defaultTitle: 'roddorr — Portafolio de Ingeniería de Software',
-  defaultDescription:
-    'Portafolio de ingeniería de software enfocado en desarrollo web, arquitectura limpia y automatización de pruebas (QA / SDET).',
+  roleEyebrow: COPY_ES.identity.eyebrow,
+  positioning: COPY_ES.identity.headline,
+  methodLine: COPY_ES.identity.methodLine,
+  defaultTitle: COPY_ES.meta.defaultTitle,
+  defaultDescription: COPY_ES.meta.defaultDescription,
   cvPath: '/cv.pdf',
   contact: {
     email: cleanEnv(import.meta.env.PUBLIC_CONTACT_EMAIL),
@@ -33,11 +34,11 @@ export const SITE = {
     availabilityStatus: cleanEnv(import.meta.env.PUBLIC_AVAILABILITY_STATUS),
     workModality: cleanEnv(import.meta.env.PUBLIC_WORK_MODALITY),
     responseTime: cleanEnv(import.meta.env.PUBLIC_RESPONSE_TIME),
-    emailSubject: 'Contacto desde tu portafolio',
+    emailSubject: COPY_ES.contact.emailSubject,
   },
   creditScoringMention: {
-    title: 'Credit Scoring',
-    summary: 'Modelo analítico de evaluación de riesgo crediticio.',
+    title: COPY_ES.projects.creditScoringTitle,
+    summary: COPY_ES.projects.creditScoringSummary,
     url: cleanEnv(import.meta.env.PUBLIC_CREDIT_SCORING_URL),
   },
   projectRepoUrls: {
@@ -49,8 +50,8 @@ export const SITE = {
 } as const;
 
 export const NAV_ITEMS: readonly NavItem[] = [
-  { label: 'Inicio', href: '/', icon: 'home' },
-  { label: 'Proyectos', href: '/proyectos', icon: 'ctp:folder-app' },
-  { label: 'Sobre mí', href: '/sobre-mi', icon: 'user' },
-  { label: 'Contacto', href: '/contacto', icon: 'mail' },
+  { label: COPY_ES.nav.home, href: '/', icon: 'home' },
+  { label: COPY_ES.nav.projects, href: '/proyectos', icon: 'ctp:folder-app' },
+  { label: COPY_ES.nav.about, href: '/sobre-mi', icon: 'user' },
+  { label: COPY_ES.nav.contact, href: '/contacto', icon: 'mail' },
 ];
