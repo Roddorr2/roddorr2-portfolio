@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Dual-theme Catppuccin Latte (light) & Catppuccin Mocha (dark) design tokens supporting automatic `prefers-color-scheme` and an accessible header theme toggle, verified with axe-core WCAG 2.1 AA in both themes.
 - Optimized WebP profile portrait (`astro:assets`, 1:1 cropped, `CLS = 0`) on Home (`/`) and About (`/sobre-mi`).
 - Compressed chronological experience timeline (4 roles), education, languages, and updated skill areas on `/sobre-mi`.
+- Env-driven `<ProjectLinks />` MDX component rendering repository links inside each case study's `Enlaces` section without hardcoding URLs in tracked source.
 
 ### Fixed
 
