@@ -1,6 +1,9 @@
+import type { UiIconName } from '../components/Icon.astro';
+
 export interface NavItem {
   label: string;
   href: string;
+  icon: `ctp:${string}` | UiIconName;
   external?: boolean;
 }
 
@@ -41,8 +44,8 @@ export const SITE = {
 } as const;
 
 export const NAV_ITEMS: readonly NavItem[] = [
-  { label: 'Inicio', href: '/' },
-  { label: 'Proyectos', href: '/proyectos' },
-  { label: 'Sobre mí', href: '/sobre-mi' },
-  { label: 'Contacto', href: '/contacto' },
+  { label: 'Inicio', href: '/', icon: 'home' },
+  { label: 'Proyectos', href: '/proyectos', icon: 'ctp:folder-app' },
+  { label: 'Sobre mí', href: '/sobre-mi', icon: 'user' },
+  { label: 'Contacto', href: '/contacto', icon: 'mail' },
 ];
