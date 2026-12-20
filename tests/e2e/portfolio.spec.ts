@@ -78,7 +78,7 @@ test.describe('Navigation and core user journeys', () => {
     await expect(page.getByRole('link', { name: 'Contacto' }).first()).toBeVisible();
 
     const headerNav = page.getByRole('navigation', { name: 'Navegación principal' });
-    await expect(headerNav.getByRole('link', { name: 'CV (PDF)' })).toHaveAttribute(
+    await expect(page.getByRole('banner').getByRole('link', { name: 'CV (PDF)' })).toHaveAttribute(
       'href',
       '/cv.pdf',
     );
@@ -216,6 +216,34 @@ test.describe('Navigation and core user journeys', () => {
 
 test.describe('Responsive layout (320px+)', () => {
   test.use({ viewport: { width: 320, height: 568 } });
+
+  test('sticky header stays single-row compact at 320px and mobile menu works', async ({
+    page,
+  }) => {
+    await page.goto('/');
+
+    const headerBox = await page.getByRole('banner').boundingBox();
+    expect(headerBox).not.toBeNull();
+    expect(headerBox!.height).toBeLessThanOrEqual(76);
+
+    const menuButton = page.locator('[data-mobile-menu-toggle]');
+    const mobileNav = page.locator('#mobile-nav');
+    await expect(menuButton).toBeVisible();
+    await expect(menuButton).toHaveAttribute('aria-expanded', 'false');
+    await expect(mobileNav).toBeHidden();
+
+    await menuButton.click();
+    await expect(menuButton).toHaveAttribute('aria-expanded', 'true');
+    await expect(mobileNav).toBeVisible();
+
+    await page.keyboard.press('Escape');
+    await expect(mobileNav).toBeHidden();
+    await expect(menuButton).toBeFocused();
+
+    await menuButton.click();
+    await mobileNav.getByRole('link', { name: 'Proyectos' }).click();
+    await expect(page).toHaveURL(/\/proyectos\/?$/);
+  });
 
   for (const route of ['/', '/proyectos', '/proyectos/stockpulse', '/sobre-mi', '/contacto']) {
     test(`route ${route} has no horizontal overflow at 320px`, async ({ page }) => {
