@@ -25,9 +25,9 @@ function isCurrent(href: string): boolean {
       <span>{SITE.brandHandle}</span>
     </a>
 
-    <div class="flex items-center gap-2 md:gap-5">
+    <div class="flex items-center gap-2 md:gap-4">
       <nav aria-label="Navegación principal" class="hidden md:block">
-        <ul class="m-0 flex list-none items-center gap-5 p-0 text-sm">
+        <ul class="m-0 flex list-none items-center gap-4 p-0 text-sm lg:gap-5">
           {NAV_ITEMS.map((item) => {
             const active = isCurrent(item.href);
             return (
@@ -36,13 +36,14 @@ function isCurrent(href: string): boolean {
                   href={item.href}
                   aria-current={active ? 'page' : undefined}
                   class:list={[
-                    'inline-flex min-h-11 items-center py-1 no-underline',
+                    'inline-flex min-h-11 items-center gap-1.5 py-1 whitespace-nowrap no-underline',
                     active
                       ? 'text-accent border-accent border-b-2 font-semibold'
                       : 'text-ink-muted hover:text-ink',
                   ]}
                 >
-                  {item.label}
+                  <Icon name={item.icon} size={15} />
+                  <span>{item.label}</span>
                 </a>
               </li>
             );
@@ -96,13 +97,14 @@ function isCurrent(href: string): boolean {
               href={item.href}
               aria-current={active ? 'page' : undefined}
               class:list={[
-                'flex min-h-11 items-center rounded px-3 py-2 no-underline',
+                'flex min-h-11 items-center gap-2.5 rounded px-3 py-2 no-underline',
                 active
                   ? 'bg-accent-soft text-accent font-semibold'
                   : 'text-ink-muted hover:bg-surface-raised hover:text-ink',
               ]}
             >
-              {item.label}
+              <Icon name={item.icon} size={16} />
+              <span>{item.label}</span>
             </a>
           </li>
         );
