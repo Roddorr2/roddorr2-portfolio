@@ -67,6 +67,7 @@ const TECH_ICON_MAP: Array<[RegExp, string]> = [
   [/pandas/i, 'csv'],
   [/\bn8n\b|github actions/i, 'workflow'],
   [/apache/i, 'apache'],
+  [/heroku/i, 'heroku'],
   [/cpanel/i, 'folder-server'],
   [/render|railway/i, 'folder-cloud'],
   [/scrum|crisp/i, 'config'],

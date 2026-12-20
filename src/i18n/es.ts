@@ -141,7 +141,7 @@ export const COPY_ES: SiteCopy = {
         icon: 'ctp:workflow',
         title: 'Cloud, CI/CD y Proceso',
         summary:
-          'GitHub Actions, Docker, Flyway, Railway, Neon, Render, Vercel, Apache, Scrum, Kanban, DoR/DoD y Conventional Commits.',
+          'GitHub Actions, Docker, Flyway, Heroku, Railway, Neon, Render, Vercel, Apache, Scrum, Kanban, DoR/DoD y Conventional Commits.',
       },
     ],
     locationHeading: 'Ubicación',
