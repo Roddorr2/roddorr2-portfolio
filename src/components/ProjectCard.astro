@@ -21,9 +21,9 @@ const visibleStack = stack.slice(0, 6).map((tech) => ({
 }));
 ---
 
-<article class="border-border bg-surface-raised flex h-full flex-col justify-between rounded-md border p-6">
+<article class="card-container border-border bg-surface-raised project-card-surface flex h-full flex-col justify-between rounded-md border">
   <div>
-    <div class="text-ink-muted mb-3 flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+    <div class="project-card-meta text-ink-muted mb-3 font-mono text-xs">
       <span class="inline-flex items-center gap-1.5">
         <Icon name={projectIcon} size={15} />
         <span>{domain}</span>
@@ -32,7 +32,10 @@ const visibleStack = stack.slice(0, 6).map((tech) => ({
     </div>
 
     <Heading class="text-ink mb-2 text-xl font-semibold tracking-tight">
-      <a href={`/proyectos/${slug}`} class="hover:text-accent no-underline">
+      <a
+        href={`/proyectos/${slug}`}
+        class="hover:text-accent inline-flex min-h-11 items-center py-1 no-underline"
+      >
         {title}
       </a>
     </Heading>

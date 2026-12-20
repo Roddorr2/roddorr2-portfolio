@@ -42,6 +42,8 @@ const engineeringPillars = [
         alt={`Fotografía de ${SITE.authorName}`}
         width={160}
         height={160}
+        widths={[160, 240]}
+        sizes="80px"
         fit="cover"
         position="top"
         format="webp"
@@ -53,15 +55,12 @@ const engineeringPillars = [
         <p class="text-accent mb-2 font-mono text-xs font-medium tracking-wide uppercase">
           {SITE.roleEyebrow}
         </p>
-        <h1
-          id="hero-heading"
-          class="text-ink max-w-3xl text-3xl font-bold tracking-tight sm:text-4xl sm:leading-[1.15]"
-        >
+        <h1 id="hero-heading" class="heading-display text-ink max-w-3xl font-bold tracking-tight">
           {SITE.authorName}
         </h1>
       </div>
     </div>
-    <p class="text-ink-muted mt-5 max-w-2xl text-lg leading-relaxed">{SITE.positioning}</p>
+    <p class="text-lead text-ink-muted mt-5 max-w-[65ch]">{SITE.positioning}</p>
 
     <div class="mt-8 flex flex-wrap items-center gap-3">
       <a
@@ -90,7 +89,10 @@ const engineeringPillars = [
         <p class="text-accent font-mono text-xs font-medium tracking-wide uppercase">
           Trabajo seleccionado
         </p>
-        <h2 id="featured-projects-heading" class="text-ink text-2xl font-semibold tracking-tight">
+        <h2
+          id="featured-projects-heading"
+          class="heading-section text-ink font-semibold tracking-tight"
+        >
           Proyectos destacados
         </h2>
       </div>

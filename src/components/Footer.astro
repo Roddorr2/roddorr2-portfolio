@@ -24,7 +24,7 @@ const footerLinks: FooterLink[] = [
 ---
 
 <footer class="border-border bg-surface mt-12 border-t">
-  <div class="mx-auto flex max-w-4xl flex-col gap-4 px-5 py-8 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-6">
+  <div class="safe-area-x safe-area-bottom mx-auto flex max-w-4xl flex-col gap-4 pt-8 text-sm sm:flex-row sm:items-center sm:justify-between">
     <p class="text-ink font-medium">{SITE.authorName}</p>
 
     <nav aria-label="Enlaces de contacto y perfil">
@@ -35,7 +35,7 @@ const footerLinks: FooterLink[] = [
               href={link.href}
               target={link.external ? '_blank' : undefined}
               rel={link.external ? 'noopener noreferrer' : undefined}
-              class="text-ink-muted hover:text-accent inline-flex min-h-11 items-center gap-1.5 underline underline-offset-4"
+              class="text-ink-muted hover:text-accent inline-flex min-h-11 min-w-11 items-center gap-1.5 underline underline-offset-4"
             >
               <Icon name={link.icon} size={15} />
               <span>
