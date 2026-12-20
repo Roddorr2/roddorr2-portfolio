@@ -26,6 +26,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Redesigned `/contacto` with an asymmetric 7/5 layout: single primary runtime-obfuscated email CTA (pre-filled subject + Copy button with `aria-live="polite"` `"Copiado"` feedback) paired with recruiter context (`Disponibilidad`, `Roles`, `Lima / UTC-5`, `Idiomas`), removing duplicate CV/GitHub/LinkedIn cards and obfuscating footer email across all static HTML pages.
 - Externalized personal identity and contact links into build-time `PUBLIC_*` environment variables (`.env` gitignored, `.env.example` documented) instead of hardcoding them in source code.
 - Removed all internal `TODO(content)` strings from rendered UI across pages, MDX case studies, and placeholder CV; added Playwright regression check blocking `TODO(` / `TODO:` text in rendered pages.
 

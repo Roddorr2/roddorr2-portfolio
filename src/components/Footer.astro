@@ -1,18 +1,20 @@
 ---
 import { SITE } from '../config/site';
+import { obfuscateEmail } from '../lib/obfuscate';
 import Icon, { type UiIconName } from './Icon.astro';
 
-type FooterLink = {
+type StaticFooterLink = {
   label: string;
   href: string;
   icon: `ctp:${string}` | UiIconName;
   external: boolean;
 };
 
-const footerLinks: FooterLink[] = [
-  SITE.contact.email
-    ? { label: 'Email', href: `mailto:${SITE.contact.email}`, icon: 'mail', external: false }
-    : null,
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isContactPage = currentPath === '/contacto';
+const obfuscatedEmail = isContactPage ? null : obfuscateEmail(SITE.contact.email);
+
+const footerLinks: StaticFooterLink[] = [
   SITE.contact.githubUrl
     ? { label: 'GitHub', href: SITE.contact.githubUrl, icon: 'github', external: true }
     : null,
@@ -20,7 +22,7 @@ const footerLinks: FooterLink[] = [
     ? { label: 'LinkedIn', href: SITE.contact.linkedinUrl, icon: 'linkedin', external: true }
     : null,
   { label: 'CV (PDF)', href: SITE.cvPath, icon: 'ctp:pdf', external: false },
-].filter((item): item is FooterLink => item !== null);
+].filter((item): item is StaticFooterLink => item !== null);
 ---
 
 <footer class="border-border bg-surface mt-12 border-t">
@@ -29,6 +31,20 @@ const footerLinks: FooterLink[] = [
 
     <nav aria-label="Enlaces de contacto y perfil">
       <ul class="m-0 flex list-none flex-wrap items-center gap-x-5 gap-y-1 p-0 text-sm">
+        {obfuscatedEmail && (
+          <li>
+            <a
+              href="/contacto"
+              data-obf-email
+              data-u={obfuscatedEmail.u}
+              data-d={obfuscatedEmail.d}
+              class="text-ink-muted hover:text-accent inline-flex min-h-11 min-w-11 items-center gap-1.5 underline underline-offset-4"
+            >
+              <Icon name="mail" size={15} />
+              <span>Email</span>
+            </a>
+          </li>
+        )}
         {footerLinks.map((link) => (
           <li>
             <a
@@ -49,3 +65,18 @@ const footerLinks: FooterLink[] = [
     </nav>
   </div>
 </footer>
+
+{obfuscatedEmail && <script is:inline>
+  (function () {
+    function decodePart(b64) {
+      return Array.from(atob(b64)).reverse().join('');
+    }
+    document.querySelectorAll('a[data-obf-email]').forEach(function (link) {
+      const u = link.getAttribute('data-u');
+      const d = link.getAttribute('data-d');
+      if (!u || !d) return;
+      const address = decodePart(u) + '@' + decodePart(d);
+      link.setAttribute('href', 'mai' + 'lto:' + address);
+    });
+  })();
+</script>}

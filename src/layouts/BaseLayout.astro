@@ -9,6 +9,7 @@ interface Props {
   description?: string;
   lang?: string;
   ogType?: 'website' | 'article';
+  mainClass?: string;
 }
 
 const {
@@ -16,6 +17,7 @@ const {
   description = SITE.defaultDescription,
   lang = SITE.lang,
   ogType = 'website',
+  mainClass = '',
 } = Astro.props;
 
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
@@ -65,7 +67,10 @@ const fullTitle = title === SITE.defaultTitle ? title : `${title} · ${SITE.bran
     <main
       id="main-content"
       tabindex="-1"
-      class="safe-area-x mx-auto w-full max-w-4xl flex-1 py-[var(--space-section-y)]"
+      class:list={[
+        'safe-area-x mx-auto w-full max-w-4xl flex-1 py-[var(--space-section-y)]',
+        mainClass,
+      ]}
     >
       <slot />
     </main>
