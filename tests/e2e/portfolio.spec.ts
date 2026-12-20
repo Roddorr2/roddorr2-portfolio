@@ -76,12 +76,12 @@ test.describe('Navigation and core user journeys', () => {
       '/proyectos',
     );
     await expect(page.getByRole('link', { name: 'Contacto' }).first()).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Descargar CV (PDF)' })).toHaveAttribute(
+
+    const headerNav = page.getByRole('navigation', { name: 'Navegación principal' });
+    await expect(headerNav.getByRole('link', { name: 'CV (PDF)' })).toHaveAttribute(
       'href',
       '/cv.pdf',
     );
-
-    const headerNav = page.getByRole('navigation', { name: 'Navegación principal' });
     await headerNav.getByRole('link', { name: 'Proyectos' }).click();
     await expect(page).toHaveURL(/\/proyectos\/?$/);
     await expect(headerNav.getByRole('link', { name: 'Proyectos' })).toHaveAttribute(
