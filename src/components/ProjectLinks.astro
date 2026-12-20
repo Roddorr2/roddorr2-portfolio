@@ -1,0 +1,39 @@
+---
+import Icon from './Icon.astro';
+import { SITE } from '../config/site';
+
+interface Props {
+  slug: string;
+}
+
+const { slug } = Astro.props;
+const repoUrl = SITE.projectRepoUrls[slug];
+---
+
+<ul>
+  {repoUrl && (
+    <li>
+      <strong>Repositorio en GitHub:</strong>{' '}
+      <a
+        href={repoUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex flex-wrap items-center gap-1 break-words"
+      >
+        <span>Ver repositorio en GitHub</span>
+        <Icon name="external-link" size={14} />
+      </a>
+    </li>
+  )}
+  {!repoUrl && SITE.contact.githubUrl && (
+    <li>
+      <strong>Perfil de GitHub:</strong>{' '}
+      <a href={SITE.contact.githubUrl} target="_blank" rel="noopener noreferrer">
+        Ver repositorios en GitHub
+      </a>
+    </li>
+  )}
+  <li>
+    <strong>Contacto directo:</strong> <a href="/contacto">Ir a la página de contacto</a>
+  </li>
+</ul>
