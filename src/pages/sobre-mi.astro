@@ -4,6 +4,7 @@ import profilePhoto from '../assets/profile.jpg';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import { SITE } from '../config/site';
+import { resolveTechIconName } from '../lib/catppuccin-icons';
 
 interface ExperienceItem {
   company: string;
@@ -135,11 +136,15 @@ const experienceTimeline: ExperienceItem[] = [
               class="m-0 flex list-none flex-wrap gap-1.5 p-0"
               aria-label={`Tecnologías usadas en ${item.company}`}
             >
-              {item.stack.map((tech) => (
-                <li class="border-border bg-surface-raised text-ink-muted rounded border px-2 py-0.5 font-mono text-xs">
-                  {tech}
-                </li>
-              ))}
+              {item.stack.map((tech) => {
+                const iconName = resolveTechIconName(tech);
+                return (
+                  <li class="border-border bg-surface-raised text-ink-muted inline-flex items-center gap-1.5 rounded border px-2 py-0.5 font-mono text-xs">
+                    {iconName && <Icon name={`ctp:${iconName}`} size={13} />}
+                    <span>{tech}</span>
+                  </li>
+                );
+              })}
             </ul>
           </li>
         ))}
