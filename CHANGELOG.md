@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Env-driven `<ProjectLinks />` MDX component rendering repository links inside each case study's `Enlaces` section without hardcoding URLs in tracked source.
 - Responsive/HCI documentation suite: expanded NFRs (`NFR-08`..`NFR-12`), fluid design tokens & component inventory (`docs/05-design/design-system.md`), UX/HCI rationale table (`docs/05-design/ux-rationale.md`), manual cross-OS responsive checklist (`docs/06-testing/responsive-checklist.md`), and 5-person usability test protocol (`docs/06-testing/usability-report.md`).
 - Fluid `clamp()` typography & spacing tokens (`rem`-only), `@container` queries on `ProjectCard`, `prefers-reduced-motion`, `prefers-contrast: more`, safe-area insets (`viewport-fit=cover` + `env(safe-area-inset-*)`), responsive `widths`/`sizes` on portrait `<Image />`, and `>= 44×44` mobile touch targets.
+- 8-device Playwright matrix (Chromium, Firefox, WebKit, iPhone SE, iPhone 15 Pro Max, Pixel 7, iPad portrait/landscape), 9-breakpoint + 200% zoom reflow tests, `>= 44×44` mobile touch-target audit, 32 mobile/desktop light/dark axe audits, 9 visual regression baselines (`375px`, `768px`, `1280px`), and Mobile (primary) + Desktop (secondary) Lighthouse CI gates in GitHub Actions.
 
 ### Fixed
 

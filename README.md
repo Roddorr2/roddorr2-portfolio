@@ -34,17 +34,20 @@ npm run dev
 
 ## Available Scripts
 
-| Script                 | Description                                                                                    |
-| ---------------------- | ---------------------------------------------------------------------------------------------- |
-| `npm run dev`          | Start local Astro development server                                                           |
-| `npm run build`        | Generate production static site in `dist/` + `sitemap-index.xml`                               |
-| `npm run preview`      | Preview the built static site locally                                                          |
-| `npm run check`        | Run `astro check` strict TypeScript & template diagnostics                                     |
-| `npm run lint`         | Run ESLint across JS/TS/Astro files                                                            |
-| `npm run format`       | Format repository with Prettier (Astro & Tailwind plugins)                                     |
-| `npm run format:check` | Verify formatting without modifying files                                                      |
-| `npm run test:e2e`     | Run Playwright E2E & `@axe-core/playwright` WCAG 2.1 AA suite (requires `npm run build` first) |
-| `npm run lhci`         | Run Lighthouse CI (`3` runs/route, enforces `>= 95` all categories & `CLS <= 0.01`)            |
+| Script                 | Description                                                                                          |
+| ---------------------- | ---------------------------------------------------------------------------------------------------- |
+| `npm run dev`          | Start local Astro development server                                                                 |
+| `npm run build`        | Generate production static site in `dist/` + `sitemap-index.xml`                                     |
+| `npm run preview`      | Preview the built static site locally                                                                |
+| `npm run check`        | Run `astro check` strict TypeScript & template diagnostics                                           |
+| `npm run lint`         | Run ESLint across JS/TS/Astro files                                                                  |
+| `npm run format`       | Format repository with Prettier (Astro & Tailwind plugins)                                           |
+| `npm run format:check` | Verify formatting without modifying files                                                            |
+| `npm run test:e2e`     | Run Chromium E2E, mobile/desktop axe WCAG 2.1 AA, and 9-breakpoint reflow tests                      |
+| `npm run test:matrix`  | Run full 8-device matrix across Chromium, Firefox, and WebKit (131 tests)                            |
+| `npm run test:visual`  | Run Playwright `toHaveScreenshot()` visual regression checks (`375px`, `768px`, `1280px`)            |
+| `npm run lhci`         | Run Lighthouse CI in **Mobile** mode (primary, `>= 95` all categories, `CLS <= 0.01`, `LCP <= 2.5s`) |
+| `npm run lhci:desktop` | Run Lighthouse CI in **Desktop** mode (secondary, same thresholds)                                   |
 
 ## Architecture Summary
 
@@ -57,8 +60,9 @@ npm run dev
 Every push and pull request to `main` runs `.github/workflows/ci.yml`:
 
 1. **Static verification & build:** `npm run lint`, `npm run format:check`, `npm run check`, `npm run build`.
-2. **Playwright E2E & axe-core (`31` tests):** Smoke tests, landmarks, SEO tags, navigation, all 4 case studies + scope honesty disclosures, `/cv.pdf` (`200` + `application/pdf`), `/robots.txt`, `/sitemap-index.xml`, `320px` overflow check, and `0` serious/critical WCAG 2.1 AA violations on every route.
-3. **Lighthouse CI (`15` runs across 5 core routes):** Fails the build if Performance, Accessibility, Best Practices, or SEO drops below `95` or `CLS > 0.01`. Current verified baseline: **100 / 100 / 100 / 100**.
+2. **Playwright 8-device matrix & axe-core (`131` tests):** Chromium, Firefox, WebKit, iPhone SE, iPhone 15 Pro Max, Pixel 7, iPad portrait & landscape — zero horizontal overflow across `320..1920`, 200% font-size reflow, `>= 44×44` mobile touch targets, and `0` WCAG 2.1 AA + `best-practice` violations at mobile & desktop in both Light & Dark themes.
+3. **Visual regression (`9` baselines):** `toHaveScreenshot()` across Home, Projects, and StockPulse at `375px`, `768px`, and `1280px`.
+4. **Lighthouse CI (Mobile primary + Desktop secondary — `30` runs across 5 routes):** Enforces `>= 95` across Performance, Accessibility, Best Practices, SEO, `CLS <= 0.01`, `LCP <= 2.5s`, `TBT <= 200ms`. Current verified baseline: **100 / 100 / 100 / 100** in both Mobile and Desktop.
 
 ## SDLC Documentation
 
@@ -66,8 +70,8 @@ Every push and pull request to `main` runs `.github/workflows/ci.yml`:
 - [Requirements (FR / NFR)](./docs/02-requirements/requirements.md) & [Gherkin User Stories](./docs/02-requirements/user-stories.md)
 - [Roadmap, Milestones, DoR & DoD](./docs/03-planning/roadmap-and-governance.md)
 - [Architecture Overview](./docs/04-architecture/overview.md) & ADRs ([001](./docs/04-architecture/adr/ADR-001-astro-over-nextjs.md) · [002](./docs/04-architecture/adr/ADR-002-no-backend-static-only.md) · [003](./docs/04-architecture/adr/ADR-003-mdx-content-collections.md) · [004](./docs/04-architecture/adr/ADR-004-tailwind-css.md) · [005](./docs/04-architecture/adr/ADR-005-cloudflare-pages-over-vercel.md))
-- [Design System & Wireframe Notes](./docs/05-design/design-system.md)
-- [Testing Strategy & Traceability Matrix](./docs/06-testing/strategy-and-traceability.md)
+- [Design System, Components & Wireframes](./docs/05-design/design-system.md) & [UX / HCI Rationale](./docs/05-design/ux-rationale.md)
+- [Testing Strategy, Device Matrix & Traceability](./docs/06-testing/strategy-and-traceability.md), [Manual Responsive Checklist](./docs/06-testing/responsive-checklist.md) & [Usability Report](./docs/06-testing/usability-report.md)
 - [Release & Cloudflare Pages Deploy Guide](./docs/07-release/release-and-deploy.md)
 - [Retrospective (`v0.1.0`)](./docs/08-retrospective/v0.1.0-retro.md)
 

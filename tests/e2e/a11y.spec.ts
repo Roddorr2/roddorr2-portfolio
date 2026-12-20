@@ -13,28 +13,34 @@ const AUDIT_ROUTES = [
 ] as const;
 
 const COLOR_SCHEMES = ['light', 'dark'] as const;
+const VIEWPORTS = [
+  { label: 'desktop', width: 1280, height: 800 },
+  { label: 'mobile', width: 375, height: 812 },
+] as const;
 
-for (const colorScheme of COLOR_SCHEMES) {
-  test.describe(`WCAG 2.1 AA + best-practice accessibility audit (${colorScheme} theme)`, () => {
-    test.use({ colorScheme });
+for (const vp of VIEWPORTS) {
+  for (const colorScheme of COLOR_SCHEMES) {
+    test.describe(`WCAG 2.1 AA + best-practice audit (${vp.label}, ${colorScheme})`, () => {
+      test.use({ colorScheme, viewport: { width: vp.width, height: vp.height } });
 
-    for (const route of AUDIT_ROUTES) {
-      test(`route ${route} (${colorScheme}) has zero WCAG 2.1 AA or ARIA violations`, async ({
-        page,
-      }) => {
-        await page.goto(route);
+      for (const route of AUDIT_ROUTES) {
+        test(`route ${route} (${vp.label}/${colorScheme}) has zero WCAG 2.1 AA or ARIA violations`, async ({
+          page,
+        }) => {
+          await page.goto(route);
 
-        const results = await new AxeBuilder({ page })
-          .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'])
-          .analyze();
+          const results = await new AxeBuilder({ page })
+            .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'])
+            .analyze();
 
-        expect(
-          results.violations,
-          `Axe violations on ${route} (${colorScheme}):\n${JSON.stringify(results.violations, null, 2)}`,
-        ).toEqual([]);
-      });
-    }
-  });
+          expect(
+            results.violations,
+            `Axe violations on ${route} (${vp.label}/${colorScheme}):\n${JSON.stringify(results.violations, null, 2)}`,
+          ).toEqual([]);
+        });
+      }
+    });
+  }
 }
 
 test.describe('ARIA integrity & keyboard navigation', () => {
