@@ -97,6 +97,8 @@ const skillAreas = [
           alt={`Fotografía de ${SITE.authorName}`}
           width={192}
           height={192}
+          widths={[192, 240]}
+          sizes="96px"
           fit="cover"
           position="top"
           format="webp"
@@ -108,8 +110,8 @@ const skillAreas = [
           <p class="text-accent mb-2 font-mono text-xs font-medium tracking-wide uppercase">
             Perfil
           </p>
-          <h1 class="text-ink text-3xl font-bold tracking-tight sm:text-4xl">Sobre mí</h1>
-          <p class="text-ink-muted mt-2 text-lg leading-relaxed">{SITE.positioning}</p>
+          <h1 class="heading-display text-ink font-bold tracking-tight">Sobre mí</h1>
+          <p class="text-lead text-ink-muted mt-2">{SITE.positioning}</p>
         </div>
       </div>
     </header>
