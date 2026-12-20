@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Optimized WebP profile portrait (`astro:assets`, 1:1 cropped, `CLS = 0`) on Home (`/`) and About (`/sobre-mi`).
 - Compressed chronological experience timeline (4 roles), education, languages, and updated skill areas on `/sobre-mi`.
 - Env-driven `<ProjectLinks />` MDX component rendering repository links inside each case study's `Enlaces` section without hardcoding URLs in tracked source.
+- Responsive/HCI documentation suite: expanded NFRs (`NFR-08`..`NFR-12`), fluid design tokens & component inventory (`docs/05-design/design-system.md`), UX/HCI rationale table (`docs/05-design/ux-rationale.md`), manual cross-OS responsive checklist (`docs/06-testing/responsive-checklist.md`), and 5-person usability test protocol (`docs/06-testing/usability-report.md`).
 
 ### Fixed
 

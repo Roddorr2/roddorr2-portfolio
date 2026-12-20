@@ -1,53 +1,64 @@
-# Design System & Wireframe Notes (`v0.1.0`)
+# Design System, Component Inventory & Wireframes
 
 ## 1. Visual Direction
 
-- **Minimal, editorial, content-first, mobile-first.** Generous whitespace, sharp typographic hierarchy, crisp hairline borders, zero decorative clutter (no stock art, no carousels, no particle backgrounds, no animations).
-- **Single-column reading measure (`max-w-3xl` / `~68ch`)** for long-form case studies and a clean **`max-w-4xl`** container for index pages so recruiters can scan in seconds without eye strain.
+- **Minimal, editorial, mobile-first, content-first.** Generous whitespace, sharp typographic hierarchy, crisp hairline borders, zero stock art, zero carousels, zero particle backgrounds, and zero implementation-detail leakage in the UI.
+- **Readable line length:** Body prose constrained to `45–75ch` (`max-w-[68ch]` / `max-w-3xl`), index containers to `max-w-4xl` (`56rem`) so layouts scale gracefully from `320px` to `1920px+`.
 
-## 2. Design Tokens
-
-Defined in `src/styles/global.css` via Tailwind CSS v4 `@theme`:
+## 2. Design Tokens (`src/styles/global.css`)
 
 ### Color Palette — Dual Theme (Catppuccin Latte & Catppuccin Mocha)
 
-Defined in `src/styles/global.css` via CSS custom properties (`:root` for Latte light, `@media (prefers-color-scheme: dark)` + `:root[data-theme='dark']` for Mocha dark):
+| Semantic Token        | Light (Catppuccin Latte) | Dark (Catppuccin Mocha) | High Contrast (`prefers-contrast: more`) | Usage                                 |
+| --------------------- | ------------------------ | ----------------------- | ---------------------------------------- | ------------------------------------- |
+| `--ui-surface`        | `#EFF1F5`                | `#1E1E2E`               | `#FFFFFF` / `#0B0B12`                    | Page background                       |
+| `--ui-surface-raised` | `#FFFFFF`                | `#181825`               | `#FFFFFF` / `#11111B`                    | Cards & callout surfaces              |
+| `--ui-ink`            | `#4C4F69` (`7.1:1+`)     | `#CDD6F4` (`11.5:1+`)   | `#111827` / `#FFFFFF`                    | Primary headings & body               |
+| `--ui-ink-muted`      | `#5C5F77` (`5.7:1+`)     | `#BAC2DE` (`9.3:1+`)    | `#374151` / `#E5E7EB`                    | Secondary copy & metadata             |
+| `--ui-border`         | `#CCD0DA`                | `#313244`               | `#6B7280` / `#9CA3AF`                    | Hairline borders                      |
+| `--ui-border-strong`  | `#BCC0CC`                | `#45475A`               | `#374151` / `#D1D5DB`                    | Interactive borders & timeline rail   |
+| `--ui-accent`         | `#1A56DB` (`5.5:1+`)     | `#89B4FA` (`8.0:1+`)    | `#1E40AF` / `#93C5FD`                    | Links, active indicators, focus rings |
+| `--ui-on-accent`      | `#FFFFFF`                | `#11111B` (`9.3:1+`)    | `#FFFFFF` / `#000000`                    | Text/icons on primary buttons         |
 
-| Semantic Token        | Light (Catppuccin Latte)         | Dark (Catppuccin Mocha)           | Usage                         |
-| --------------------- | -------------------------------- | --------------------------------- | ----------------------------- |
-| `--ui-surface`        | `#EFF1F5` (Latte Base)           | `#1E1E2E` (Mocha Base)            | Page background               |
-| `--ui-surface-raised` | `#FFFFFF`                        | `#181825` (Mocha Mantle)          | Elevated cards & callouts     |
-| `--ui-ink`            | `#4C4F69` (Latte Text, `7.1:1+`) | `#CDD6F4` (Mocha Text, `11.5:1+`) | Primary headings & body text  |
-| `--ui-ink-muted`      | `#5C5F77` (`5.7:1+`)             | `#BAC2DE` (Subtext1, `9.3:1+`)    | Secondary copy & metadata     |
-| `--ui-border`         | `#CCD0DA` (Latte Surface0)       | `#313244` (Mocha Surface0)        | Hairline dividers & borders   |
-| `--ui-accent`         | `#1A56DB` (`5.5:1+` on Base)     | `#89B4FA` (Mocha Blue, `8.0:1+`)  | Links, active states, focus   |
-| `--ui-on-accent`      | `#FFFFFF`                        | `#11111B` (Mocha Crust, `9.3:1+`) | Text/icons on primary buttons |
+### Fluid Typography Scale (`rem` + `clamp()`, zero fixed `px`)
 
-### Iconography
+| Token         | Value                                                        | Purpose                                                      |
+| ------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
+| `--text-xs`   | `0.75rem`                                                    | Monospace eyebrows, metadata, stack pills                    |
+| `--text-sm`   | `0.875rem`                                                   | Navigation, card body copy, secondary controls               |
+| `--text-base` | `clamp(1rem, 0.96rem + 0.2vw, 1.0625rem)`                    | Body prose & editorial copy                                  |
+| `--text-lg`   | `clamp(1.0625rem, 1rem + 0.35vw, 1.1875rem)`                 | Hero & page subheadings                                      |
+| `--text-h2`   | `clamp(1.25rem, 1.12rem + 0.65vw, 1.5rem)`                   | Section headings                                             |
+| `--text-h1`   | `clamp(1.75rem, 1.45rem + 1.5vw, 2.375rem)`                  | Page `<h1>` display title                                    |
+| `--font-sans` | System UI font stack (`ui-sans-serif, system-ui, ...`)       | Cross-OS instant paint (Windows, Linux, macOS, iOS, Android) |
+| `--font-mono` | System monospace stack (`ui-monospace, SFMono-Regular, ...`) | Stack badges, dates, technical identifiers                   |
 
-- Official **Catppuccin Icons** (`@iconify-json/catppuccin`, build-time inline SVG, zero runtime JS) mapped from Macchiato hexes onto CSS custom properties (`--ctp-*`) so every technology and domain icon automatically adapts between **Latte** and **Mocha**.
-- Companion UI icons (`mail`, `github`, `linkedin`, arrows, `sun`/`moon`) share the same 16×16 stroke style and `--ctp-*` palette tokens.
+### Fluid Spacing, Radii & Breakpoints
 
-### Typography
+| Category                 | Tokens / Values                                                                                                                         |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
+| **Spacing**              | `--space-page-x: clamp(1rem, 3vw, 1.5rem)`, `--space-section-y: clamp(2rem, 5vw, 4rem)`, `--space-card: clamp(1.125rem, 2.5vw, 1.5rem)` |
+| **Safe Areas**           | `viewport-fit=cover` + `env(safe-area-inset-left/right/bottom)` on Header, Main, Footer; `min-h-dvh` on `<body>`                        |
+| **Radii**                | `--radius-sm: 0.25rem` (badges/buttons), `--radius-md: 0.375rem` (cards), `--radius-full: 9999px` (portrait, timeline dot)              |
+| **Breakpoints Verified** | `320`, `375`, `390` (mobile), `768`, `820`, `1024` (tablet), `1280`, `1440`, `1920` (desktop)                                           |
+| **Container Queries**    | `@container` on `ProjectCard` (adapts metadata header row and padding to card container width, independent of viewport)                 |
+| **User Preferences**     | `prefers-color-scheme`, `prefers-reduced-motion`, `prefers-contrast: more`, `:focus-visible` `2px` (`3px` in high contrast)             |
 
-- **Sans (`--font-sans`):** System UI stack (`ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`) — zero webfont network cost, instant First Contentful Paint, and zero layout shift (`CLS = 0`).
-- **Mono (`--font-mono`):** System monospace stack (`ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace`) — used sparingly for technical tags, metadata, and code identifiers.
-- **Scale:** `h1` (`2rem`–`2.5rem`, tight tracking), `h2` (`1.375rem`–`1.5rem`), body (`1rem` / `1.65` line-height), small metadata (`0.875rem`).
+## 3. Component Inventory
 
-### Accessibility Interaction Rules
+| Component          | File                                  | Responsibilities                                                                                                              |
+| ------------------ | ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| **BaseLayout**     | `src/layouts/BaseLayout.astro`        | HTML document shell, SEO/OG/canonical, zero-FOUC theme init, skip link, landmarks                                             |
+| **Header**         | `src/components/Header.astro`         | Sticky top bar (`<= 76px` on mobile), desktop nav (`md+`), collapsible mobile drawer (`< md`), single shared CV + ThemeToggle |
+| **Footer**         | `src/components/Footer.astro`         | Author identity + named contact/profile `<nav>` with `>= 44×44` tap targets                                                   |
+| **ThemeToggle**    | `src/components/ThemeToggle.astro`    | Accessible WAI-ARIA toggle (`aria-label="Modo oscuro"`, `aria-pressed`) persisted in `localStorage`                           |
+| **Icon**           | `src/components/Icon.astro`           | Build-time inline SVGs from `@iconify-json/catppuccin` + matching UI stroke icons mapped to `--ctp-*` tokens                  |
+| **ProjectCard**    | `src/components/ProjectCard.astro`    | `@container`-aware summary card with domain icon, status, tech stack badges, and uniquely named case-study CTA                |
+| **ProjectLinks**   | `src/components/ProjectLinks.astro`   | Env-driven repository & contact links inside MDX case-study `Enlaces` sections                                                |
+| **SectionHeading** | `src/components/SectionHeading.astro` | Consistent eyebrow + `h2` (`id` wired to section `aria-labelledby`) + description                                             |
 
-- Persistent visible focus ring (`outline: 2px solid var(--color-accent); outline-offset: 2px`) via `:focus-visible`.
-- Skip link (`Saltar al contenido principal`) visually hidden until focused.
-- Minimum interactive target height `>= 44px` on primary navigation and CTA buttons.
+## 4. Wireframe Notes (Mobile / Tablet / Desktop)
 
-## 3. Page Wireframe Notes
-
-- **Header (all pages):** Left: brand/wordmark link (`/`). Right: horizontal wrapping nav (`Inicio`, `Proyectos`, `Sobre mí`, `Contacto`, `CV`). Single row on desktop, clean wrapping without hamburger JS dependency on `320px+`.
-- **Home (`/`):**
-  1. Hero band: Role eyebrow (mono) + concise `h1` + 2-line positioning + primary CTA (`Ver proyectos`) + secondary CTAs (`Contacto`, `Descargar CV (PDF)`).
-  2. Featured Projects band: 2×2 responsive grid (1 column on mobile, 2 on `md+`) linking to the 4 case studies + link to full index.
-  3. Engineering & QA Snapshot band: Concise 3-point summary of engineering/SDET habits (architecture, automated testing, CI/CD).
-- **Projects (`/proyectos`):** Intro + 4 full project cards (summary, role/domain tag, tech stack tags, link to case study) + compact "Otros proyectos" section with a single-line mention and link for Credit Scoring.
-- **Case Study (`/proyectos/[slug]`):** Breadcrumb back to `/proyectos` → Title, summary, metadata bar (stack, role, status) → Editorial prose body strictly following the 6 sections (`Problema`, `Mi rol`, `Decisiones técnicas clave`, `Resultados y evidencia`, `Qué aprendí`, `Enlaces`).
-- **About (`/sobre-mi`):** Concise profile narrative + structured stack/QA competencies + education/availability placeholders (`TODO(content)`).
-- **Contact (`/contacto`):** Direct `mailto:` CTA, GitHub, LinkedIn, and CV download card with zero forms.
+- **Mobile (`320px–767px`):** Single-row compact sticky header (`roddorr` | `CV` + theme toggle + `☰` menu button; collapsible full-width vertical drawer); single-column stacked hero (`80×80` portrait above name + positioning + 2 wrapped CTAs); 1-column project cards and experience timeline (`<ol>`); full-width contact cards.
+- **Tablet (`768px–1023px`):** Single-row desktop header (`roddorr` | 4 nav links + `CV (PDF)` + theme toggle); side-by-side portrait + hero heading; 2-column grids for project cards, education/languages, skills, and contact cards.
+- **Desktop (`1024px–1920px+`):** Centered `max-w-4xl` editorial canvas (`max-w-3xl` reading column for case studies and `/sobre-mi`), generous whitespace margins, 3-column engineering pillars on Home, 2-column project grid.
