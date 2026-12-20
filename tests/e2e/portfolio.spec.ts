@@ -146,17 +146,83 @@ test.describe('Navigation and core user journeys', () => {
     expect(body.subarray(0, 5).toString('utf8')).toBe('%PDF-');
   });
 
-  test('contact page exposes mailto, GitHub, LinkedIn, and CV links safely', async ({ page }) => {
+  test('contact page obfuscates raw email in static HTML, provides mailto with subject, copy feedback, and no duplicate destinations', async ({
+    page,
+    request,
+  }) => {
+    // Raw static HTML must not expose a raw mailto: or literal email address to scrapers
+    const rawResponse = await request.get('/contacto');
+    expect(rawResponse.status()).toBe(200);
+    const rawHtml = await rawResponse.text();
+    expect(rawHtml).not.toContain('mailto:');
+    expect(rawHtml).not.toMatch(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
+
     await page.goto('/contacto');
 
-    await expect(page.locator('main a[href^="mailto:"]')).toHaveCount(1);
+    // Primary email CTA assembled at runtime with pre-filled subject
+    const mailtoLink = page.locator('main a[data-contact-mailto]');
+    await expect(mailtoLink).toBeVisible();
+    const href = await mailtoLink.getAttribute('href');
+    expect(href).toMatch(/^mailto:[^?]+\?subject=Contacto%20desde%20tu%20portafolio$/);
 
-    const externalLinks = page.locator('main a[target="_blank"]');
-    const count = await externalLinks.count();
-    expect(count).toBeGreaterThanOrEqual(2);
-    for (let i = 0; i < count; i++) {
-      await expect(externalLinks.nth(i)).toHaveAttribute('rel', /noopener/);
-      await expect(externalLinks.nth(i)).toHaveAttribute('rel', /noreferrer/);
+    // Copy button provides visible & aria-live accessible feedback
+    const copyBtn = page.locator('[data-copy-email]');
+    const status = page.locator('[data-copy-status]');
+    await expect(copyBtn).toBeVisible();
+    await expect(status).toHaveAttribute('aria-live', 'polite');
+    await copyBtn.click();
+    await expect(status).toHaveText('Copiado');
+
+    // No duplicate destinations between main content and global chrome (header/footer),
+    // and no duplicate mailto: links anywhere on /contacto
+    const linkCheck = await page.evaluate(() => {
+      const normalize = (hrefVal: string) => {
+        if (hrefVal.startsWith('mailto:')) {
+          return hrefVal.split('?')[0].toLowerCase();
+        }
+        try {
+          const url = new URL(hrefVal, window.location.origin);
+          return `${url.origin}${url.pathname.replace(/\/$/, '') || '/'}`;
+        } catch {
+          return hrefVal;
+        }
+      };
+
+      const visibleLinks = (rootSelector: string) =>
+        [...document.querySelectorAll(`${rootSelector} a[href]`)]
+          .filter((a) => {
+            if (a.classList.contains('skip-link')) return false;
+            const style = window.getComputedStyle(a);
+            const rect = a.getBoundingClientRect();
+            return style.display !== 'none' && style.visibility !== 'hidden' && rect.width > 0;
+          })
+          .map((a) => normalize(a.getAttribute('href') ?? ''));
+
+      const mainLinks = visibleLinks('main');
+      const chromeLinks = [...visibleLinks('header'), ...visibleLinks('footer')];
+      const mainDuplicates = mainLinks.filter(
+        (hrefItem, idx) => mainLinks.indexOf(hrefItem) !== idx,
+      );
+      const mainChromeOverlap = mainLinks.filter((hrefItem) => chromeLinks.includes(hrefItem));
+      const allMailtos = [...mainLinks, ...chromeLinks].filter((hrefItem) =>
+        hrefItem.startsWith('mailto:'),
+      );
+
+      return { mainLinks, mainDuplicates, mainChromeOverlap, allMailtos };
+    });
+
+    expect(linkCheck.mainLinks).toHaveLength(1);
+    expect(linkCheck.mainDuplicates).toEqual([]);
+    expect(linkCheck.mainChromeOverlap).toEqual([]);
+    expect(linkCheck.allMailtos).toHaveLength(1);
+
+    // No horizontal overflow at 320, 768, and 1280
+    for (const width of [320, 768, 1280]) {
+      await page.setViewportSize({ width, height: 800 });
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+      );
+      expect(overflow, `Overflow on /contacto at ${width}px`).toBe(false);
     }
   });
 

@@ -29,6 +29,11 @@ export const SITE = {
     githubUrl: cleanEnv(import.meta.env.PUBLIC_GITHUB_URL),
     linkedinUrl: cleanEnv(import.meta.env.PUBLIC_LINKEDIN_URL),
     locationAndAvailability: cleanEnv(import.meta.env.PUBLIC_LOCATION_AVAILABILITY),
+    // TODO(content): Populate optional availability, modality, and response time via `.env` / Cloudflare Pages.
+    availabilityStatus: cleanEnv(import.meta.env.PUBLIC_AVAILABILITY_STATUS),
+    workModality: cleanEnv(import.meta.env.PUBLIC_WORK_MODALITY),
+    responseTime: cleanEnv(import.meta.env.PUBLIC_RESPONSE_TIME),
+    emailSubject: 'Contacto desde tu portafolio',
   },
   creditScoringMention: {
     title: 'Credit Scoring',
