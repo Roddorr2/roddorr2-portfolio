@@ -84,7 +84,10 @@ const cards: ContactCard[] = [
             rel={card.external ? 'noopener noreferrer' : undefined}
             class="text-accent hover:text-accent-hover mt-4 inline-flex min-h-11 items-center gap-1.5 font-mono text-sm underline underline-offset-4"
           >
-            <span>{card.linkLabel}</span>
+            <span>
+              {card.linkLabel}
+              {card.external && <span class="sr-only"> (se abre en una nueva pestaña)</span>}
+            </span>
             <Icon name={card.external ? 'external-link' : 'arrow-right'} size={14} />
           </a>
         </div>

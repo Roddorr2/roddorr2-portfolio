@@ -4,9 +4,11 @@ import Icon from '../components/Icon.astro';
 ---
 
 <BaseLayout title="Página no encontrada" description="La ruta solicitada no existe en este sitio.">
-  <section class="mx-auto max-w-xl py-12">
+  <section class="mx-auto max-w-xl py-12" aria-labelledby="not-found-heading">
     <p class="text-accent font-mono text-xs font-medium tracking-wide uppercase">Error 404</p>
-    <h1 class="text-ink mt-2 text-3xl font-bold tracking-tight">Página no encontrada</h1>
+    <h1 id="not-found-heading" class="text-ink mt-2 text-3xl font-bold tracking-tight">
+      Página no encontrada
+    </h1>
     <p class="text-ink-muted mt-3 text-base">
       La dirección que buscas no existe o fue movida. Puedes volver al inicio o revisar el índice de
       proyectos.
