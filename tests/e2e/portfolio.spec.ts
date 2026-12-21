@@ -216,19 +216,56 @@ test.describe('Navigation and core user journeys', () => {
     expect(linkCheck.mainChromeOverlap).toEqual([]);
     expect(linkCheck.allMailtos).toHaveLength(1);
 
-    // Cards are top-aligned and equal height at 1280px, and stacked cleanly with zero overflow at 320px and 768px
-    const emailCard = page.locator('[data-contact-card="email"]');
+    // Layout at 1280px: left column and right boxed context panel align at top,
+    // email buttons sit within 32px below the address (no stretched gap), and intro <= 75ch
+    const primaryColumn = page.locator('[data-contact-column="primary"]');
     const contextCard = page.locator('[data-contact-card="context"]');
+    const emailDisplay = page.locator('[data-contact-email-display]');
+    const emailActions = page.locator('[data-contact-actions]');
 
     await page.setViewportSize({ width: 1280, height: 800 });
-    const desktopEmailBox = await emailCard.boundingBox();
+    const desktopPrimaryBox = await primaryColumn.boundingBox();
     const desktopContextBox = await contextCard.boundingBox();
-    expect(desktopEmailBox).not.toBeNull();
-    expect(desktopContextBox).not.toBeNull();
-    expect(Math.abs(desktopEmailBox!.y - desktopContextBox!.y)).toBeLessThanOrEqual(1);
-    expect(Math.abs(desktopEmailBox!.height - desktopContextBox!.height)).toBeLessThanOrEqual(1);
-    expect(desktopContextBox!.x).toBeGreaterThan(desktopEmailBox!.x + desktopEmailBox!.width - 1);
+    const displayBox = await emailDisplay.boundingBox();
+    const actionsBox = await emailActions.boundingBox();
 
+    expect(desktopPrimaryBox).not.toBeNull();
+    expect(desktopContextBox).not.toBeNull();
+    expect(displayBox).not.toBeNull();
+    expect(actionsBox).not.toBeNull();
+
+    expect(Math.abs(desktopPrimaryBox!.y - desktopContextBox!.y)).toBeLessThanOrEqual(1);
+    expect(desktopContextBox!.x).toBeGreaterThan(
+      desktopPrimaryBox!.x + desktopPrimaryBox!.width - 1,
+    );
+
+    const addressToButtonsGap = actionsBox!.y - (displayBox!.y + displayBox!.height);
+    expect(addressToButtonsGap).toBeGreaterThan(0);
+    expect(addressToButtonsGap).toBeLessThanOrEqual(32);
+
+    const introWidthInCh = await page.evaluate(() => {
+      const intro = document.querySelector('[data-contact-intro]');
+      if (!intro) return Infinity;
+      const style = window.getComputedStyle(intro);
+      const probe = document.createElement('span');
+      probe.style.position = 'absolute';
+      probe.style.visibility = 'hidden';
+      probe.style.font = style.font;
+      probe.style.letterSpacing = style.letterSpacing;
+      probe.style.width = '10ch';
+      document.body.appendChild(probe);
+      const chPx = probe.getBoundingClientRect().width / 10;
+      document.body.removeChild(probe);
+      return intro.getBoundingClientRect().width / chPx;
+    });
+    expect(introWidthInCh).toBeLessThanOrEqual(75);
+
+    const desktopOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+    );
+    expect(desktopOverflow).toBe(false);
+
+    // Stacked layout with zero horizontal overflow at 320px and 768px
     for (const width of [320, 768]) {
       await page.setViewportSize({ width, height: 800 });
       const overflow = await page.evaluate(
@@ -236,29 +273,15 @@ test.describe('Navigation and core user journeys', () => {
       );
       expect(overflow, `Overflow on /contacto at ${width}px`).toBe(false);
 
-      const mobileEmailBox = await emailCard.boundingBox();
-      const mobileContextBox = await contextCard.boundingBox();
-      expect(mobileEmailBox).not.toBeNull();
-      expect(mobileContextBox).not.toBeNull();
-      expect(mobileContextBox!.y, `Cards should be stacked at ${width}px`).toBeGreaterThanOrEqual(
-        mobileEmailBox!.y + mobileEmailBox!.height - 1,
-      );
-
-      const mobileEmailBox = await emailCard.boundingBox();
-      const mobileContextBox = await contextCard.boundingBox();
-      expect(mobileEmailBox).not.toBeNull();
-      expect(mobileContextBox).not.toBeNull();
-      expect(mobileContextBox!.y, `Cards should be stacked at ${width}px`).toBeGreaterThanOrEqual(
-        mobileEmailBox!.y + mobileEmailBox!.height - 1,
-      );
+      const stackedPrimaryBox = await primaryColumn.boundingBox();
+      const stackedContextBox = await contextCard.boundingBox();
+      expect(stackedPrimaryBox).not.toBeNull();
+      expect(stackedContextBox).not.toBeNull();
+      expect(
+        stackedContextBox!.y,
+        `Context panel should stack below primary column at ${width}px`,
+      ).toBeGreaterThanOrEqual(stackedPrimaryBox!.y + stackedPrimaryBox!.height - 1);
     }
-
-    // No horizontal overflow at 1280px either
-    await page.setViewportSize({ width: 1280, height: 800 });
-    const desktopOverflow = await page.evaluate(
-      () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
-    );
-    expect(desktopOverflow).toBe(false);
   });
 
   test('SEO discovery files robots.txt and sitemap-index.xml exist', async ({ request }) => {
