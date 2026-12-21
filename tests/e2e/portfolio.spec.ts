@@ -82,6 +82,7 @@ test.describe('Navigation and core user journeys', () => {
       'href',
       '/cv.pdf',
     );
+    await expect(page.getByRole('contentinfo').locator('a[href="/cv.pdf"]')).toHaveCount(0);
     await headerNav.getByRole('link', { name: 'Proyectos' }).click();
     await expect(page).toHaveURL(/\/proyectos\/?$/);
     await expect(headerNav.getByRole('link', { name: 'Proyectos' })).toHaveAttribute(
