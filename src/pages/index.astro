@@ -14,6 +14,13 @@ const projects = (await getCollection('projects'))
 
 const copy = SITE.copy.home;
 const identity = SITE.copy.identity;
+const heroKicker =
+  SITE.contact.locationAndAvailability || SITE.contact.availabilityStatus
+    ? [
+        SITE.contact.locationAndAvailability ?? 'Lima, Perú',
+        SITE.contact.availabilityStatus ?? 'Abierto a oportunidades',
+      ].join(' · ')
+    : identity.eyebrow;
 ---
 
 <BaseLayout title={SITE.defaultTitle} description={SITE.defaultDescription}>
@@ -34,8 +41,11 @@ const identity = SITE.copy.identity;
         class="border-border-strong h-20 w-20 shrink-0 rounded-full border object-cover object-top"
       />
       <div>
-        <p class="text-accent mb-2 font-mono text-xs font-medium tracking-wide uppercase">
-          {identity.eyebrow}
+        <p
+          data-hero-kicker
+          class="text-accent mb-2 font-mono text-xs font-medium tracking-wide uppercase"
+        >
+          {heroKicker}
         </p>
         <h1 id="hero-heading" class="heading-display text-ink max-w-3xl font-bold tracking-tight">
           {SITE.authorName}

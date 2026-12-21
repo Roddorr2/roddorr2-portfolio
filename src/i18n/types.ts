@@ -14,6 +14,7 @@ export interface SiteCopy {
     footerTagline: string;
     personJobTitle: string;
     personDescription: string;
+    personKeywords: readonly string[];
   };
   nav: {
     home: string;

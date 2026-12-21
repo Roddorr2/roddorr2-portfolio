@@ -41,7 +41,6 @@ const FORBIDDEN_PATTERNS: ReadonlyArray<{ name: string; regex: RegExp }> = [
 
 const CANONICAL_POSITIONING_BASE = 'Ingeniero de software full-stack con enfoque en calidad';
 const CANONICAL_POSITIONING = `${CANONICAL_POSITIONING_BASE}.`;
-const EXPECTED_HEADLINE = `${CANONICAL_POSITIONING_BASE} y automatización de pruebas.`;
 const EXPECTED_METHOD_LINE =
   'Diseño, construyo y verifico sistemas completos: del requisito al pipeline.';
 const EXPECTED_CONTACT_PROFILE = `${CANONICAL_POSITIONING_BASE} (SDET)`;
@@ -106,27 +105,41 @@ test.describe('Positioning & copy guardrails', () => {
     });
   }
 
-  test('home displays unified hybrid headline, method line, footer tagline, and project constants', async ({
+  test('home displays single canonical string in hero lead and footer with no duplicate role wording', async ({
     page,
   }) => {
     await page.goto('/');
 
-    await expect(page.locator('[data-positioning-headline]')).toHaveText(EXPECTED_HEADLINE);
+    await expect(page.locator('[data-positioning-headline]')).toHaveText(CANONICAL_POSITIONING);
     await expect(page.getByText(EXPECTED_METHOD_LINE)).toBeVisible();
     await expect(page.getByRole('contentinfo').getByText(CANONICAL_POSITIONING)).toBeVisible();
 
+    // Kicker adds new information (location/availability), never a role restatement
+    const kickerText = (await page.locator('[data-hero-kicker]').textContent())?.trim() ?? '';
+    expect(kickerText.length).toBeGreaterThan(0);
+    expect(kickerText).not.toMatch(/full-?stack|enfoque en calidad|sdet/i);
+
+    // Old role variants must be absent from visible copy on Home
+    const visibleBody = await page.evaluate(() => document.body.innerText);
+    expect(visibleBody).not.toMatch(/y automatizaci[oó]n de pruebas/i);
+    expect(visibleBody).not.toMatch(/full-?stack\s*·\s*enfoque en calidad/i);
+    expect(visibleBody).not.toMatch(/\bSDET\b/);
+
+    // Canonical string in meta/OG + SDET preserved in metadata keywords only
     const metaCheck = await page.evaluate(() => {
       const meta = (selector: string) =>
         document.querySelector(selector)?.getAttribute('content') ?? '';
       return {
         title: document.title,
         description: meta('meta[name="description"]'),
+        keywords: meta('meta[name="keywords"]'),
         ogTitle: meta('meta[property="og:title"]'),
         ogDescription: meta('meta[property="og:description"]'),
       };
     });
     expect(metaCheck.title).toContain(CANONICAL_POSITIONING_BASE);
     expect(metaCheck.description).toContain(CANONICAL_POSITIONING);
+    expect(metaCheck.keywords).toContain('SDET');
     expect(metaCheck.ogTitle).toContain(CANONICAL_POSITIONING_BASE);
     expect(metaCheck.ogDescription).toContain(CANONICAL_POSITIONING);
 

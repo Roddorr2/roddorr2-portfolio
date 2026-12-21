@@ -352,21 +352,79 @@ test.describe('Responsive layout (320px+)', () => {
 
     const menuButton = page.locator('[data-mobile-menu-toggle]');
     const mobileNav = page.locator('#mobile-nav');
+    const openIcon = menuButton.locator('[data-menu-icon="open"]');
+    const closeIcon = menuButton.locator('[data-menu-icon="close"]');
     await expect(menuButton).toBeVisible();
     await expect(menuButton).toHaveAttribute('aria-expanded', 'false');
+    await expect(menuButton).toHaveAccessibleName('Abrir menú');
+    await expect(openIcon).toBeVisible();
+    await expect(closeIcon).toBeHidden();
     await expect(mobileNav).toBeHidden();
 
     await menuButton.click();
     await expect(menuButton).toHaveAttribute('aria-expanded', 'true');
+    await expect(menuButton).toHaveAccessibleName('Cerrar menú');
+    await expect(openIcon).toBeHidden();
+    await expect(closeIcon).toBeVisible();
     await expect(mobileNav).toBeVisible();
 
     await page.keyboard.press('Escape');
     await expect(mobileNav).toBeHidden();
+    await expect(menuButton).toHaveAttribute('aria-expanded', 'false');
+    await expect(menuButton).toHaveAccessibleName('Abrir menú');
+    await expect(openIcon).toBeVisible();
+    await expect(closeIcon).toBeHidden();
     await expect(menuButton).toBeFocused();
 
     await menuButton.click();
     await mobileNav.getByRole('link', { name: 'Proyectos' }).click();
     await expect(page).toHaveURL(/\/proyectos\/?$/);
+  });
+
+  test('at 390px mobile menu renders exactly one icon per state and zero overflow at 320/390/768', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/');
+
+    const menuButton = page.locator('[data-mobile-menu-toggle]');
+    const box = await menuButton.boundingBox();
+    expect(box).not.toBeNull();
+    expect(box!.width).toBeGreaterThanOrEqual(44);
+    expect(box!.height).toBeGreaterThanOrEqual(44);
+
+    const countVisibleIcons = () =>
+      menuButton.evaluate(
+        (btn) =>
+          [...btn.querySelectorAll('[data-menu-icon]')].filter((el) => {
+            const style = window.getComputedStyle(el);
+            const rect = el.getBoundingClientRect();
+            return style.display !== 'none' && rect.width > 0 && rect.height > 0;
+          }).length,
+      );
+
+    expect(await countVisibleIcons()).toBe(1);
+    await expect(menuButton).toHaveAttribute('aria-expanded', 'false');
+    await expect(menuButton).toHaveAccessibleName('Abrir menú');
+
+    await menuButton.click();
+    expect(await countVisibleIcons()).toBe(1);
+    await expect(menuButton).toHaveAttribute('aria-expanded', 'true');
+    await expect(menuButton).toHaveAccessibleName('Cerrar menú');
+
+    await page.keyboard.press('Escape');
+    expect(await countVisibleIcons()).toBe(1);
+    await expect(menuButton).toHaveAttribute('aria-expanded', 'false');
+    await expect(menuButton).toHaveAccessibleName('Abrir menú');
+    await expect(menuButton).toBeFocused();
+
+    for (const width of [320, 390, 768]) {
+      await page.setViewportSize({ width, height: 844 });
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+      );
+      expect(overflow, `Overflow on / at ${width}px`).toBe(false);
+    }
   });
 
   for (const route of ['/', '/proyectos', '/proyectos/stockpulse', '/sobre-mi', '/contacto']) {

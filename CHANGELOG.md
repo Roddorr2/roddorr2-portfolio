@@ -20,12 +20,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Fixed mobile menu toggle icon collision where both hamburger and close (`X`) icons rendered when open: visibility is now driven solely by `[aria-expanded]` on `[data-mobile-menu-toggle]` with synced `"Abrir menú"` / `"Cerrar menú"` labels and Escape focus restoration.
 - Refactored `Header.astro` into a single-row compact sticky header on mobile (`<= 76px` tall at `320px` width) with an accessible collapsible menu drawer (`aria-expanded`, `aria-controls`, Escape-to-close) and single shared CV + ThemeToggle controls.
 - Fixed dangling `aria-labelledby="engineering-layer-heading"` on Home, fixed WAI-ARIA `ThemeToggle` label/pressed pattern, added screen-reader context to project-card and `target="_blank"` links, added named footer `<nav>` and `44px` tap targets, and tightened `a11y.spec.ts` to zero WCAG 2.1 AA + `best-practice` violations across all severities plus keyboard skip-link and ARIA-ID integrity checks.
 - Removed duplicate conditional blocks in `Footer.astro` and `proyectos/[slug].astro`, stripped meta self-referential stack copy from footer/home/about UI, and added a Playwright assertion preventing duplicate footer links.
 
 ### Changed
 
+- Simplified Home hero copy to use the single canonical positioning string (`Ingeniero de software full-stack con enfoque en calidad.`) in the lead and footer only, replaced the redundant role kicker with location/availability (`Lima, Perú · Abierto a oportunidades`), and moved `SDET` keywords strictly into `<meta name="keywords">` and JSON-LD `Person.knowsAbout`.
 - Refined `/contacto` layout to an unboxed primary email block directly under the `<= 62ch` intro (`24px` rhythm between address and buttons, no stretched container) paired with a single top-aligned (`items-start`) boxed `"Contexto rápido"` panel at `lg+` (`16px` stacked gutter below `1024px`).
 - Standardized one canonical Spanish positioning string (`Ingeniero de software full-stack con enfoque en calidad.`) in `src/i18n/es.ts` reused across footer, `/contacto` `Perfil` panel (`... (SDET)`), `<title>`, meta description, OG/Twitter tags, and `Person` JSON-LD; removed vertical centering on `/contacto`, aligned email and context cards to equal top/height at `lg+` (stacked `16px` gutter at `320px`/`768px`), updated copy feedback to `"Correo copiado"` with LinkedIn `<noscript>` fallback, and documented `NFR-13` (Email Privacy).
 - Unified portfolio positioning across all routes, `<title>`, meta descriptions, OG/Twitter tags, `Person` JSON-LD, footer tagline, and project cards (`dominio + constante`) into a single hybrid identity stored in a typed i18n-ready layer (`src/i18n/es.ts`, `src/i18n/types.ts`), eliminating either/or framing; documented in `docs/05-design/content-guidelines.md` and `docs/05-design/ux-rationale.md`, and enforced by `tests/e2e/positioning.spec.ts`.

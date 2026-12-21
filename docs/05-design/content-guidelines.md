@@ -6,12 +6,12 @@ This document defines the canonical positioning, tone, and copy constraints enfo
 
 The portfolio presents **one unified engineering profile**, never a menu of separate roles:
 
-- **Canonical positioning string (ES, single source of truth):** `Ingeniero de software full-stack con enfoque en calidad.`
-- **Home headline (ES):** `Ingeniero de software full-stack con enfoque en calidad y automatización de pruebas.`
-- **Identity (EN mirror):** `Full-stack software engineer with a quality and test-automation focus.`
+- **Canonical positioning string (ES, single source of truth — hero lead, footer, `<title>`, meta, JSON-LD `Person.jobTitle`):** `Ingeniero de software full-stack con enfoque en calidad.`
+- **Hero kicker (must add new information, never restate the role):** `Lima, Perú · Abierto a oportunidades` (or env-driven location + availability).
+- **Identity (EN mirror):** `Full-stack software engineer with a quality focus.`
 - **Method line (ES):** `Diseño, construyo y verifico sistemas completos: del requisito al pipeline.`
 - **Method line (EN mirror):** `I design, build, and verify complete systems — from requirement to pipeline.`
-- **Footer tagline & JSON-LD `Person.jobTitle` (ES):** `Ingeniero de software full-stack con enfoque en calidad.`
+- **Search keywords (metadata / JSON-LD `knowsAbout` only — not repeated in visible Home hero copy):** `SDET`, `Calidad de software`, `Ingeniero de software full-stack`.
 - **`Perfil` panel line (`/contacto`):** `Ingeniero de software full-stack con enfoque en calidad (SDET)`
 
 ## 2. Breadth as Evidence, Not Claim
@@ -29,7 +29,7 @@ Breadth is shown by naming concrete domains paired with the engineering constant
 
 1. **No either/or framing between disciplines:** Never write `X o Y`, `either/or`, or slash/separator pairs (`Full-stack / QA`, `Desarrollo Web · QA Automation`, `QA / SDET`, `fullstack o automatización`) in headings, intros, `<title>`, meta descriptions, OG/Twitter tags, nav labels, JSON-LD, or footer.
 2. **One qualified noun phrase:** One discipline qualifies the other (`full-stack con enfoque en calidad`), never two parallel roles.
-3. **Single `Roles` line:** Replace multi-role lists with one line; keep acronyms (`SDET`) only as search keywords inside parentheses qualifying the single role, never as an alternative track.
+3. **Kicker adds new information:** Eyebrows/kickers above headings must carry new context (e.g., location and availability) and must never restate the role or headline directly beneath them.
 4. **No empty filler:** Avoid `multidisciplinario`, `todoterreno`, `me adapto a todo`, `apasionado`, or vague superlatives. Replace claims with verifiable evidence (tests, CI gates, coverage, benchmarks, ADRs).
 5. **Voice & tone:** Direct, confident, first person singular (`Diseño, construyo y verifico...`, `Egresé...`, `Escríbeme...`), short sentences.
 6. **i18n-ready structure:** Keep Spanish primary in `src/i18n/es.ts` implementing `src/i18n/types.ts` so `src/i18n/en.ts` maps 1:1 without editing component markup.
