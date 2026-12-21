@@ -7,6 +7,7 @@ export interface SiteCopy {
     skipToContent: string;
   };
   identity: {
+    canonicalPositioning: string;
     eyebrow: string;
     headline: string;
     methodLine: string;
@@ -109,14 +110,14 @@ export interface SiteCopy {
     contextHeading: string;
     contextLabels: {
       availability: string;
-      roles: string;
+      profile: string;
       location: string;
       languages: string;
       modality: string;
       responseTime: string;
     };
     defaultAvailability: string;
-    rolesValue: string;
+    profileValue: string;
     defaultLocation: string;
     languagesValue: string;
   };

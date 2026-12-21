@@ -18,8 +18,9 @@ const contextRows = [
     value: SITE.contact.availabilityStatus ?? copy.defaultAvailability,
   },
   {
-    label: copy.contextLabels.roles,
-    value: copy.rolesValue,
+    label: copy.contextLabels.profile,
+    value: copy.profileValue,
+    isProfile: true,
   },
   {
     label: copy.contextLabels.location,
@@ -35,32 +36,26 @@ const contextRows = [
   SITE.contact.responseTime
     ? { label: copy.contextLabels.responseTime, value: SITE.contact.responseTime }
     : null,
-].filter((row): row is { label: string; value: string } => row !== null);
+].filter((row): row is { label: string; value: string; isProfile?: boolean } => row !== null);
 ---
 
-<BaseLayout
-  title={copy.metaTitle}
-  description={copy.metaDescription}
-  mainClass="flex flex-col md:justify-center"
->
-  <section
-    aria-labelledby="contact-heading"
-    class="grid items-start gap-8 md:grid-cols-12 md:gap-10"
-  >
-    <div class="space-y-6 md:col-span-7">
-      <header class="space-y-3">
-        <p class="text-accent font-mono text-xs font-medium tracking-wide uppercase">
-          {copy.eyebrow}
-        </p>
-        <h1 id="contact-heading" class="heading-display text-ink font-bold tracking-tight">
-          {copy.heading}
-        </h1>
-        <p class="text-lead text-ink-muted max-w-[58ch]">{copy.intro}</p>
-      </header>
+<BaseLayout title={copy.metaTitle} description={copy.metaDescription}>
+  <section aria-labelledby="contact-heading" class="space-y-8">
+    <header class="space-y-3">
+      <p class="text-accent font-mono text-xs font-medium tracking-wide uppercase">
+        {copy.eyebrow}
+      </p>
+      <h1 id="contact-heading" class="heading-display text-ink font-bold tracking-tight">
+        {copy.heading}
+      </h1>
+      <p class="text-lead text-ink-muted max-w-[62ch]">{copy.intro}</p>
+    </header>
 
+    <div class="grid items-stretch gap-4 lg:grid-cols-12 lg:gap-6">
       {obfuscatedEmail && (
         <div
-          class="border-border bg-surface-raised space-y-5 rounded-md border p-6"
+          class="border-border bg-surface-raised flex h-full flex-col justify-between gap-6 rounded-md border p-6 lg:col-span-7"
+          data-contact-card="email"
           data-contact-email-box
           data-u={obfuscatedEmail.u}
           data-d={obfuscatedEmail.d}
@@ -68,7 +63,7 @@ const contextRows = [
           data-copied-text={copy.copiedFeedback}
           data-copy-error-text={copy.copyErrorFeedback}
         >
-          <div class="space-y-1">
+          <div class="space-y-2">
             <p class="text-ink-muted inline-flex items-center gap-1.5 font-mono text-xs uppercase">
               <Icon name="mail" size={14} />
               <span>{copy.emailLabel}</span>
@@ -114,25 +109,31 @@ const contextRows = [
           </div>
         </div>
       )}
+
+      <aside
+        aria-labelledby="contact-context-heading"
+        data-contact-card="context"
+        class="border-border bg-surface-raised flex h-full flex-col rounded-md border p-6 lg:col-span-5"
+      >
+        <h2 id="contact-context-heading" class="text-ink mb-4 text-base font-semibold">
+          {copy.contextHeading}
+        </h2>
+
+        <dl class="m-0 space-y-4 text-sm">
+          {contextRows.map((row) => (
+            <div class="border-border border-b pb-3 last:border-b-0 last:pb-0">
+              <dt class="text-ink-muted font-mono text-xs uppercase">{row.label}</dt>
+              <dd
+                data-contact-profile={row.isProfile ? 'true' : undefined}
+                class="text-ink mt-1 leading-relaxed font-medium"
+              >
+                {row.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </aside>
     </div>
-
-    <aside
-      aria-labelledby="contact-context-heading"
-      class="border-border bg-surface-raised rounded-md border p-6 md:col-span-5"
-    >
-      <h2 id="contact-context-heading" class="text-ink mb-4 text-base font-semibold">
-        {copy.contextHeading}
-      </h2>
-
-      <dl class="m-0 space-y-4 text-sm">
-        {contextRows.map((row) => (
-          <div class="border-border border-b pb-3 last:border-b-0 last:pb-0">
-            <dt class="text-ink-muted font-mono text-xs uppercase">{row.label}</dt>
-            <dd class="text-ink mt-1 leading-relaxed font-medium">{row.value}</dd>
-          </div>
-        ))}
-      </dl>
-    </aside>
   </section>
 </BaseLayout>
 
@@ -144,7 +145,7 @@ const contextRows = [
     const u = box.getAttribute('data-u');
     const d = box.getAttribute('data-d');
     const subject = box.getAttribute('data-subject') || 'Contacto desde tu portafolio';
-    const copiedText = box.getAttribute('data-copied-text') || 'Copiado';
+    const copiedText = box.getAttribute('data-copied-text') || 'Correo copiado';
     const copyErrorText = box.getAttribute('data-copy-error-text') || 'No se pudo copiar';
     if (!u || !d) return;
 

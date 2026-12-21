@@ -6,25 +6,26 @@ import type { SiteCopy } from './types';
  *
  * Positioning rules: see `docs/05-design/content-guidelines.md`.
  */
+const CANONICAL_POSITIONING_BASE = 'Ingeniero de software full-stack con enfoque en calidad';
+const CANONICAL_POSITIONING = `${CANONICAL_POSITIONING_BASE}.`;
+const METHOD_LINE = 'Diseño, construyo y verifico sistemas completos: del requisito al pipeline.';
+
 export const COPY_ES: SiteCopy = {
   lang: 'es',
   locale: 'es_ES',
   meta: {
-    defaultTitle: 'roddorr — Ingeniero de software full-stack con enfoque en calidad',
-    defaultDescription:
-      'Ingeniero de software full-stack con enfoque en calidad y automatización de pruebas. Diseño, construyo y verifico sistemas completos: del requisito al pipeline.',
+    defaultTitle: `roddorr — ${CANONICAL_POSITIONING_BASE}`,
+    defaultDescription: `${CANONICAL_POSITIONING} ${METHOD_LINE}`,
     skipToContent: 'Saltar al contenido principal',
   },
   identity: {
+    canonicalPositioning: CANONICAL_POSITIONING,
     eyebrow: 'Ingeniero de software full-stack · Enfoque en calidad',
-    headline:
-      'Ingeniero de software full-stack con enfoque en calidad y automatización de pruebas.',
-    methodLine: 'Diseño, construyo y verifico sistemas completos: del requisito al pipeline.',
-    footerTagline: 'Ingeniero de software full-stack con enfoque en calidad.',
-    personJobTitle:
-      'Ingeniero de software full-stack con enfoque en calidad y automatización de pruebas',
-    personDescription:
-      'Diseño, construyo y verifico sistemas completos: del requisito al pipeline.',
+    headline: `${CANONICAL_POSITIONING_BASE} y automatización de pruebas.`,
+    methodLine: METHOD_LINE,
+    footerTagline: CANONICAL_POSITIONING,
+    personJobTitle: CANONICAL_POSITIONING,
+    personDescription: METHOD_LINE,
   },
   nav: {
     home: 'Inicio',
@@ -97,8 +98,7 @@ export const COPY_ES: SiteCopy = {
   },
   about: {
     metaTitle: 'Sobre mí',
-    metaDescription:
-      'Ingeniero de software full-stack con enfoque en calidad y automatización de pruebas: experiencia, formación académica e idiomas.',
+    metaDescription: `${CANONICAL_POSITIONING} Experiencia, formación académica e idiomas.`,
     eyebrow: 'Perfil',
     heading: 'Sobre mí',
     summaryHeading: 'Resumen',
@@ -150,30 +150,30 @@ export const COPY_ES: SiteCopy = {
   },
   contact: {
     metaTitle: 'Contacto',
-    metaDescription:
-      'Contacto directo por correo para roles de ingeniería de software full-stack con foco en calidad, disponibilidad y zona horaria (UTC-5).',
+    metaDescription: `Contacto directo por correo. ${CANONICAL_POSITIONING} Disponibilidad y zona horaria (UTC-5).`,
     eyebrow: 'Contacto directo',
     heading: 'Hablemos',
     intro:
       'Escríbeme por correo si buscas un ingeniero full-stack que integra arquitectura limpia y verificación automatizada en el mismo flujo. Respondo con mayor rapidez por este canal.',
     emailLabel: 'Correo electrónico',
-    emailNoJsFallback: 'Activa JavaScript para ver la dirección de correo.',
+    emailNoJsFallback:
+      'Activa JavaScript para ver y copiar la dirección de correo, o contáctame por LinkedIn desde el pie de página.',
     emailCtaLabel: 'Escribir por correo',
     emailSubject: 'Contacto desde tu portafolio',
     copyEmailLabel: 'Copiar correo',
-    copiedFeedback: 'Copiado',
+    copiedFeedback: 'Correo copiado',
     copyErrorFeedback: 'No se pudo copiar',
     contextHeading: 'Contexto rápido',
     contextLabels: {
       availability: 'Disponibilidad',
-      roles: 'Roles',
+      profile: 'Perfil',
       location: 'Ubicación y zona horaria',
       languages: 'Idiomas',
       modality: 'Modalidad',
       responseTime: 'Tiempo de respuesta',
     },
     defaultAvailability: 'Abierto a oportunidades laborales',
-    rolesValue: 'Full-stack Engineer con foco en calidad (SDET, automatización de pruebas)',
+    profileValue: `${CANONICAL_POSITIONING_BASE} (SDET)`,
     defaultLocation: 'Lima, Perú (UTC-5)',
     languagesValue: 'Español (nativo) · Inglés (C2) · Portugués (B2)',
   },

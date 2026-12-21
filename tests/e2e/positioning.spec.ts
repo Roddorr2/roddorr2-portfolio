@@ -39,11 +39,12 @@ const FORBIDDEN_PATTERNS: ReadonlyArray<{ name: string; regex: RegExp }> = [
   },
 ];
 
-const EXPECTED_HEADLINE =
-  'Ingeniero de software full-stack con enfoque en calidad y automatización de pruebas.';
+const CANONICAL_POSITIONING_BASE = 'Ingeniero de software full-stack con enfoque en calidad';
+const CANONICAL_POSITIONING = `${CANONICAL_POSITIONING_BASE}.`;
+const EXPECTED_HEADLINE = `${CANONICAL_POSITIONING_BASE} y automatización de pruebas.`;
 const EXPECTED_METHOD_LINE =
   'Diseño, construyo y verifico sistemas completos: del requisito al pipeline.';
-const EXPECTED_FOOTER_TAGLINE = 'Ingeniero de software full-stack con enfoque en calidad.';
+const EXPECTED_CONTACT_PROFILE = `${CANONICAL_POSITIONING_BASE} (SDET)`;
 
 test.describe('Positioning & copy guardrails', () => {
   for (const route of ALL_ROUTES) {
@@ -99,7 +100,7 @@ test.describe('Positioning & copy guardrails', () => {
         email?: string;
       };
       expect(person['@type']).toBe('Person');
-      expect(person.jobTitle).toContain('full-stack con enfoque en calidad');
+      expect(person.jobTitle).toBe(CANONICAL_POSITIONING);
       expect(person.email).toBeUndefined();
       expect(snapshot.jsonLdRaw).not.toMatch(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
     });
@@ -112,18 +113,50 @@ test.describe('Positioning & copy guardrails', () => {
 
     await expect(page.locator('[data-positioning-headline]')).toHaveText(EXPECTED_HEADLINE);
     await expect(page.getByText(EXPECTED_METHOD_LINE)).toBeVisible();
-    await expect(page.getByRole('contentinfo').getByText(EXPECTED_FOOTER_TAGLINE)).toBeVisible();
+    await expect(page.getByRole('contentinfo').getByText(CANONICAL_POSITIONING)).toBeVisible();
+
+    const metaCheck = await page.evaluate(() => {
+      const meta = (selector: string) =>
+        document.querySelector(selector)?.getAttribute('content') ?? '';
+      return {
+        title: document.title,
+        description: meta('meta[name="description"]'),
+        ogTitle: meta('meta[property="og:title"]'),
+        ogDescription: meta('meta[property="og:description"]'),
+      };
+    });
+    expect(metaCheck.title).toContain(CANONICAL_POSITIONING_BASE);
+    expect(metaCheck.description).toContain(CANONICAL_POSITIONING);
+    expect(metaCheck.ogTitle).toContain(CANONICAL_POSITIONING_BASE);
+    expect(metaCheck.ogDescription).toContain(CANONICAL_POSITIONING);
 
     const constants = page.locator('article:has-text("Constante:")');
     expect(await constants.count()).toBeGreaterThanOrEqual(4);
   });
 
-  test('contact page frames Roles as a single unified hybrid line', async ({ page }) => {
+  test('canonical positioning string is identical across footer, /contacto Perfil panel, and meta tags', async ({
+    page,
+  }) => {
     await page.goto('/contacto');
 
     await expect(page.getByText('Roles objetivo')).toHaveCount(0);
-    await expect(
-      page.getByText('Full-stack Engineer con foco en calidad (SDET, automatización de pruebas)'),
-    ).toBeVisible();
+    await expect(page.locator('dt', { hasText: /^Roles$/ })).toHaveCount(0);
+    await expect(page.locator('dt', { hasText: /^Perfil$/ })).toBeVisible();
+
+    const profileText = (await page.locator('[data-contact-profile="true"]').textContent())?.trim();
+    const footerTagline = (
+      await page.getByRole('contentinfo').getByText(CANONICAL_POSITIONING).textContent()
+    )?.trim();
+    const metaDesc = await page.locator('meta[name="description"]').getAttribute('content');
+    const ogDesc = await page.locator('meta[property="og:description"]').getAttribute('content');
+    const jsonLd = await page.locator('script[type="application/ld+json"]').textContent();
+    const person = JSON.parse(jsonLd ?? '{}') as { jobTitle?: string };
+
+    expect(profileText).toBe(EXPECTED_CONTACT_PROFILE);
+    expect(footerTagline).toBe(CANONICAL_POSITIONING);
+    expect(person.jobTitle).toBe(CANONICAL_POSITIONING);
+    expect(metaDesc).toContain(CANONICAL_POSITIONING);
+    expect(ogDesc).toContain(CANONICAL_POSITIONING);
+    expect(profileText).toContain(CANONICAL_POSITIONING_BASE);
   });
 });
