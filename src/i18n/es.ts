@@ -20,12 +20,13 @@ export const COPY_ES: SiteCopy = {
   },
   identity: {
     canonicalPositioning: CANONICAL_POSITIONING,
-    eyebrow: 'Ingeniero de software full-stack · Enfoque en calidad',
-    headline: `${CANONICAL_POSITIONING_BASE} y automatización de pruebas.`,
+    eyebrow: 'Lima, Perú · Abierto a oportunidades',
+    headline: CANONICAL_POSITIONING,
     methodLine: METHOD_LINE,
     footerTagline: CANONICAL_POSITIONING,
     personJobTitle: CANONICAL_POSITIONING,
     personDescription: METHOD_LINE,
+    personKeywords: ['Ingeniero de software full-stack', 'Calidad de software', 'SDET'],
   },
   nav: {
     home: 'Inicio',
@@ -35,8 +36,8 @@ export const COPY_ES: SiteCopy = {
     brandHomeAria: 'Ir al inicio',
     mainNavAria: 'Navegación principal',
     mobileNavAria: 'Navegación móvil',
-    openMenuAria: 'Abrir menú de navegación',
-    closeMenuAria: 'Cerrar menú de navegación',
+    openMenuAria: 'Abrir menú',
+    closeMenuAria: 'Cerrar menú',
     cvAria: 'CV (PDF)',
   },
   footer: {

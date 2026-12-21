@@ -404,3 +404,15 @@
   background-color: var(--ui-surface-raised);
   color: var(--ui-ink-muted);
 }
+
+/* Mobile menu icon visibility driven strictly by aria-expanded on the button */
+[data-mobile-menu-toggle] [data-menu-icon] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+[data-mobile-menu-toggle][aria-expanded='false'] [data-menu-icon='close'],
+[data-mobile-menu-toggle][aria-expanded='true'] [data-menu-icon='open'] {
+  display: none;
+}

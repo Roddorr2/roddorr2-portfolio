@@ -34,6 +34,7 @@ const personJsonLd = {
   name: SITE.authorName,
   jobTitle: SITE.copy.identity.personJobTitle,
   description: SITE.copy.identity.personDescription,
+  knowsAbout: SITE.copy.identity.personKeywords,
   url: new URL('/', siteOrigin).href,
   ...(personSameAs.length > 0 ? { sameAs: personSameAs } : {}),
 };
@@ -58,6 +59,7 @@ const personJsonLd = {
     </script>
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <meta name="keywords" content={SITE.copy.identity.personKeywords.join(', ')} />
     <link rel="canonical" href={canonicalUrl.href} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#eff1f5" media="(prefers-color-scheme: light)" />

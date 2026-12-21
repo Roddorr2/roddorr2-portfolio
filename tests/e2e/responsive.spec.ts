@@ -42,13 +42,29 @@ test.describe('Cross-device responsive integrity', () => {
     if (isMobile) {
       const menuBtn = page.locator('[data-mobile-menu-toggle]');
       const mobileNav = page.locator('#mobile-nav');
+      const openIcon = menuBtn.locator('[data-menu-icon="open"]');
+      const closeIcon = menuBtn.locator('[data-menu-icon="close"]');
+
       await expect(menuBtn).toBeVisible();
+      await expect(menuBtn).toHaveAttribute('aria-expanded', 'false');
+      await expect(menuBtn).toHaveAccessibleName('Abrir menú');
+      await expect(openIcon).toBeVisible();
+      await expect(closeIcon).toBeHidden();
+
       await menuBtn.click();
       await expect(mobileNav).toBeVisible();
       await expect(menuBtn).toHaveAttribute('aria-expanded', 'true');
+      await expect(menuBtn).toHaveAccessibleName('Cerrar menú');
+      await expect(openIcon).toBeHidden();
+      await expect(closeIcon).toBeVisible();
 
       await page.keyboard.press('Escape');
       await expect(mobileNav).toBeHidden();
+      await expect(menuBtn).toHaveAttribute('aria-expanded', 'false');
+      await expect(menuBtn).toHaveAccessibleName('Abrir menú');
+      await expect(menuBtn).toBeFocused();
+      await expect(openIcon).toBeVisible();
+      await expect(closeIcon).toBeHidden();
 
       await menuBtn.click();
       await mobileNav.getByRole('link', { name: 'Contacto' }).click();
