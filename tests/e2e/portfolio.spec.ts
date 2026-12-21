@@ -171,7 +171,7 @@ test.describe('Navigation and core user journeys', () => {
     await expect(copyBtn).toBeVisible();
     await expect(status).toHaveAttribute('aria-live', 'polite');
     await copyBtn.click();
-    await expect(status).toHaveText('Copiado');
+    await expect(status).toHaveText('Correo copiado');
 
     // No duplicate destinations between main content and global chrome (header/footer),
     // and no duplicate mailto: links anywhere on /contacto
@@ -216,14 +216,49 @@ test.describe('Navigation and core user journeys', () => {
     expect(linkCheck.mainChromeOverlap).toEqual([]);
     expect(linkCheck.allMailtos).toHaveLength(1);
 
-    // No horizontal overflow at 320, 768, and 1280
-    for (const width of [320, 768, 1280]) {
+    // Cards are top-aligned and equal height at 1280px, and stacked cleanly with zero overflow at 320px and 768px
+    const emailCard = page.locator('[data-contact-card="email"]');
+    const contextCard = page.locator('[data-contact-card="context"]');
+
+    await page.setViewportSize({ width: 1280, height: 800 });
+    const desktopEmailBox = await emailCard.boundingBox();
+    const desktopContextBox = await contextCard.boundingBox();
+    expect(desktopEmailBox).not.toBeNull();
+    expect(desktopContextBox).not.toBeNull();
+    expect(Math.abs(desktopEmailBox!.y - desktopContextBox!.y)).toBeLessThanOrEqual(1);
+    expect(Math.abs(desktopEmailBox!.height - desktopContextBox!.height)).toBeLessThanOrEqual(1);
+    expect(desktopContextBox!.x).toBeGreaterThan(desktopEmailBox!.x + desktopEmailBox!.width - 1);
+
+    for (const width of [320, 768]) {
       await page.setViewportSize({ width, height: 800 });
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
       );
       expect(overflow, `Overflow on /contacto at ${width}px`).toBe(false);
+
+      const mobileEmailBox = await emailCard.boundingBox();
+      const mobileContextBox = await contextCard.boundingBox();
+      expect(mobileEmailBox).not.toBeNull();
+      expect(mobileContextBox).not.toBeNull();
+      expect(mobileContextBox!.y, `Cards should be stacked at ${width}px`).toBeGreaterThanOrEqual(
+        mobileEmailBox!.y + mobileEmailBox!.height - 1,
+      );
+
+      const mobileEmailBox = await emailCard.boundingBox();
+      const mobileContextBox = await contextCard.boundingBox();
+      expect(mobileEmailBox).not.toBeNull();
+      expect(mobileContextBox).not.toBeNull();
+      expect(mobileContextBox!.y, `Cards should be stacked at ${width}px`).toBeGreaterThanOrEqual(
+        mobileEmailBox!.y + mobileEmailBox!.height - 1,
+      );
     }
+
+    // No horizontal overflow at 1280px either
+    await page.setViewportSize({ width: 1280, height: 800 });
+    const desktopOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+    );
+    expect(desktopOverflow).toBe(false);
   });
 
   test('SEO discovery files robots.txt and sitemap-index.xml exist', async ({ request }) => {

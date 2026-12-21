@@ -6,12 +6,13 @@ This document defines the canonical positioning, tone, and copy constraints enfo
 
 The portfolio presents **one unified engineering profile**, never a menu of separate roles:
 
-- **Identity (ES):** `Ingeniero de software full-stack con enfoque en calidad y automatización de pruebas.`
+- **Canonical positioning string (ES, single source of truth):** `Ingeniero de software full-stack con enfoque en calidad.`
+- **Home headline (ES):** `Ingeniero de software full-stack con enfoque en calidad y automatización de pruebas.`
 - **Identity (EN mirror):** `Full-stack software engineer with a quality and test-automation focus.`
 - **Method line (ES):** `Diseño, construyo y verifico sistemas completos: del requisito al pipeline.`
 - **Method line (EN mirror):** `I design, build, and verify complete systems — from requirement to pipeline.`
-- **Compact eyebrow / footer tagline (ES):** `Ingeniero de software full-stack con enfoque en calidad.`
-- **Single recruiter role line (`/contacto`):** `Full-stack Engineer con foco en calidad (SDET, automatización de pruebas)`
+- **Footer tagline & JSON-LD `Person.jobTitle` (ES):** `Ingeniero de software full-stack con enfoque en calidad.`
+- **`Perfil` panel line (`/contacto`):** `Ingeniero de software full-stack con enfoque en calidad (SDET)`
 
 ## 2. Breadth as Evidence, Not Claim
 
