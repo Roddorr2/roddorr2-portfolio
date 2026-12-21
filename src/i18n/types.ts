@@ -33,7 +33,6 @@ export interface SiteCopy {
     emailLabel: string;
     githubLabel: string;
     linkedinLabel: string;
-    cvLabel: string;
     newTabSrOnly: string;
   };
   home: {

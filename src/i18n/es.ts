@@ -45,7 +45,6 @@ export const COPY_ES: SiteCopy = {
     emailLabel: 'Email',
     githubLabel: 'GitHub',
     linkedinLabel: 'LinkedIn',
-    cvLabel: 'CV (PDF)',
     newTabSrOnly: ' (se abre en una nueva pestaña)',
   },
   home: {
