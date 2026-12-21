@@ -94,7 +94,7 @@ export function resolveTechIconName(techLabel: string): string | null {
 const PROJECT_ICON_MAP: Record<string, string> = {
   stockpulse: 'java',
   folium: 'laravel',
-  'dental-caries-app': 'cucumber',
+  'dental-caries-app': 'python',
   'dsp-audio-engine': 'audio',
 };
 

@@ -22,7 +22,7 @@ Breadth is shown by naming concrete domains paired with the engineering constant
 | ----------------- | ------------------------------------- | ----------------------------------------------------------------------------------------------------- |
 | StockPulse        | Inventario en tiempo real (WMS)       | Arquitectura hexagonal, bloqueo optimista (`@Version`) y pruebas de integración con Testcontainers.   |
 | Folium            | Gestión bibliotecaria (IFLA LRM)      | Modelo de dominio explícito (`Work/Expression/Manifestation/Item`), roles con Sanctum y alcance real. |
-| Dental Caries App | Software de apoyo clínico (académico) | Trazabilidad BDD/Gherkin, contratos OpenAPI 3.1, arquitectura Hexagonal/CQRS y CI.                    |
+| Dental Caries App | Software de apoyo clínico (académico) | Python 3.11, trazabilidad BDD/Gherkin, arquitectura Hexagonal/CQRS y CI.                              |
 | DSP Audio Engine  | Procesamiento digital de audio        | Go 1.23 sin dependencias externas, cobertura >85%, fuzzing y benchmarks reproducibles.                |
 
 ## 3. Copy Rules
