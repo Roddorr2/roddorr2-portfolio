@@ -47,6 +47,10 @@ Enforced on every push and pull request in [.github/workflows/ci.yml](./.github/
 
 ## Documentation
 
+- [Functional Requirements (FR)](./docs/functional-requirements.md)
+- [Non-Functional Requirements (NFR)](./docs/non-functional-requirements.md)
+- [User Stories & Acceptance Criteria (Gherkin)](./docs/user-stories.md)
+- [Test Cases & Traceability Matrix](./docs/test-cases.md)
 - [Architecture & Technical Choices](./docs/architecture.md)
 - [Design, Copy & Quality Decisions](./docs/decisions.md)
 - [Deployment & Release Notes](./docs/deploy.md)
