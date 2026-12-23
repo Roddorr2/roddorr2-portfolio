@@ -63,14 +63,14 @@ const heroKicker =
     <div class="mt-8 flex flex-wrap items-center gap-3">
       <a
         href="/proyectos"
-        class="bg-accent hover:bg-accent-hover text-on-accent inline-flex min-h-11 items-center gap-2 rounded px-5 py-2.5 text-sm font-semibold no-underline"
+        class="motion-interactive motion-arrow-right bg-accent hover:bg-accent-hover text-on-accent inline-flex min-h-11 items-center gap-2 rounded px-5 py-2.5 text-sm font-semibold no-underline"
       >
         <span>{copy.primaryCta}</span>
         <Icon name="arrow-right" size={15} />
       </a>
       <a
         href="/contacto"
-        class="border-border-strong bg-surface-raised text-ink hover:border-accent hover:text-accent inline-flex min-h-11 items-center gap-2 rounded border px-5 py-2.5 text-sm font-semibold no-underline"
+        class="motion-interactive border-border-strong bg-surface-raised text-ink hover:border-accent hover:text-accent inline-flex min-h-11 items-center gap-2 rounded border px-5 py-2.5 text-sm font-semibold no-underline"
       >
         <Icon name="mail" size={15} />
         <span>{copy.secondaryCta}</span>
@@ -99,7 +99,7 @@ const heroKicker =
       </div>
       <a
         href="/proyectos"
-        class="text-accent hover:text-accent-hover inline-flex min-h-11 items-center gap-1.5 text-sm font-medium underline underline-offset-4"
+        class="motion-interactive motion-arrow-right text-accent hover:text-accent-hover inline-flex min-h-11 items-center gap-1.5 text-sm font-medium underline underline-offset-4"
       >
         <span>{copy.projectsViewAll}</span>
         <Icon name="arrow-right" size={15} />
@@ -107,7 +107,7 @@ const heroKicker =
     </div>
 
     <div class="grid gap-5 md:grid-cols-2">
-      {projects.map((project) => (
+      {projects.map((project, index) => (
         <ProjectCard
           slug={project.id}
           title={project.data.title}
@@ -117,6 +117,7 @@ const heroKicker =
           status={project.data.status}
           stack={project.data.stack}
           headingLevel="h3"
+          revealIndex={index}
         />
       ))}
     </div>
@@ -131,8 +132,12 @@ const heroKicker =
     />
 
     <div class="grid gap-5 sm:grid-cols-3">
-      {copy.engineeringPillars.map((pillar) => (
-        <div class="border-border bg-surface-raised rounded-md border p-5">
+      {copy.engineeringPillars.map((pillar, index) => (
+        <div
+          data-reveal
+          style={`--reveal-delay: ${index * 60}ms`}
+          class="motion-card border-border bg-surface-raised rounded-md border p-5"
+        >
           <div class="mb-2.5 flex items-center gap-2">
             <Icon name={pillar.icon} size={18} />
             <h3 class="text-ink text-base font-semibold">{pillar.title}</h3>

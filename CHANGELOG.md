@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Restrained GPU-only editorial motion system (`src/styles/global.css`, `BaseLayout.astro`): tactile CTA/card micro-interactions (arrow glide, subtle `-2px` card hover, `active:scale(0.98)`, nav underline glide, theme-toggle & copy-status feedback), native CSS `@view-transition` cross-page fades with pinned header, smooth mobile drawer reveal, and progressive below-the-fold scroll reveals with strict `prefers-reduced-motion` compliance verified by `tests/e2e/motion.spec.ts`.
 - Official Catppuccin icons (`@iconify-json/catppuccin`, build-time inline SVGs mapped to CSS variables) and matching UI icons across navigation, CTAs, project cards, stack badges, skills, contact cards, and footer.
 - Dual-theme Catppuccin Latte (light) & Catppuccin Mocha (dark) design tokens supporting automatic `prefers-color-scheme` and an accessible header theme toggle, verified with axe-core WCAG 2.1 AA in both themes.
 - Optimized WebP profile portrait (`astro:assets`, 1:1 cropped, `CLS = 0`) on Home (`/`) and About (`/sobre-mi`).

@@ -8,7 +8,7 @@ import Icon from './Icon.astro';
   aria-label="Modo oscuro"
   aria-pressed="false"
   title="Alternar modo oscuro"
-  class="border-border-strong bg-surface-raised text-ink hover:border-accent hover:text-accent inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded border px-2.5 py-1"
+  class="motion-interactive border-border-strong bg-surface-raised text-ink hover:border-accent hover:text-accent inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded border px-2.5 py-1"
 >
   <span class="theme-icon-dark" aria-hidden="true">
     <Icon name="moon" size={16} />
@@ -49,6 +49,9 @@ import Icon from './Icon.astro';
           // Ignore storage restrictions
         }
         syncAll(next);
+        btn.setAttribute('data-theme-toggled', 'false');
+        void btn.offsetWidth;
+        btn.setAttribute('data-theme-toggled', 'true');
       });
     });
   })();

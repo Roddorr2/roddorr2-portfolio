@@ -12,9 +12,22 @@ interface Props {
   status: string;
   stack: string[];
   headingLevel?: 'h2' | 'h3';
+  revealIndex?: number;
 }
 
-const { slug, title, summary, domain, constant, status, stack, headingLevel = 'h2' } = Astro.props;
+const {
+  slug,
+  title,
+  summary,
+  domain,
+  constant,
+  status,
+  stack,
+  headingLevel = 'h2',
+  revealIndex,
+} = Astro.props;
+const revealStyle =
+  revealIndex !== undefined ? `--reveal-delay: ${(revealIndex % 2) * 60}ms` : undefined;
 const Heading = headingLevel;
 const projectIcon = `ctp:${resolveProjectIconName(slug)}` as const;
 const visibleStack = stack.slice(0, 6).map((tech) => ({
@@ -23,7 +36,11 @@ const visibleStack = stack.slice(0, 6).map((tech) => ({
 }));
 ---
 
-<article class="card-container border-border bg-surface-raised project-card-surface flex h-full flex-col justify-between rounded-md border">
+<article
+  data-reveal
+  style={revealStyle}
+  class="card-container motion-card border-border bg-surface-raised project-card-surface flex h-full flex-col justify-between rounded-md border"
+>
   <div>
     <div class="project-card-meta text-ink-muted mb-3 font-mono text-xs">
       <span class="inline-flex items-center gap-1.5">
@@ -61,7 +78,7 @@ const visibleStack = stack.slice(0, 6).map((tech) => ({
     <div>
       <a
         href={`/proyectos/${slug}`}
-        class="text-accent hover:text-accent-hover inline-flex min-h-11 items-center gap-1.5 text-sm font-medium underline underline-offset-4"
+        class="motion-interactive motion-arrow-right text-accent hover:text-accent-hover inline-flex min-h-11 items-center gap-1.5 text-sm font-medium underline underline-offset-4"
       >
         <span>
           {SITE.copy.projects.readCaseStudyLabel}
