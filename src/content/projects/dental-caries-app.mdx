@@ -12,45 +12,27 @@ stack:
   - 'GitHub Actions'
 featured: true
 order: 3
-highlights:
-  - 'Trabajo académico alineado con prácticas de ingeniería para software médico (no es un dispositivo médico certificado)'
-  - 'Proceso híbrido Scrum + CRISP-DM con DoR/DoD y especificaciones ejecutables en BDD/Gherkin'
-  - 'Contratos explícitos en OpenAPI 3.1 sobre arquitectura Hexagonal, DDD y CQRS'
-  - 'Matriz de pruebas y pipeline automatizado en GitHub Actions'
 ---
 
-import ProjectLinks from '../../components/ProjectLinks.astro';
+> **Alcance:** Este proyecto es un **trabajo académico** alineado con prácticas de ingeniería para software médico (trazabilidad, contratos explícitos y verificación sistemática). **No es un dispositivo médico certificado** ni está aprobado para diagnóstico clínico real.
 
-{/* TODO(content): Optional enrichments — course/thesis details, language/ML runtime stack, public OpenAPI/repo URL via PUBLIC_DENTAL_CARIES_REPO_URL. */}
+## Contexto y problema
 
-## Problema
+Un sistema de apoyo visual para detectar caries en fotografías intraorales necesita trazabilidad directa entre requisitos, preparación de datos, inferencia y comportamiento verificable de la aplicación.
 
-En contextos clínicos, el apoyo visual para detectar caries en fotografías intraorales exige alta trazabilidad entre requisitos, datos, modelo predictivo y comportamiento del software.
+## Decisiones técnicas
 
-> **Aclaración importante de alcance:** Este proyecto es un **trabajo académico** construido **alineado con prácticas de ingeniería para software médico** (trazabilidad, contratos explícitos y verificación sistemática). **No es un dispositivo médico certificado** ni está aprobado para diagnóstico clínico real.
+- **Proceso híbrido Scrum + CRISP-DM:** Sincroniza iteraciones de software en Python 3.11 con el ciclo de datos y modelado mediante criterios objetivos de **DoR** y **DoD**.
+- **Especificaciones ejecutables en BDD / Gherkin:** Requisitos funcionales redactados en escenarios Given/When/Then ligados a una matriz de pruebas.
+- **Arquitectura Hexagonal + DDD + CQRS + contratos OpenAPI 3.1:** Separa comandos, consultas y lógica de dominio respecto a infraestructura y proveedores de inferencia.
+- **CI en GitHub Actions:** Automatiza validaciones y la ejecución de la matriz de pruebas en cada cambio.
 
-## Mi rol
+## Evidencia y resultados
 
-Desarrollo en Python 3.11, definición del proceso de ingeniería y calidad (Scrum + CRISP-DM, DoR/DoD), especificación de comportamiento en BDD/Gherkin, diseño de arquitectura Hexagonal/DDD/CQRS, matriz de pruebas y automatización en GitHub Actions.
-
-## Decisiones técnicas clave
-
-- **Metodología combinada Scrum + CRISP-DM:** Permitió iterar en entregas incrementales de software mientras el ciclo de datos y modelado seguía fases explícitas de entendimiento, preparación y evaluación, gobernadas por **Definition of Ready (DoR)** y **Definition of Done (DoD)**.
-- **Especificación orientada al comportamiento (BDD / Gherkin):** Los requisitos funcionales y criterios de aceptación se redactaron en escenarios Given/When/Then trazables a la **matriz de pruebas**.
-- **Contratos API-first con OpenAPI 3.1:** La frontera de integración quedó especificada formalmente para reducir ambigüedad entre clientes y servicios.
-- **Arquitectura Hexagonal + DDD + CQRS:** Se separaron comandos y consultas junto con el dominio central para aislar la lógica de negocio de infraestructura y proveedores de inferencia.
-- **Verificación continua en GitHub Actions:** El pipeline automatiza validaciones y ejecución de pruebas definidas en la matriz de calidad.
-
-## Resultados y evidencia
-
-- Artefactos completos de ingeniería: especificaciones BDD/Gherkin, DoR/DoD, contrato OpenAPI 3.1, arquitectura Hexagonal/DDD/CQRS, matriz de pruebas y pipeline automatizado en GitHub Actions.
-- Enfoque trazable de extremo a extremo alineado con prácticas de software regulado, manteniendo explícito su carácter estrictamente académico.
+- Repositorio con artefactos completos: escenarios Gherkin, contratos OpenAPI 3.1, arquitectura Hexagonal/DDD/CQRS en Python 3.11, matriz de pruebas y pipeline activo en GitHub Actions.
+- Trazabilidad verificable de requisito a prueba manteniendo explícito su alcance estrictamente académico.
 
 ## Qué aprendí
 
-- Cómo sincronizar el ritmo iterativo de Scrum con la naturaleza exploratoria de CRISP-DM mediante criterios objetivos de DoR y DoD.
-- Cómo los contratos OpenAPI 3.1 y los escenarios Gherkin reducen ambigüedad entre requisitos, implementación y verificación automatizada.
-
-## Enlaces
-
-<ProjectLinks slug="dental-caries-app" />
+- Usar DoR y DoD concretos resuelve la fricción entre sprints cortos (Scrum) y fases exploratorias de datos (CRISP-DM).
+- Escribir contratos OpenAPI y escenarios Gherkin antes de implementar elimina ambigüedades al integrar la capa de inferencia con la API.

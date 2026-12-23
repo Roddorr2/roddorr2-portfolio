@@ -19,9 +19,6 @@ export const SITE = {
   copy: COPY_ES,
   authorName: cleanEnv(import.meta.env.PUBLIC_AUTHOR_NAME) ?? 'Roddorr2',
   brandHandle: 'Roddorr2',
-  roleEyebrow: COPY_ES.identity.eyebrow,
-  positioning: COPY_ES.identity.headline,
-  methodLine: COPY_ES.identity.methodLine,
   defaultTitle: COPY_ES.meta.defaultTitle,
   defaultDescription: COPY_ES.meta.defaultDescription,
   cvPath: '/cv.pdf',
@@ -30,7 +27,6 @@ export const SITE = {
     githubUrl: cleanEnv(import.meta.env.PUBLIC_GITHUB_URL),
     linkedinUrl: cleanEnv(import.meta.env.PUBLIC_LINKEDIN_URL),
     locationAndAvailability: cleanEnv(import.meta.env.PUBLIC_LOCATION_AVAILABILITY),
-    // TODO(content): Populate optional availability, modality, and response time via `.env` / Cloudflare Pages.
     availabilityStatus: cleanEnv(import.meta.env.PUBLIC_AVAILABILITY_STATUS),
     workModality: cleanEnv(import.meta.env.PUBLIC_WORK_MODALITY),
     responseTime: cleanEnv(import.meta.env.PUBLIC_RESPONSE_TIME),

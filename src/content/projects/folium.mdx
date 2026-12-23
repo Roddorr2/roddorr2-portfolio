@@ -12,42 +12,24 @@ stack:
   - 'MySQL'
 featured: true
 order: 2
-highlights:
-  - 'Modelo bibliográfico basado en IFLA LRM / FRBR (Work, Expression, Manifestation, Item)'
-  - 'Catálogo federado, transferencias inter-sucursal y control de roles con Laravel Sanctum'
-  - 'Sistema de diseño propio en Vue 3 + Pinia + Tailwind CSS'
-  - 'Transparencia de alcance: Meilisearch y Reverb están planificados, no entregados'
 ---
 
-import ProjectLinks from '../../components/ProjectLinks.astro';
+## Contexto y problema
 
-{/* TODO(content): Optional enrichments — exact team size, ER/LRM diagram, repo/demo URL via PUBLIC_FOLIUM_REPO_URL. */}
+Muchos catálogos bibliotecarios mezclan obra intelectual, edición y ejemplar físico en una sola tabla. En una red multi-sucursal, ese modelo duplica metadatos y dificulta tanto la búsqueda federada como el seguimiento de transferencias entre sedes.
 
-## Problema
+## Decisiones técnicas
 
-Los catálogos bibliotecarios tradicionales suelen mezclar obra intelectual, edición y ejemplar físico en una sola tabla, lo que complica la operación en redes multi-sucursal, las búsquedas federadas y las transferencias de ejemplares entre sedes.
+- **Modelo de dominio IFLA LRM / FRBR en MySQL:** Separa explícitamente **Work**, **Expression**, **Manifestation** e **Item** para gestionar múltiples ediciones y ejemplares físicos por sede sin duplicar información bibliográfica.
+- **API con PHP 8.3 y Laravel Sanctum:** Autenticación y control de acceso basado en roles sobre operaciones de catálogo federado y transferencias inter-sucursal.
+- **Cliente Vue 3 + Pinia con sistema de diseño propio:** Componentes reutilizables en Tailwind CSS para mantener consistencia en catalogación y circulación.
 
-## Mi rol
+## Evidencia y resultados
 
-Modelado del dominio bibliográfico bajo IFLA LRM/FRBR en MySQL, desarrollo de la API con PHP 8.3 / Laravel (Sanctum) para catálogo federado, roles y transferencias entre sedes, y construcción del cliente Vue 3 + Pinia con sistema de diseño propio en Tailwind CSS.
-
-## Decisiones técnicas clave
-
-- **Modelado de dominio según IFLA LRM / FRBR:** Se separó explícitamente la jerarquía bibliográfica en **Work**, **Expression**, **Manifestation** e **Item**, permitiendo gestionar múltiples ediciones y ejemplares físicos por sede sin duplicar metadatos intelectuales.
-- **API y seguridad con Laravel + Sanctum:** Backend en PHP 8.3 con autenticación mediante Sanctum y control de permisos basado en roles para catálogo federado y transferencias entre sucursales.
-- **Frontend modular en Vue 3:** Gestión de estado con **Pinia** y un **sistema de diseño propio** construido sobre **Tailwind CSS** para mantener consistencia visual en flujos de catalogación y circulación.
-- **Honestidad de alcance (planificado vs. entregado):** Las integraciones con **Meilisearch** (búsqueda full-text avanzada) y **Laravel Reverb** (eventos en tiempo real) forman parte del roadmap técnico, pero **no fueron entregadas** en la versión actual.
-
-## Resultados y evidencia
-
-- Plataforma multi-sucursal operativa con modelo LRM/FRBR en MySQL, catálogo federado, transferencias entre sedes, gestión de roles y sistema de diseño propio en Vue 3.
-- Documentación transparente de los límites entregados frente a las capacidades planificadas (Meilisearch y Reverb).
+- Plataforma multi-sucursal entregada con modelo LRM/FRBR completo, catálogo federado, transferencias entre sedes, gestión de roles y sistema de diseño propio.
+- **Alcance honesto:** Meilisearch (búsqueda full-text avanzada) y Laravel Reverb (eventos en tiempo real) quedaron **planificados en el roadmap, no entregados** en esta versión.
 
 ## Qué aprendí
 
-- Traducir un estándar conceptual de dominio (IFLA LRM/FRBR) a un esquema relacional mantenible sin perder claridad en las consultas multi-sucursal.
-- Mantener disciplina de alcance separando claramente lo entregado en producción/demo de lo planificado para iteraciones posteriores.
-
-## Enlaces
-
-<ProjectLinks slug="folium" />
+- Traducir un estándar conceptual (IFLA LRM/FRBR) a un esquema relacional exige equilibrar normalización estricta con consultas claras para el catálogo multi-sucursal.
+- Documentar explícitamente qué se entregó y qué quedó planificado evita deuda de expectativas en demos y revisiones técnicas.
