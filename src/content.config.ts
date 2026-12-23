@@ -13,7 +13,7 @@ const projects = defineCollection({
     stack: z.array(z.string().min(1)).min(1),
     featured: z.boolean().default(true),
     order: z.number().int().positive(),
-    highlights: z.array(z.string().min(1)).min(1),
+    highlights: z.array(z.string().min(1)).min(1).optional(),
     repoUrl: z.url().optional(),
     demoUrl: z.url().optional(),
     docsUrl: z.url().optional(),

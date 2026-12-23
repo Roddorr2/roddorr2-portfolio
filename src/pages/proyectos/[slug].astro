@@ -15,8 +15,7 @@ export async function getStaticPaths() {
 
 const { project } = Astro.props;
 const { Content } = await render(project);
-const { title, summary, domain, role, status, stack, highlights, repoUrl, demoUrl, docsUrl } =
-  project.data;
+const { title, summary, domain, status, stack, repoUrl, demoUrl, docsUrl } = project.data;
 
 const projectIcon = `ctp:${resolveProjectIconName(project.id)}` as const;
 const stackItems = stack.map((tech) => ({
@@ -66,30 +65,7 @@ const actionLinks: ActionLink[] = [
       <h1 class="heading-display text-ink font-bold tracking-tight">{title}</h1>
       <p class="text-lead text-ink-muted mt-3">{summary}</p>
 
-      <dl class="border-border bg-surface-raised mt-6 grid gap-4 rounded-md border p-4 text-sm sm:grid-cols-2">
-        {role && (
-          <div>
-            <dt class="text-ink-muted font-mono text-xs uppercase">Rol</dt>
-            <dd class="text-ink mt-1 font-medium">{role}</dd>
-          </div>
-        )}
-        <div>
-          <dt class="text-ink-muted font-mono text-xs uppercase">Estado</dt>
-          <dd class="text-ink mt-1 font-medium">{status}</dd>
-        </div>
-        <div class="sm:col-span-2">
-          <dt class="text-ink-muted font-mono text-xs uppercase">Puntos clave</dt>
-          <dd class="mt-1">
-            <ul class="m-0 list-disc space-y-1 pl-5 text-sm">
-              {highlights.map((item) => (
-                <li class="text-ink">{item}</li>
-              ))}
-            </ul>
-          </dd>
-        </div>
-      </dl>
-
-      <ul class="m-0 mt-5 flex list-none flex-wrap gap-1.5 p-0" aria-label="Stack tecnológico">
+      <ul class="m-0 mt-6 flex list-none flex-wrap gap-1.5 p-0" aria-label="Stack tecnológico">
         {stackItems.map((tech) => (
           <li class="border-border bg-surface-raised text-ink-muted inline-flex items-center gap-1.5 rounded border px-2.5 py-1 font-mono text-xs">
             {tech.iconName && <Icon name={`ctp:${tech.iconName}`} size={14} />}
