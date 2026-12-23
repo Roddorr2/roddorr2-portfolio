@@ -8,7 +8,6 @@ interface Props {
   title: string;
   summary: string;
   domain: string;
-  constant: string;
   status: string;
   stack: string[];
   headingLevel?: 'h2' | 'h3';
@@ -20,7 +19,6 @@ const {
   title,
   summary,
   domain,
-  constant,
   status,
   stack,
   headingLevel = 'h2',
@@ -59,10 +57,7 @@ const visibleStack = stack.slice(0, 6).map((tech) => ({
       </a>
     </Heading>
 
-    <p class="text-ink-muted mb-3 text-sm leading-relaxed">{summary}</p>
-    <p class="text-ink border-border mb-4 border-l-2 pl-3 text-xs leading-relaxed">
-      <span class="text-accent font-mono font-medium uppercase">Constante:</span> {constant}
-    </p>
+    <p class="text-ink-muted mb-4 text-sm leading-relaxed">{summary}</p>
   </div>
 
   <div class="space-y-4">
