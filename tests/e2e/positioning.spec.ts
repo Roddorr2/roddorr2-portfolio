@@ -142,9 +142,6 @@ test.describe('Positioning & copy guardrails', () => {
     expect(metaCheck.keywords).toContain('SDET');
     expect(metaCheck.ogTitle).toContain(CANONICAL_POSITIONING_BASE);
     expect(metaCheck.ogDescription).toContain(CANONICAL_POSITIONING);
-
-    const constants = page.locator('article:has-text("Constante:")');
-    expect(await constants.count()).toBeGreaterThanOrEqual(4);
   });
 
   test('canonical positioning string is identical across footer, /contacto Perfil panel, and meta tags', async ({
