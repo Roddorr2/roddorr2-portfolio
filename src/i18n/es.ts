@@ -14,7 +14,7 @@ export const COPY_ES: SiteCopy = {
   lang: 'es',
   locale: 'es_ES',
   meta: {
-    defaultTitle: `roddorr — ${CANONICAL_POSITIONING_BASE}`,
+    defaultTitle: `Roddorr2 — ${CANONICAL_POSITIONING_BASE}`,
     defaultDescription: `${CANONICAL_POSITIONING} ${METHOD_LINE}`,
     skipToContent: 'Saltar al contenido principal',
   },
