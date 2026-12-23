@@ -14,7 +14,7 @@ Static portfolio built with **Astro 7** (SSG), **TypeScript (`strict`)**, **Tail
 
 ```text
 ├── .github/workflows/ci.yml   # Lint, typecheck, build, Playwright/axe, Lighthouse CI
-├── docs/                      # architecture.md, decisions.md, deploy.md
+├── docs/                      # functional-requirements, non-functional-requirements, user-stories, test-cases, architecture, decisions, deploy
 ├── public/                    # cv.pdf, favicon.svg, robots.txt
 ├── src/
 │   ├── assets/                # Optimized WebP profile image
