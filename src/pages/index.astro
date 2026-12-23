@@ -5,7 +5,6 @@ import profilePhoto from '../assets/profile.jpg';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import SectionHeading from '../components/SectionHeading.astro';
 import { SITE } from '../config/site';
 
 const projects = (await getCollection('projects'))
@@ -122,28 +121,17 @@ const heroKicker =
     </div>
   </section>
 
-  <section class="pt-12 sm:pt-16" aria-labelledby="engineering-layer-heading">
-    <SectionHeading
-      eyebrow={copy.engineeringEyebrow}
-      title={copy.engineeringHeading}
-      headingId="engineering-layer-heading"
-      description={copy.engineeringDescription}
-    />
-
-    <div class="grid gap-5 sm:grid-cols-3">
-      {copy.engineeringPillars.map((pillar, index) => (
-        <div
-          data-reveal
-          style={`--reveal-delay: ${index * 60}ms`}
-          class="motion-card border-border bg-surface-raised rounded-md border p-5"
-        >
-          <div class="mb-2.5 flex items-center gap-2">
-            <Icon name={pillar.icon} size={18} />
-            <h3 class="text-ink text-base font-semibold">{pillar.title}</h3>
-          </div>
-          <p class="text-ink-muted text-sm leading-relaxed">{pillar.description}</p>
-        </div>
-      ))}
-    </div>
+  <section
+    class="flex flex-wrap items-center justify-between gap-4 pt-10"
+    aria-label="Trayectoria profesional"
+  >
+    <p class="text-ink-muted text-sm sm:text-base">{copy.aboutPrompt}</p>
+    <a
+      href="/sobre-mi"
+      class="motion-interactive motion-arrow-right text-accent hover:text-accent-hover inline-flex min-h-11 items-center gap-1.5 text-sm font-medium underline underline-offset-4"
+    >
+      <span>{copy.aboutCta}</span>
+      <Icon name="arrow-right" size={15} />
+    </a>
   </section>
 </BaseLayout>

@@ -14,42 +14,25 @@ stack:
   - 'Docker'
 featured: true
 order: 1
-highlights:
-  - 'Prevención de sobreventa concurrente mediante bloqueo optimista (@Version)'
-  - 'Alertas de stock bajo en tiempo real con eventos de dominio y WebSockets (STOMP)'
-  - 'Arquitectura Limpia / Hexagonal, roles y transferencias entre sucursales'
-  - 'Pruebas de integración sobre PostgreSQL real con Testcontainers'
 ---
 
-import ProjectLinks from '../../components/ProjectLinks.astro';
+## Contexto y problema
 
-{/* TODO(content): Optional enrichments — exact team size, Testcontainers concurrency metrics, repo/demo URL via PUBLIC_STOCKPULSE_REPO_URL. */}
+En operaciones con múltiples sucursales, las actualizaciones concurrentes de stock y las transferencias entre locales provocan sobreventa si no existe control transaccional, y retrasan la reposición cuando no hay alertas inmediatas al cruzar el umbral mínimo.
 
-## Problema
+## Decisiones técnicas
 
-En operaciones con múltiples sucursales, los movimientos concurrentes de inventario y las transferencias entre locales exponen al negocio a condiciones de carrera (sobreventa) y a decisiones tardías cuando un producto cae por debajo del umbral mínimo de stock.
+- **Bloqueo optimista (`@Version`) sobre PostgreSQL 16:** Protege actualizaciones concurrentes del mismo ítem por sucursal sin mantener bloqueos pesimistas largos.
+- **Arquitectura limpia / hexagonal en Spring Boot 3.3:** Aísla las reglas de negocio (movimientos, transferencias entre sucursales y control de roles) de la capa HTTP y de persistencia.
+- **Eventos de dominio + WebSockets (STOMP):** Al bajar del umbral mínimo, el dominio publica eventos que notifican en tiempo real al cliente Next.js 14 sin acoplar la lógica de stock al transporte.
+- **Migraciones y entorno reproducibles:** Esquema versionado con Flyway y ejecución empaquetada con Docker.
 
-## Mi rol
+## Evidencia y resultados
 
-Diseño de arquitectura limpia/hexagonal, modelado de dominio e integridad concurrente en Spring Boot 3.3 + PostgreSQL 16, integración en tiempo real con Next.js 14 vía WebSockets (STOMP) y verificación de integración con Testcontainers y Docker.
-
-## Decisiones técnicas clave
-
-- **Arquitectura Limpia / Hexagonal:** Se aislaron las reglas de negocio (movimientos de stock, transferencias entre sucursales y control de roles) de los detalles de infraestructura en Spring Boot 3.3 y PostgreSQL 16.
-- **Prevención de sobreventa con bloqueo optimista (`@Version`):** En lugar de depender de bloqueos pesimistas prolongados, el control de concurrencia optimista protege actualizaciones simultáneas sobre el mismo inventario por sucursal.
-- **Alertas en tiempo real desacopladas:** Al cruzar el umbral de stock bajo, el dominio publica eventos que se propagan hacia clientes Next.js 14 mediante **WebSockets (STOMP)**.
-- **Migraciones reproducibles y pruebas realistas:** El esquema de PostgreSQL 16 se versiona con **Flyway**, el entorno se empaqueta con **Docker** y las pruebas de integración se ejecutan contra contenedores reales con **Testcontainers**.
-
-## Resultados y evidencia
-
-- Sistema funcional de inventario multi-sucursal con control de roles, transferencias entre sucursales, prevención de sobreventa con `@Version` y notificaciones en tiempo real vía STOMP.
-- Entorno reproducible con Docker, migraciones versionadas con Flyway y pruebas de integración contra PostgreSQL real usando Testcontainers.
+- Pruebas de integración ejecutadas contra PostgreSQL real usando **Testcontainers** (validando migraciones Flyway, concurrencia con `@Version` y transferencias entre sucursales).
+- Flujo completo operativo desde API en Spring Boot hasta alertas en vivo en Next.js vía STOMP y control de permisos por rol.
 
 ## Qué aprendí
 
-- Cómo diseñar control de concurrencia optimista (`@Version`) y eventos de dominio desacoplados sin contaminar la lógica de negocio con detalles de transporte WebSocket.
-- El valor de validar migraciones Flyway y transacciones reales con Testcontainers en lugar de bases de datos en memoria.
-
-## Enlaces
-
-<ProjectLinks slug="stockpulse" />
+- Probar transacciones y migraciones contra PostgreSQL real con Testcontainers expone fallos de concurrencia que una base en memoria oculta.
+- Separar eventos de dominio del transporte WebSocket simplifica tanto las pruebas unitarias como la evolución del protocolo de alertas.

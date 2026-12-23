@@ -1,16 +1,14 @@
-import type { SiteCopy } from './types';
-
 /**
  * Primary Spanish copy layer structured so an English mirror (`en.ts`)
- * can map 1:1 in v0.2.0 without modifying component markup.
+ * can satisfy `SiteCopy` 1:1 without changing component markup.
  *
- * Positioning rules: see `docs/05-design/content-guidelines.md`.
+ * Copy & positioning rules: see `docs/decisions.md`.
  */
 const CANONICAL_POSITIONING_BASE = 'Ingeniero de software full-stack con enfoque en calidad';
 const CANONICAL_POSITIONING = `${CANONICAL_POSITIONING_BASE}.`;
 const METHOD_LINE = 'Diseño, construyo y verifico sistemas completos: del requisito al pipeline.';
 
-export const COPY_ES: SiteCopy = {
+export const COPY_ES = {
   lang: 'es',
   locale: 'es_ES',
   meta: {
@@ -55,30 +53,8 @@ export const COPY_ES: SiteCopy = {
     projectsIntro:
       'Distintos dominios, una misma constante: arquitectura limpia, pruebas automatizadas y decisiones documentadas.',
     projectsViewAll: 'Ver índice completo',
-    engineeringEyebrow: 'Enfoque de ingeniería',
-    engineeringHeading: 'Cómo construyo y verifico software',
-    engineeringDescription:
-      'Aplico el mismo rigor en cada proyecto: arquitectura explícita, pruebas automatizadas y decisiones documentadas.',
-    engineeringPillars: [
-      {
-        icon: 'ctp:folder-core',
-        title: 'Arquitectura explícita',
-        description:
-          'Separación clara de responsabilidades (hexagonal, DDD o diseño modular según el problema) y tradeoffs documentados por escrito.',
-      },
-      {
-        icon: 'ctp:playwright',
-        title: 'Calidad automatizada',
-        description:
-          'Pruebas E2E e integración con Testcontainers, contratos OpenAPI, fuzzing, accesibilidad y benchmarks repetibles.',
-      },
-      {
-        icon: 'ctp:workflow',
-        title: 'SDLC y CI/CD reales',
-        description:
-          'Historias de usuario en Gherkin, DoR/DoD, Conventional Commits, matrices de trazabilidad y pipelines que bloquean regresiones.',
-      },
-    ],
+    aboutPrompt: 'Experiencia laboral, formación académica y stack técnico.',
+    aboutCta: 'Ver sobre mí',
   },
   projects: {
     metaTitle: 'Proyectos',
@@ -120,25 +96,25 @@ export const COPY_ES: SiteCopy = {
     skillsHeading: 'Áreas técnicas principales',
     skillAreas: [
       {
-        icon: 'ctp:folder-server',
+        icon: 'ctp:folder-server' as const,
         title: 'Ingeniería Full-Stack',
         summary:
           'Python (FastAPI, Pandas), PHP (Laravel), Java 17 (Spring Boot), Go, JavaScript (ES6+), TypeScript, React, Next.js, Vue 3, Tailwind CSS y APIs RESTful con OpenAPI 3.1.',
       },
       {
-        icon: 'ctp:folder-tests',
+        icon: 'ctp:folder-tests' as const,
         title: 'Calidad y Automatización de Pruebas',
         summary:
           'Selenium, Playwright E2E, PHPUnit, Testcontainers, BDD con Gherkin, pruebas funcionales y de regresión, n8n, ETL con Pandas y accesibilidad WCAG 2.1 AA.',
       },
       {
-        icon: 'ctp:folder-core',
+        icon: 'ctp:folder-core' as const,
         title: 'Bases de Datos y Arquitectura',
         summary:
           'PostgreSQL, MySQL, SQL Server, MongoDB, integridad referencial, arquitectura limpia y hexagonal, DDD, CQRS y decisiones documentadas (ADRs).',
       },
       {
-        icon: 'ctp:workflow',
+        icon: 'ctp:workflow' as const,
         title: 'Cloud, CI/CD y Proceso',
         summary:
           'GitHub Actions, Docker, Flyway, Heroku, Railway, Neon, Render, Vercel, Apache, Scrum, Kanban, DoR/DoD y Conventional Commits.',
@@ -187,3 +163,5 @@ export const COPY_ES: SiteCopy = {
     projectsCta: 'Ver proyectos',
   },
 };
+
+export type SiteCopy = typeof COPY_ES;

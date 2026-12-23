@@ -1,12 +1,4 @@
-import { mkdirSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
 import { defineConfig, devices } from '@playwright/test';
-
-const mozAppData = join(tmpdir(), 'pw-moz-app-data');
-const mozLocalAppData = join(tmpdir(), 'pw-moz-local-app-data');
-mkdirSync(mozAppData, { recursive: true });
-mkdirSync(mozLocalAppData, { recursive: true });
 
 export default defineConfig({
   testDir: './tests/e2e',
@@ -15,7 +7,6 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   workers: process.env.CI ? 2 : undefined,
   reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : 'list',
-  snapshotPathTemplate: '{testDir}/__screenshots__/{arg}-{platform}{ext}',
   use: {
     baseURL: 'http://127.0.0.1:4399',
     trace: 'on-first-retry',
@@ -27,48 +18,14 @@ export default defineConfig({
       testMatch: /.*\.spec\.ts/,
     },
     {
-      name: 'desktop-firefox',
-      use: {
-        ...devices['Desktop Firefox'],
-        launchOptions: {
-          env: {
-            ...process.env,
-            MOZ_APP_DATA: mozAppData,
-            MOZ_LOCAL_APP_DATA: mozLocalAppData,
-          },
-        },
-      },
-      testMatch: /responsive\.spec\.ts/,
-    },
-    {
-      name: 'desktop-safari',
-      use: { ...devices['Desktop Safari'] },
-      testMatch: /responsive\.spec\.ts/,
-    },
-    {
-      name: 'iphone-se',
-      use: { ...devices['iPhone SE'] },
-      testMatch: /responsive\.spec\.ts/,
-    },
-    {
-      name: 'iphone-large',
-      use: { ...devices['iPhone 15 Pro Max'] },
-      testMatch: /responsive\.spec\.ts/,
-    },
-    {
-      name: 'pixel-android',
+      name: 'mobile-chrome',
       use: { ...devices['Pixel 7'] },
-      testMatch: /responsive\.spec\.ts/,
+      testMatch: /responsive-motion\.spec\.ts/,
     },
     {
-      name: 'ipad-portrait',
-      use: { ...devices['iPad (gen 7)'] },
-      testMatch: /responsive\.spec\.ts/,
-    },
-    {
-      name: 'ipad-landscape',
-      use: { ...devices['iPad (gen 7) landscape'] },
-      testMatch: /responsive\.spec\.ts/,
+      name: 'mobile-webkit',
+      use: { ...devices['iPhone SE'] },
+      testMatch: /responsive-motion\.spec\.ts/,
     },
   ],
   webServer: {

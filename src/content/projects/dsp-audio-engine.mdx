@@ -12,45 +12,26 @@ stack:
   - 'GitHub Actions Matrix'
 featured: true
 order: 4
-highlights:
-  - 'Go 1.23 con cero dependencias externas (solo biblioteca estándar)'
-  - 'Benchmarks reportados: ~500x tiempo real, error máx. ~3 cents, 0 allocs/op por ventana'
-  - 'Gate de cobertura >85%, pruebas de fuzzing y matriz de CI'
-  - 'Interfaz CLI y monitor web local para inspección de señal y pitch'
 ---
 
-import ProjectLinks from '../../components/ProjectLinks.astro';
+## Contexto y problema
 
-{/* TODO(content): Optional enrichments — direct link to `go test -bench` output and CI workflow via PUBLIC_DSP_REPO_URL. */}
+Las herramientas de análisis espectral y detección de pitch suelen depender de bibliotecas C/C++ pesadas o generar presión sobre el recolector de basura al procesar ventanas continuamente. El objetivo fue construir un motor autocontenido, determinista y rápido usando únicamente la biblioteca estándar de Go.
 
-## Problema
+## Decisiones técnicas
 
-Las utilidades de análisis espectral y detección de frecuencia fundamental (pitch) suelen depender de bibliotecas C/C++ pesadas o generar presión de memoria al procesar ventanas de audio continuamente. El objetivo fue construir un motor DSP autocontenido, determinista, auditable y rápido usando únicamente la biblioteca estándar de Go.
+- **Go 1.23 con cero dependencias externas:** Decodificador WAV, STFT, detección de frecuencia fundamental (HPS y búsqueda de picos), CLI y monitor web local implementados solo con la biblioteca estándar.
+- **Hot path libre de asignaciones (`0 allocs/op`):** Reutilización de buffers preasignados por ventana de análisis para evitar asignaciones repetidas en memoria.
+- **Verificación defensiva en CI:** Fuzzing sobre el parser binario WAV, gate de cobertura `>85%` y matriz de CI para validar reproducibilidad.
 
-## Mi rol
+## Evidencia y resultados
 
-Implementación del motor DSP en Go 1.23 con cero dependencias externas (decodificación WAV, STFT y detección de pitch mediante HPS/picos), desarrollo del CLI y monitor web local, y configuración de benchmarks, fuzzing y matriz de CI con gate de cobertura superior al 85%.
-
-## Decisiones técnicas clave
-
-- **Cero dependencias externas en Go 1.23:** Todo el motor —decodificación **WAV**, transformada de Fourier de tiempo corto (**STFT**), detección de pitch mediante **Harmonic Product Spectrum (HPS)** y búsqueda de picos, CLI y monitor web local— se implementó con la biblioteca estándar de Go.
-- **Diseño libre de asignaciones en el hot path (`0 allocs/op` por ventana):** Se reutilizan buffers preasignados por ventana de análisis para evitar presión sobre el garbage collector durante procesamiento intensivo.
-- **Calidad defensiva desde CI:** Se incorporó **fuzzing** (para robustecer el decodificador WAV y el análisis ante entradas malformadas), un **gate de cobertura superior al 85%** y una **matriz de CI** para validar ejecuciones reproducibles.
-
-## Resultados y evidencia
-
-Métricas reportadas por la suite de benchmarks y CI del proyecto:
-
-- **Rendimiento:** `~500x` tiempo real.
-- **Precisión de pitch:** error máximo aproximado de `~3 cents`.
-- **Memoria en procesamiento por ventana:** `0 allocs/op` por ventana.
-- **Calidad y pruebas:** gate de cobertura `>85%`, pruebas de fuzzing y matriz de CI.
+- **Velocidad:** `~500x` tiempo real en benchmarks del motor.
+- **Precisión:** error máximo aproximado de `~3 cents` en detección de pitch.
+- **Memoria:** `0 allocs/op` por ventana de análisis.
+- **Calidad:** gate de cobertura `>85%`, pruebas de fuzzing y matriz de CI en GitHub Actions.
 
 ## Qué aprendí
 
-- A medir primero y eliminar asignaciones ocultas en el hot path de Go para alcanzar `0 allocs/op` por ventana de forma verificable.
-- El valor práctico del fuzzing en parsers binarios (WAV) para detectar entradas límite que rara vez aparecen en pruebas unitarias manuales.
-
-## Enlaces
-
-<ProjectLinks slug="dsp-audio-engine" />
+- Medir con benchmarks antes de optimizar permite aislar y eliminar asignaciones ocultas en Go de forma verificable.
+- El fuzzing encuentra entradas malformadas en parsers binarios (WAV) que las pruebas unitarias manuales suelen pasar por alto.
