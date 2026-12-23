@@ -20,7 +20,7 @@ const copy = SITE.copy.projects;
 
   <section class="py-10" aria-label={copy.listAria}>
     <div class="grid gap-6 md:grid-cols-2">
-      {projects.map((project) => (
+      {projects.map((project, index) => (
         <ProjectCard
           slug={project.id}
           title={project.data.title}
@@ -30,6 +30,7 @@ const copy = SITE.copy.projects;
           status={project.data.status}
           stack={project.data.stack}
           headingLevel="h2"
+          revealIndex={index}
         />
       ))}
     </div>
@@ -50,7 +51,7 @@ const copy = SITE.copy.projects;
           href={SITE.creditScoringMention.url}
           target="_blank"
           rel="noopener noreferrer"
-          class="text-accent hover:text-accent-hover inline-flex items-center gap-1 underline underline-offset-4"
+          class="motion-interactive motion-external text-accent hover:text-accent-hover inline-flex items-center gap-1 underline underline-offset-4"
         >
           <span>
             {copy.viewRepoLabel}

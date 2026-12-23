@@ -108,11 +108,15 @@ const experienceTimeline: ExperienceItem[] = [
         class="border-border-strong relative m-0 list-none space-y-8 border-l pl-6"
         aria-label={copy.experienceTimelineAria}
       >
-        {experienceTimeline.map((item) => (
-          <li class="relative">
+        {experienceTimeline.map((item, index) => (
+          <li
+            data-reveal
+            style={`--reveal-delay: ${Math.min(index, 3) * 55}ms`}
+            class="timeline-item relative"
+          >
             <span
               aria-hidden="true"
-              class="bg-accent ring-surface absolute top-1.5 -left-[1.875rem] h-2.5 w-2.5 rounded-full ring-4"
+              class="timeline-dot bg-accent ring-surface absolute top-1.5 -left-[1.875rem] h-2.5 w-2.5 rounded-full ring-4"
             />
 
             <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
@@ -189,8 +193,12 @@ const experienceTimeline: ExperienceItem[] = [
       </h2>
 
       <div class="grid gap-4 sm:grid-cols-2">
-        {copy.skillAreas.map((area) => (
-          <div class="border-border bg-surface-raised rounded-md border p-5">
+        {copy.skillAreas.map((area, index) => (
+          <div
+            data-reveal
+            style={`--reveal-delay: ${(index % 2) * 60}ms`}
+            class="motion-card border-border bg-surface-raised rounded-md border p-5"
+          >
             <div class="mb-2 flex items-center gap-2">
               <Icon name={area.icon} size={18} />
               <h3 class="text-ink text-base font-semibold">{area.title}</h3>
@@ -213,14 +221,14 @@ const experienceTimeline: ExperienceItem[] = [
     <div class="flex flex-wrap items-center gap-4 pt-2">
       <a
         href="/proyectos"
-        class="bg-accent hover:bg-accent-hover text-on-accent inline-flex min-h-11 items-center gap-2 rounded px-5 py-2.5 text-sm font-semibold no-underline"
+        class="motion-interactive motion-arrow-right bg-accent hover:bg-accent-hover text-on-accent inline-flex min-h-11 items-center gap-2 rounded px-5 py-2.5 text-sm font-semibold no-underline"
       >
         <span>{copy.exploreProjectsCta}</span>
         <Icon name="arrow-right" size={15} />
       </a>
       <a
         href={SITE.cvPath}
-        class="border-border-strong bg-surface-raised text-ink hover:border-accent hover:text-accent inline-flex min-h-11 items-center gap-2 rounded border px-5 py-2.5 text-sm font-semibold no-underline"
+        class="motion-interactive border-border-strong bg-surface-raised text-ink hover:border-accent hover:text-accent inline-flex min-h-11 items-center gap-2 rounded border px-5 py-2.5 text-sm font-semibold no-underline"
       >
         <Icon name="ctp:pdf" size={15} />
         <span>{copy.downloadCvCta}</span>

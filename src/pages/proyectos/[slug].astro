@@ -46,7 +46,7 @@ const actionLinks: ActionLink[] = [
     <nav aria-label="Ruta de navegación" class="mb-6 text-sm">
       <a
         href="/proyectos"
-        class="text-accent hover:text-accent-hover inline-flex min-h-11 items-center gap-1.5 underline underline-offset-4"
+        class="motion-interactive motion-arrow-left text-accent hover:text-accent-hover inline-flex min-h-11 items-center gap-1.5 underline underline-offset-4"
       >
         <Icon name="arrow-left" size={15} />
         <span>Volver a proyectos</span>
@@ -106,7 +106,7 @@ const actionLinks: ActionLink[] = [
               target="_blank"
               rel="noopener noreferrer"
               class:list={[
-                'inline-flex min-h-11 items-center gap-2 rounded px-4 py-2 text-sm font-semibold no-underline',
+                'motion-interactive inline-flex min-h-11 items-center gap-2 rounded px-4 py-2 text-sm font-semibold no-underline',
                 link.primary
                   ? 'bg-accent hover:bg-accent-hover text-on-accent'
                   : 'border-border-strong bg-surface-raised text-ink hover:border-accent hover:text-accent border',

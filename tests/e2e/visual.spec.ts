@@ -13,7 +13,7 @@ const VISUAL_WIDTHS = [
 ] as const;
 
 test.describe('Visual regression baselines (mobile, tablet, desktop)', () => {
-  test.use({ colorScheme: 'light' });
+  test.use({ colorScheme: 'light', reducedMotion: 'reduce' });
 
   for (const vp of VISUAL_WIDTHS) {
     for (const route of VISUAL_ROUTES) {
