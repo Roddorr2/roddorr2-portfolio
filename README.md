@@ -1,8 +1,6 @@
 # roddorr-portfolio
 
-<!-- TODO(content): Replace `TODO-content-github` in the CI badge URL with your GitHub username once the repository is pushed. -->
-
-[![CI](https://github.com/TODO-content-github/roddorr-portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/TODO-content-github/roddorr-portfolio/actions/workflows/ci.yml)
+[![CI](https://github.com/Roddorr02/roddorr-portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/Roddorr02/roddorr-portfolio/actions/workflows/ci.yml)
 [![Lighthouse CI Gate](<https://img.shields.io/badge/Lighthouse%20CI-100%20%7C%20100%20%7C%20100%20%7C%20100%20(gate%20%E2%89%A595)-16a34a>)](#quality-gates)
 [![License: MIT](https://img.shields.io/badge/License-MIT-1d4ed8.svg)](./LICENSE)
 
