@@ -17,7 +17,7 @@ Personal links and repo URLs are intentionally kept out of tracked source code. 
 
 - `NODE_VERSION=24`
 - `ASTRO_TELEMETRY_DISABLED=1`
-- `PUBLIC_SITE_URL` (`https://roddorr-portfolio.pages.dev` or custom domain)
+- `PUBLIC_SITE_URL` (`https://roddorr2-portfolio.pages.dev` or custom domain)
 - `PUBLIC_AUTHOR_NAME`
 - `PUBLIC_CONTACT_EMAIL`
 - `PUBLIC_GITHUB_URL`
