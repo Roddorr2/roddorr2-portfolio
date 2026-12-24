@@ -1,13 +1,15 @@
 # Deployment & Release Notes
 
-## Cloudflare Pages Setup
+## Cloudflare Setup (Workers Static Assets / Pages)
 
-| Setting                | Value                                    |
-| ---------------------- | ---------------------------------------- |
-| Production branch      | `main`                                   |
-| Build command          | `npm run build`                          |
-| Build output directory | `dist`                                   |
-| Node.js version        | `NODE_VERSION=24` (Astro 7 needs `>=22`) |
+`wrangler.jsonc` serves the static `dist/` directory (including `404.html`) directly on Cloudflare Workers & Pages:
+
+| Setting           | Value                                                        |
+| ----------------- | ------------------------------------------------------------ |
+| Production branch | `main`                                                       |
+| Build command     | `npm run build`                                              |
+| Deploy command    | `npx wrangler deploy` (Workers) or `dist` output dir (Pages) |
+| Node.js version   | `NODE_VERSION=24` (Astro 7 needs `>=22`)                     |
 
 ### Environment Variables (Production & Preview)
 
